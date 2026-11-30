@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
   Check,
@@ -44,6 +44,12 @@ export const Route = createFileRoute("/zones-intervention")({
 });
 
 function ZonesIntervention() {
+  const isCityPage = useRouterState({
+    select: (state) => state.matches.some((match) => match.routeId === "/zones-intervention/$slug"),
+  });
+
+  if (isCityPage) return <Outlet />;
+
   return (
     <main className="intervention-page">
       <nav className="stair-breadcrumb intervention-breadcrumb" aria-label="Fil d’Ariane">
@@ -198,13 +204,21 @@ function ZonesIntervention() {
         <ul className="intervention-city-list" aria-label="Villes desservies">
           {interventionZones.map(({ name, department, note, slug }) => (
             <li key={slug}>
-              <MapPin size={15} aria-hidden="true" />
-              <div className="intervention-city-links">
-                <span className="intervention-city-main">
-                  <strong>{name}</strong>
-                  {note ? ` · ${note}` : ` · ${department}`}
+              <a
+                className="intervention-city-link"
+                href={`/zones-intervention/${slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ouvrir la carte de ${name} dans un nouvel onglet`}
+              >
+                <MapPin size={15} aria-hidden="true" />
+                <span className="intervention-city-links">
+                  <span className="intervention-city-main">
+                    <strong>{name}</strong>
+                    {note ? ` · ${note}` : ` · ${department}`}
+                  </span>
                 </span>
-              </div>
+              </a>
             </li>
           ))}
         </ul>

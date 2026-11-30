@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import "leaflet/dist/leaflet.css";
+
 interface LocationMapProps {
   lat: number;
   lng: number;
@@ -5,15 +8,56 @@ interface LocationMapProps {
 }
 
 export function LocationMap({ lat, lng, label }: LocationMapProps) {
-  const src = `https://www.google.com/maps?q=${lat},${lng}&z=12&output=embed`;
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let map: { remove: () => void } | undefined;
+    let cancelled = false;
+
+    void import("leaflet").then((L) => {
+      if (cancelled) return;
+
+      const instance = L.map(container, { scrollWheelZoom: false }).setView([lat, lng], 14);
+      map = instance;
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(instance);
+
+      L.circleMarker([lat, lng], {
+        radius: 8,
+        color: "#ffffff",
+        weight: 2,
+        fillColor: "#dc2626",
+        fillOpacity: 1,
+      })
+        .bindTooltip(label, {
+          permanent: true,
+          direction: "right",
+          offset: [10, 0],
+          className: "coverage-map-label",
+        })
+        .addTo(instance);
+    });
+
+    return () => {
+      cancelled = true;
+      map?.remove();
+    };
+  }, [lat, lng, label]);
 
   return (
     <section className="intervention-map" aria-label={`Localisation de ${label}`}>
-      <iframe
-        src={src}
-        title={`Carte Google Maps de ${label}`}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
+      <div
+        ref={containerRef}
+        className="intervention-map-canvas"
+        role="region"
+        aria-label={`Carte de ${label}`}
       />
     </section>
   );
