@@ -1,6 +1,4 @@
-
-
-
+```bash
 git clone <this-repository-url>
 cd <repository-name>
 npm i
@@ -12,7 +10,7 @@ npm run dev
 Les demandes de contact, de devis et de rendez-vous sont envoyées depuis le serveur avec Resend. Aucun nom de domaine personnalisé n'est nécessaire pour démarrer.
 
 1. Créez une clé API dans [Resend](https://resend.com/api-keys).
-2. Copiez `.env.example` vers `.env` en local, puis renseignez `RESEND_API_KEY`.
+2. Copiez `.env.example` vers `.env` en local, renseignez `RESEND_API_KEY`, puis redémarrez `npm run dev`.
 3. Configurez les mêmes variables dans **Vercel → Project → Settings → Environment Variables** :
    - `RESEND_API_KEY` : la clé API Resend, conservée côté serveur.
    - `RESEND_TO_EMAIL` : l'adresse qui reçoit les demandes (par défaut `secretariat.henaultescalier@gmail.com`).
