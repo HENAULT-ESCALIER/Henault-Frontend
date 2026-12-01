@@ -300,9 +300,6 @@ function Index() {
               <Check size={16} /> Fabrication 100% atelier à Binas (41)
             </span>
             <span>
-              <Check size={16} /> Pose par nos propres salariés
-            </span>
-            <span>
               <Star size={16} fill="currentColor" /> Note 4,8 / 5 (49 avis Google)
             </span>
           </div>

@@ -1,5 +1,3 @@
-import { createServerFn } from "@tanstack/react-start";
-import { Resend } from "resend";
 import { z } from "zod";
 
 const requiredText = (max: number) => z.string().trim().min(1).max(max);
@@ -123,26 +121,38 @@ function getEmailContent(submission: Submission) {
   }
 }
 
-export const sendFormSubmission = createServerFn({ method: "POST" })
-  .validator((data: Submission) => submissionSchema.parse(data))
-  .handler(async ({ data }) => {
-    const apiKey = process.env["RESEND_API_KEY"];
-    if (!apiKey) {
-      throw new Error("L’envoi des e-mails n’est pas configuré sur le serveur.");
-    }
+export async function sendFormSubmission({ data }: { data: Submission }) {
+  const submission = submissionSchema.parse(data);
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-    const resend = new Resend(apiKey);
-    const content = getEmailContent(data);
-    const result = await resend.emails.send({
-      from: process.env["RESEND_FROM_EMAIL"] ?? "Hénault Escalier <onboarding@resend.dev>",
-      to: process.env["RESEND_TO_EMAIL"] ?? "secretariat.henaultescalier@gmail.com",
-      replyTo: content.replyTo,
-      subject: content.subject,
-      text: content.text,
-    });
+  if (!serviceId || !templateId || !publicKey) {
+    throw new Error("EmailJS n’est pas configuré sur le site.");
+  }
 
-    if (result.error) {
-      console.error("Resend email delivery failed", result.error);
-      throw new Error("Resend n’a pas pu envoyer cet e-mail.");
-    }
+  const content = getEmailContent(submission);
+  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: serviceId,
+      template_id: templateId,
+      user_id: publicKey,
+      template_params: {
+        subject: content.subject,
+        message: content.text,
+        reply_to: content.replyTo,
+      },
+    }),
   });
+
+  if (!response.ok) {
+    const details = await response.text();
+    console.error("EmailJS email delivery failed", {
+      status: response.status,
+      details,
+    });
+    throw new Error("EmailJS n’a pas pu envoyer cet e-mail.");
+  }
+}

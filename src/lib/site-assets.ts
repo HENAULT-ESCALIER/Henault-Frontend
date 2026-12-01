@@ -30,6 +30,15 @@ import atelierFabrication from "@/assets/photos/atelier/fabrication.jpg";
 import atelierAssemblage from "@/assets/photos/atelier/assemblage.jpg";
 import atelierMarche from "@/assets/photos/atelier/marche.jpg";
 
+// Photos of a custom oak staircase being made in the workshop
+import atelierStaircase1 from "@/ateliers/esclaier chene marche arrondie.jpeg";
+import atelierStaircase2 from "@/ateliers/esclaier avec rambarde metal.jpeg";
+import atelierStaircase3 from "@/ateliers/escalier monté dans l'atelier.jpeg";
+import atelierStaircase4 from "@/ateliers/escalier en cours de fabrication.jpeg";
+import atelierStaircase5 from "@/ateliers/escalier chene avant pose.jpeg";
+import atelierStaircase6 from "@/ateliers/escalier bois.jpeg";
+import atelierStaircase7 from "@/ateliers/escalier avec contremarche.jpeg";
+
 // Team photos
 import equipe1 from "@/assets/Notresequipes/1005217579343615911.jfif";
 import equipe2 from "@/assets/Notresequipes/289497082297314460.jfif";
@@ -116,6 +125,15 @@ export const assets = {
     fabrication: atelierFabrication,
     assemblage: atelierAssemblage,
     marche: atelierMarche,
+    staircasePhotos: [
+      atelierStaircase1,
+      atelierStaircase2,
+      atelierStaircase3,
+      atelierStaircase4,
+      atelierStaircase5,
+      atelierStaircase6,
+      atelierStaircase7,
+    ],
     fabricationPhotos: [
       "https://cdn.builder.io/api/v1/image/assets%2Ff7b1a2299aed471aac89d3d912c3a107%2F0325c9b1faf84649885bb075ab4a039e?format=webp&width=800&height=1200",
       "https://cdn.builder.io/api/v1/image/assets%2Ff7b1a2299aed471aac89d3d912c3a107%2F76cc81958d3844ecbf3acaac914bacbc?format=webp&width=800&height=1200",
