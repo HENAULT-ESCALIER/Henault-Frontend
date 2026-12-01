@@ -341,13 +341,20 @@ function Index() {
       {/* Centered Intro Section (Matching TILO "The perfect covering" layout) */}
       <section className="home-story scroll-reveal" aria-labelledby="story-title">
         <div className="section-intro-centered">
-          <p className="eyebrow">Le sur mesure sans compromis</p>
-          <h2 id="story-title">Un escalier pensé pour votre espace</h2>
+          <p className="eyebrow">Escalier sur mesure</p>
+          <h2 id="story-title">Un escalier pensé pour votre intérieur</h2>
           <div className="rule-centered" />
           <p className="intro-text">
-            Chaque projet commence par une écoute attentive et un rendez-vous conseil. Nous prenons le
-            temps de comprendre votre maison, vos usages et vos volumes avant de fabriquer
-            l'escalier qui s'accordera parfaitement à votre intérieur.
+            Droit, quart tournant, deux quarts tournants, contemporain, sans contremarche… : chaque
+            escalier est conçu sur mesure pour s'intégrer harmonieusement à votre intérieur.{" "}
+            <strong>Chaque escalier prend forme à partir de vos envies et de vos besoins.</strong>
+          </p>
+          <p className="intro-text">
+            <strong>
+              Nous le concevons avec vous et le fabriquons sur mesure dans nos ateliers de Binas.
+            </strong>{" "}
+            De la conception à la pose, nous vous accompagnons dans votre projet à Blois, Orléans,
+            Tours, Chartres, Dreux ou Versailles.
           </p>
         </div>
 
