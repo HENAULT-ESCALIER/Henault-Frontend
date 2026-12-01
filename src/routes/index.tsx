@@ -14,7 +14,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { assets, pageHead } from "@/lib/site-assets";
 import { interventionZones } from "@/lib/intervention-zones";
 import { FinancingPopup } from "@/components/financing-popup";
-import { postToBackend } from "@/lib/backend-api";
+import { sendFormSubmission } from "@/lib/email-submissions";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/")({
@@ -75,6 +75,7 @@ function Index() {
   const [selectedStairType, setSelectedStairType] = useState<string>("Escalier encloisonné");
   const [wantsFinancing, setWantsFinancing] = useState(false);
   const [rdvSubmitted, setRdvSubmitted] = useState(false);
+  const [rdvSubmitting, setRdvSubmitting] = useState(false);
   const devisFormRef = useRef<HTMLFormElement>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isSliderPaused, setIsSliderPaused] = useState(false);
@@ -164,50 +165,39 @@ function Index() {
     const address = String(formData.get("address") || "");
     const notes = String(formData.get("notes") || "");
 
+    setRdvSubmitting(true);
     try {
-      await postToBackend("/api/quotes", {
-        stairType,
-        material,
-        projectNature,
-        delay,
-        dimensions,
-        fullName,
-        phone,
-        email,
-        city,
-        financing: wantsFinancing,
+      await sendFormSubmission({
+        data: {
+          type: "appointment",
+          stairType,
+          material,
+          projectNature,
+          delay,
+          dimensions,
+          city,
+          financing: wantsFinancing,
+          sector,
+          slot,
+          date,
+          fullName,
+          phone,
+          email,
+          address,
+          notes,
+          contactConsent: formData.get("contactConsent") === "on",
+          privacyConsent: formData.get("privacyConsent") === "on",
+        },
       });
     } catch {
       toast.error("L'envoi de votre demande a échoué. Merci de réessayer.");
+      setRdvSubmitting(false);
       return;
     }
 
-    const mailSubject = `Demande de devis et rendez-vous - ${fullName} (${sector})`;
-    const mailBody = `DEMANDE DE DEVIS ET RENDEZ-VOUS EN LIGNE\n\n` +
-      `PROJET :\n` +
-      `Type d'escalier : ${stairType}\n` +
-      `Matériau : ${material}\n` +
-      `Nature du chantier : ${projectNature}\n` +
-      `Délai : ${delay}\n` +
-      `Dimensions / descriptif : ${dimensions}\n` +
-      `Financement ARKEA souhaité : ${wantsFinancing ? "Oui" : "Non"}\n\n` +
-      `RENDEZ-VOUS :\n` +
-      `Secteur d'intervention : ${sector}\n` +
-      `Date souhaitée : ${date}\n` +
-      `Créneau horaire : ${slot}\n` +
-      `Adresse complète : ${address}\n` +
-      `Remarques / Accès : ${notes}\n\n` +
-      `COORDONNÉES CLIENT :\n` +
-      `Nom et Prénom : ${fullName}\n` +
-      `Téléphone : ${phone}\n` +
-      `E-mail : ${email}\n\n` +
-      `Horaires atelier : Lundi au vendredi, 9h00-12h30 et 13h30-18h00\n` +
-      `Hénault Escalier - 9 rue du Bout de la ville, 41240 Binas`;
-
-    window.location.href = `mailto:secretariat.henaultescalier@gmail.com?subject=${encodeURIComponent(
-      mailSubject,
-    )}&body=${encodeURIComponent(mailBody)}`;
     setRdvSubmitted(true);
+    setRdvSubmitting(false);
+    toast.success("Votre demande de devis et de rendez-vous a bien été envoyée.");
   }
 
   return (
@@ -882,7 +872,7 @@ function Index() {
                 </div>
 
                 <label className="form-consent">
-                  <input type="checkbox" required />
+                  <input type="checkbox" name="contactConsent" required />
                   <span>
                     J'autorise Hénault Escalier à me contacter pour confirmer la date de la visite de
                     mesure.
@@ -890,7 +880,7 @@ function Index() {
                 </label>
 
                 <label className="form-consent">
-                  <input type="checkbox" required />
+                  <input type="checkbox" name="privacyConsent" required />
                   <span>
                     J'accepte que Hénault Escalier utilise mes coordonnées pour me recontacter
                     conformément à la{" "}
@@ -906,8 +896,8 @@ function Index() {
                 </label>
 
                 <div className="form-submit-row">
-                  <button type="submit" className="site-cta-btn">
-                    Confirmer ma demande de visite <ArrowRight size={16} />
+                  <button type="submit" className="site-cta-btn" disabled={rdvSubmitting}>
+                    {rdvSubmitting ? "Envoi en cours…" : "Confirmer ma demande de visite"} <ArrowRight size={16} />
                   </button>
                   <span style={{ fontSize: "12px", color: "var(--muted-foreground)" }}>
                     Créneaux : Lun au Ven, 9h-12h30 et 13h30-18h
