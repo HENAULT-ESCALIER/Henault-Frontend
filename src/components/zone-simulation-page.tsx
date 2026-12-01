@@ -2,38 +2,42 @@ import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronRight, ClipboardList, Ruler } from "lucide-react";
 import type { InterventionZone } from "@/lib/intervention-zones";
-
-
-const quoteEmail = "secretariat.henaultescalier@gmail.com";
+import { sendFormSubmission } from "@/lib/email-submissions";
+import { toast } from "sonner";
 
 export function ZoneSimulationPage({ zone }: { zone: InterventionZone }) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const details = [
-      "DEMANDE DE SIMULATION DE DEVIS — ESCALIER SUR MESURE",
-      "",
-      `Secteur : ${zone.name} (${zone.department})`,
-      `Type d’escalier : ${formData.get("stairType")}`,
-      `Matériau : ${formData.get("material")}`,
-      `Nature du projet : ${formData.get("projectNature")}`,
-      `Délai souhaité : ${formData.get("delay")}`,
-      `Dimensions / précisions : ${formData.get("dimensions") || "Non renseignées"}`,
-      "",
-      "COORDONNÉES",
-      `Nom : ${formData.get("fullName")}`,
-      `Téléphone : ${formData.get("phone")}`,
-      `E-mail : ${formData.get("email")}`,
-      `Commune / code postal : ${formData.get("city")}`,
-      "",
-      "Hénault Escalier — 9 rue du Bout de la ville, 41240 Binas",
-    ].join("\n");
-    const subject = `Simulation de devis escalier à ${zone.name} - ${formData.get("fullName")}`;
-
-    window.location.href = `mailto:${quoteEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details)}`;
+    setSubmitting(true);
+    try {
+      await sendFormSubmission({
+        data: {
+          type: "quote",
+          zone: zone.name,
+          department: zone.department,
+          stairType: String(formData.get("stairType") || ""),
+          material: String(formData.get("material") || ""),
+          projectNature: String(formData.get("projectNature") || ""),
+          delay: String(formData.get("delay") || ""),
+          dimensions: String(formData.get("dimensions") || ""),
+          fullName: String(formData.get("fullName") || ""),
+          phone: String(formData.get("phone") || ""),
+          email: String(formData.get("email") || ""),
+          city: String(formData.get("city") || ""),
+          consent: formData.get("consent") === "on",
+        },
+      });
+    } catch {
+      toast.error("L'envoi de votre demande a échoué. Merci de réessayer.");
+      setSubmitting(false);
+      return;
+    }
     setSubmitted(true);
+    setSubmitting(false);
   }
 
   return (
@@ -55,17 +59,26 @@ export function ZoneSimulationPage({ zone }: { zone: InterventionZone }) {
           <p className="eyebrow">Votre projet à {zone.name} · Réponse personnalisée</p>
           <h1 id="simulation-title">Préparons le budget de votre escalier</h1>
           <p>
-            Quelques informations nous aideront à comprendre votre projet à {zone.name} ({zone.department}).
-            Notre équipe étudiera votre demande et vous recontactera pour établir un devis adapté.
+            Quelques informations nous aideront à comprendre votre projet à {zone.name} (
+            {zone.department}). Notre équipe étudiera votre demande et vous recontactera pour
+            établir un devis adapté.
           </p>
           <div className="simulation-promises">
-            <span><Check size={17} aria-hidden="true" /> Étude gratuite et sans engagement</span>
-            <span><Check size={17} aria-hidden="true" /> Conseils d’un fabricant depuis 1931</span>
-            <span><Check size={17} aria-hidden="true" /> Prise de mesures à domicile si nécessaire</span>
+            <span>
+              <Check size={17} aria-hidden="true" /> Étude gratuite et sans engagement
+            </span>
+            <span>
+              <Check size={17} aria-hidden="true" /> Conseils d’un fabricant depuis 1931
+            </span>
+            <span>
+              <Check size={17} aria-hidden="true" /> Prise de mesures à domicile si nécessaire
+            </span>
           </div>
         </div>
         <aside className="simulation-info-card" aria-label="Comment fonctionne la simulation">
-          <span className="simulation-info-icon"><ClipboardList size={23} aria-hidden="true" /></span>
+          <span className="simulation-info-icon">
+            <ClipboardList size={23} aria-hidden="true" />
+          </span>
           <p className="eyebrow">Comment ça marche ?</p>
           <h2>Une première estimation, puis un échange avec notre équipe</h2>
           <p>
@@ -73,7 +86,9 @@ export function ZoneSimulationPage({ zone }: { zone: InterventionZone }) {
             Cette demande ne calcule pas un tarif automatique : elle nous permet de préparer une
             estimation vraiment adaptée.
           </p>
-          <div className="simulation-info-foot"><Ruler size={17} aria-hidden="true" /> Réponse sous 48h ouvrées</div>
+          <div className="simulation-info-foot">
+            <Ruler size={17} aria-hidden="true" /> Réponse sous 48h ouvrées
+          </div>
         </aside>
       </section>
 
@@ -156,32 +171,44 @@ export function ZoneSimulationPage({ zone }: { zone: InterventionZone }) {
               </label>
               <label className="simulation-field">
                 <span>Commune ou code postal *</span>
-                <input name="city" type="text" defaultValue={zone.name} autoComplete="postal-code" required />
+                <input
+                  name="city"
+                  type="text"
+                  defaultValue={zone.name}
+                  autoComplete="postal-code"
+                  required
+                />
               </label>
             </div>
           </div>
 
           <label className="simulation-consent">
-            <input type="checkbox" required />
+            <input type="checkbox" name="consent" required />
             <span>
-              J’accepte que Hénault Escalier utilise mes coordonnées pour me recontacter au sujet
-              de ma demande, conformément à la{" "}
-              <a href="https://escalier-henault.fr/politique-de-confidentialite/" target="_blank" rel="noreferrer">
+              J’accepte que Hénault Escalier utilise mes coordonnées pour me recontacter au sujet de
+              ma demande, conformément à la{" "}
+              <a
+                href="https://escalier-henault.fr/politique-de-confidentialite/"
+                target="_blank"
+                rel="noreferrer"
+              >
                 politique de confidentialité
-              </a>.
+              </a>
+              .
             </span>
           </label>
 
           <div className="simulation-submit-row">
-            <button type="submit" className="site-cta-btn">
-              Recevoir mon étude personnalisée <ArrowRight size={17} aria-hidden="true" />
+            <button type="submit" className="site-cta-btn" disabled={submitting}>
+              {submitting ? "Envoi en cours…" : "Recevoir mon étude personnalisée"}{" "}
+              <ArrowRight size={17} aria-hidden="true" />
             </button>
             <span>Sans engagement · Les tarifs sont confirmés après étude de votre projet.</span>
           </div>
           {submitted && (
             <p className="simulation-success" role="status">
-              Votre demande est prête dans votre logiciel de messagerie. Envoyez le message pour que
-              notre équipe puisse vous répondre.
+              Votre demande a bien été envoyée. Notre équipe vous recontactera au sujet de votre
+              projet.
             </p>
           )}
         </form>
