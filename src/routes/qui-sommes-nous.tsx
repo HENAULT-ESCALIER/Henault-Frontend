@@ -14,6 +14,37 @@ export const Route = createFileRoute("/qui-sommes-nous")({
 });
 
 function About() {
+  const staircasePhotos = [
+    {
+      src: assets.atelier.staircasePhotos[0],
+      alt: "Marches arrondies de l'escalier en chêne dans l'atelier",
+    },
+    {
+      src: assets.atelier.staircasePhotos[1],
+      alt: "Escalier en chêne avec rambarde en métal en atelier",
+    },
+    {
+      src: assets.atelier.staircasePhotos[2],
+      alt: "Vue d'ensemble de l'escalier monté dans l'atelier",
+    },
+    {
+      src: assets.atelier.staircasePhotos[3],
+      alt: "Escalier en chêne en cours de fabrication",
+    },
+    {
+      src: assets.atelier.staircasePhotos[4],
+      alt: "Escalier en chêne avant son départ en pose",
+    },
+    {
+      src: assets.atelier.staircasePhotos[5],
+      alt: "Vue de l'escalier en bois fabriqué dans l'atelier",
+    },
+    {
+      src: assets.atelier.staircasePhotos[6],
+      alt: "Marches et contremarches de l'escalier en chêne",
+    },
+  ];
+
   return (
     <main>
       {/* Intro hero band */}
@@ -186,6 +217,22 @@ function About() {
               style={{ width: "100%", height: "240px", objectFit: "cover" }}
               loading="lazy"
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="about-workshop-gallery" aria-labelledby="about-workshop-gallery-title">
+        <div className="about-workshop-gallery-inner">
+          <div className="about-workshop-gallery-heading">
+            <p className="eyebrow">Fabrication artisanale à Binas</p>
+            <h2 id="about-workshop-gallery-title">
+              Dans nos ateliers : un escalier en chêne en cours de fabrication
+            </h2>
+          </div>
+          <div className="about-workshop-gallery-grid">
+            {staircasePhotos.map(({ src, alt }) => (
+              <img key={src} src={src} alt={alt} loading="lazy" />
+            ))}
           </div>
         </div>
       </section>
