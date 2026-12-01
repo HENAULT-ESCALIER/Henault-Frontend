@@ -264,11 +264,12 @@ h1,h2 {font-size:32px;} p {margin:0 0 18px;} a {text-decoration:none;} img {disp
 
 /* Centered Intro Section */
 .home-story {max-width:1320px;margin:auto;padding:65px 4% 85px;}
-.section-intro-centered {max-width:860px;margin:0 auto 60px;text-align:center;}
+.section-intro-centered {max-width:1200px;margin:0 auto 60px;text-align:center;}
 .section-intro-centered .eyebrow {margin-bottom:12px;font-size:12px;letter-spacing:.14em;}
 .section-intro-centered h2 {font-size:clamp(32px,3.4vw,44px);margin:0 0 16px;color:var(--primary);line-height:1.2;}
 .rule-centered {width:58px;height:3px;background:var(--accent);margin:0 auto 20px;}
 .section-intro-centered .intro-text {font-family:Georgia,serif;font-size:17px;line-height:1.85;color:var(--muted-foreground);margin:0;}
+.section-intro-centered .intro-text + .intro-text {margin-top:16px;}
 
 /* 4 Alternating Story Rows (Tilo style: spacious, bold typography & large photos) */
 .story-rows {display:flex;flex-direction:column;gap:65px;}
