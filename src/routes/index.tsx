@@ -11,7 +11,7 @@ import {
   Star,
 } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { assets, pageHead } from "@/lib/site-assets";
+import { assets, pageHead } from "@/lib/site-assets"; 
 import { interventionZones } from "@/lib/intervention-zones";
 import { FinancingPopup } from "@/components/financing-popup";
 import { sendFormSubmission } from "@/lib/email-submissions";
@@ -366,13 +366,12 @@ function Index() {
               <div className="story-meta-tag">
                 <span className="story-tag-label">01 - Escalier à palier sur mesure</span>
               </div>
-              <h3>Escalier à palier sur mesure en Loir-et-Cher</h3>
-              <p className="story-kicker">Un escalier qui se remarque.</p>
+              <h3> Escalier sur mesure</h3>
+              <p className="story-kicker">Un escalier pensé pour votre intérieur.</p>
               <p className="story-desc">
-                Escalier en U avec palier, balancé ou en L : l'escalier à palier relie vos niveaux
-                avec élégance et s'adapte à votre volume. Chaque escalier est dessiné sur mesure et
-                fabriqué en bois dans nos ateliers de Binas, puis posé chez vous à Blois, Orléans,
-                Tours, Chartres, Dreux ou Versailles.
+                Droit, quart tournant, deux quarts tournant, contemporain, sans contremarche,... : chaque escalier est conçu sur mesure pour s'intégrer harmonieusement à votre intérieur.  Chaque escalier prend forme à partir de vos envies et de vos besoins.  
+                <br/>
+                Nous le concevons avec vous et le fabriquons sur mesure dans nos ateliers de Binas.  De la conception à la pose, nous vous accompagnons dans votre projet à Blois, Orléans, Tours, Chartres, Dreux ou Versailles.
               </p>
               <div>
                 <button
