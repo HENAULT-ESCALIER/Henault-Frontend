@@ -202,15 +202,17 @@ h1,h2 {font-size:32px;} p {margin:0 0 18px;} a {text-decoration:none;} img {disp
 .stair-type-gallery {max-width:1180px;margin:0 auto;padding:20px 0 75px;}
 .stair-type-gallery-heading {display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px;}
 .stair-type-gallery-heading > p {max-width:360px;margin:0;color:var(--muted-foreground);font-family:Georgia,serif;}
-.stair-type-photo-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
-.stair-type-photo {margin:0;overflow:hidden;background:var(--secondary);}
+.stair-type-photo-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;}
+.stair-type-photo {grid-column:span 2;margin:0;overflow:hidden;background:var(--secondary);}
+.stair-type-photo:nth-child(3n+1):nth-last-child(2),.stair-type-photo:nth-child(3n+2):last-child {grid-column:span 3;}
+.stair-type-photo:nth-child(3n+1):last-child {grid-column:3 / span 2;}
 .stair-type-photo img {width:100%;height:320px;object-fit:cover;transition:transform .5s ease;}
 .stair-type-photo:hover img {transform:scale(1.035);}
 .stair-type-contact {max-width:1180px;margin:0 auto;padding:38px 42px;background:var(--secondary);display:flex;align-items:center;justify-content:space-between;gap:30px;}
 .stair-type-contact h2 {font-size:27px;margin-bottom:10px;}
 .stair-type-contact p:not(.eyebrow) {margin:0;color:var(--muted-foreground);}
-@media(max-width:800px){.stair-type-hero{grid-template-columns:1fr 1fr;gap:32px;min-height:0;padding:25px 0 55px;}.stair-type-hero-photo img{height:410px;}.stair-type-story{gap:35px;}.stair-type-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.stair-type-photo img{height:280px;}}
-@media(max-width:600px){.stair-type-page{padding:0 20px 50px;}.stair-breadcrumb{padding:18px 0;gap:6px;font-size:10px;}.stair-type-hero{grid-template-columns:1fr;gap:28px;padding:25px 0 45px;}.stair-type-copy h1{font-size:36px;}.stair-type-lede{font-size:16px;}.stair-type-hero-photo img{height:auto;aspect-ratio:.95;}.stair-type-hero-photo figcaption{font-size:10px;}.stair-type-story{grid-template-columns:1fr;gap:15px;padding:40px 0;margin-top:0;}.stair-type-story h2,.stair-type-gallery h2{font-size:27px;}.stair-type-benefits{grid-template-columns:1fr;gap:17px;margin-bottom:48px;padding:24px;}.stair-type-gallery{padding:5px 0 48px;}.stair-type-gallery-heading{display:block;}.stair-type-gallery-heading > p{margin-top:12px;}.stair-type-photo-grid{grid-template-columns:1fr 1fr;gap:10px;}.stair-type-photo img{height:auto;aspect-ratio:.8;}.stair-type-contact{align-items:flex-start;flex-direction:column;padding:28px 22px;}.stair-type-contact h2{font-size:23px;}}
+@media(max-width:800px){.stair-type-hero{grid-template-columns:1fr 1fr;gap:32px;min-height:0;padding:25px 0 55px;}.stair-type-hero-photo img{height:410px;}.stair-type-story{gap:35px;}.stair-type-photo{grid-column:span 3;}.stair-type-photo:last-child:nth-child(2n+1){grid-column:1 / -1;}.stair-type-photo img{height:280px;}}
+@media(max-width:600px){.stair-type-page{padding:0 20px 50px;}.stair-breadcrumb{padding:18px 0;gap:6px;font-size:10px;}.stair-type-hero{grid-template-columns:1fr;gap:28px;padding:25px 0 45px;}.stair-type-copy h1{font-size:36px;}.stair-type-lede{font-size:16px;}.stair-type-hero-photo img{height:auto;aspect-ratio:.95;}.stair-type-hero-photo figcaption{font-size:10px;}.stair-type-story{grid-template-columns:1fr;gap:15px;padding:40px 0;margin-top:0;}.stair-type-story h2,.stair-type-gallery h2{font-size:27px;}.stair-type-benefits{grid-template-columns:1fr;gap:17px;margin-bottom:48px;padding:24px;}.stair-type-gallery{padding:5px 0 48px;}.stair-type-gallery-heading{display:block;}.stair-type-gallery-heading > p{margin-top:12px;}.stair-type-photo-grid{gap:10px;}.stair-type-photo img{height:auto;aspect-ratio:.8;}.stair-type-contact{align-items:flex-start;flex-direction:column;padding:28px 22px;}.stair-type-contact h2{font-size:23px;}}
 .contact-address address {font-family:Georgia,serif;font-style:normal;font-size:15px;color:var(--muted-foreground);padding-top:10px;line-height:1.7;}
 .contact-address address a,.contact-address address > div {display:flex;align-items:baseline;gap:14px;margin-bottom:9px;color:inherit;}
 .contact-address address a {text-decoration:underline;overflow-wrap:anywhere;}
