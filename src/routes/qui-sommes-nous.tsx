@@ -1,5 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Hammer, HeartHandshake, ShieldCheck, Trophy } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Hammer,
+  HeartHandshake,
+  ShieldCheck,
+  Trophy,
+  X,
+} from "lucide-react";
 import { assets, pageHead } from "@/lib/site-assets";
 import { Button } from "@/components/ui/button";
 
@@ -14,6 +24,8 @@ export const Route = createFileRoute("/qui-sommes-nous")({
 });
 
 function About() {
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+
   const staircasePhotos = [
     {
       src: assets.atelier.staircasePhotos[0],
@@ -44,6 +56,33 @@ function About() {
       alt: "Marches et contremarches de l'escalier en chêne",
     },
   ];
+
+  useEffect(() => {
+    if (selectedPhotoIndex === null) return;
+
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedPhotoIndex(null);
+      if (event.key === "ArrowLeft") {
+        setSelectedPhotoIndex((current) =>
+          current === null ? null : (current - 1 + staircasePhotos.length) % staircasePhotos.length,
+        );
+      }
+      if (event.key === "ArrowRight") {
+        setSelectedPhotoIndex((current) =>
+          current === null ? null : (current + 1) % staircasePhotos.length,
+        );
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = oldOverflow;
+    };
+  }, [selectedPhotoIndex, staircasePhotos.length]);
 
   return (
     <main>
@@ -95,15 +134,15 @@ function About() {
             <span className="rule" />
             <div className="copy-text">
               <p>
-                Dans notre atelier de Binas, le travail est réalisé selon les méthodes de la menuiserie
-                traditionnelle, avec le tour de main éprouvé de compagnons expérimentés. Nous travaillons
-                principalement le chêne français, le hêtre et l'hévéa, ainsi que le métal thermolaqué et
-                le verre securit.
+                Dans notre atelier de Binas, le travail est réalisé selon les méthodes de la
+                menuiserie traditionnelle, avec le tour de main éprouvé de compagnons expérimentés.
+                Nous travaillons principalement le chêne français, le hêtre et l'hévéa, ainsi que le
+                métal thermolaqué et le verre securit.
               </p>
               <p>
                 Ici, aucun escalier n'est standard ni préfabriqué à la chaîne. Chaque limon, marche,
-                balustre ou garde-corps fait l'objet d'un tracé d'épure précis et d'un montage à blanc
-                en atelier pour garantir un ajustement millimétrique le jour de la pose.
+                balustre ou garde-corps fait l'objet d'un tracé d'épure précis et d'un montage à
+                blanc en atelier pour garantir un ajustement millimétrique le jour de la pose.
               </p>
             </div>
           </div>
@@ -111,66 +150,167 @@ function About() {
       </section>
 
       {/* Les 4 piliers Hénault */}
-      <section style={{ padding: "80px max(32px, calc((100% - 1040px) / 2)) 90px", background: "var(--background)" }}>
+      <section
+        style={{
+          padding: "80px max(32px, calc((100% - 1040px) / 2)) 90px",
+          background: "var(--background)",
+        }}
+      >
         <div style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto 50px" }}>
           <p className="eyebrow">Nos engagements</p>
-          <h2 style={{ fontSize: "32px", margin: "0 0 16px" }}>Ce qui fait la différence Hénault</h2>
+          <h2 style={{ fontSize: "32px", margin: "0 0 16px" }}>
+            Ce qui fait la différence Hénault
+          </h2>
           <p style={{ fontFamily: "Georgia, serif", color: "var(--muted-foreground)", margin: 0 }}>
             Des choix clairs et sans compromis au service de la pérennité de votre ouvrage.
           </p>
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "24px" }}>
-          <div style={{ flex: "0 1 calc((100% - 48px) / 3)", minWidth: "230px", background: "var(--secondary)", padding: "30px 24px", borderTop: "3px solid var(--accent)" }}>
+          <div
+            style={{
+              flex: "0 1 calc((100% - 48px) / 3)",
+              minWidth: "230px",
+              background: "var(--secondary)",
+              padding: "30px 24px",
+              borderTop: "3px solid var(--accent)",
+            }}
+          >
             <Trophy size={28} style={{ color: "var(--primary)", marginBottom: "16px" }} />
             <h3 style={{ fontSize: "18px", margin: "0 0 10px" }}>Depuis 1931</h3>
-            <p style={{ fontFamily: "Georgia, serif", fontSize: "13px", color: "var(--muted-foreground)", margin: 0 }}>
-              Plus de 90 ans d'histoire et de transmissions familiales ininterrompues dans le Loir-et-Cher.
+            <p
+              style={{
+                fontFamily: "Georgia, serif",
+                fontSize: "13px",
+                color: "var(--muted-foreground)",
+                margin: 0,
+              }}
+            >
+              Plus de 90 ans d'histoire et de transmissions familiales ininterrompues dans le
+              Loir-et-Cher.
             </p>
           </div>
 
-          <div style={{ flex: "0 1 calc((100% - 48px) / 3)", minWidth: "230px", background: "var(--secondary)", padding: "30px 24px", borderTop: "3px solid var(--accent)" }}>
+          <div
+            style={{
+              flex: "0 1 calc((100% - 48px) / 3)",
+              minWidth: "230px",
+              background: "var(--secondary)",
+              padding: "30px 24px",
+              borderTop: "3px solid var(--accent)",
+            }}
+          >
             <Hammer size={28} style={{ color: "var(--primary)", marginBottom: "16px" }} />
             <h3 style={{ fontSize: "18px", margin: "0 0 10px" }}>100% Atelier local</h3>
-            <p style={{ fontFamily: "Georgia, serif", fontSize: "13px", color: "var(--muted-foreground)", margin: 0 }}>
-              De la découpe des grumes à la finition finale, toute la fabrication est réalisée sur place à Binas.
+            <p
+              style={{
+                fontFamily: "Georgia, serif",
+                fontSize: "13px",
+                color: "var(--muted-foreground)",
+                margin: 0,
+              }}
+            >
+              De la découpe des grumes à la finition finale, toute la fabrication est réalisée sur
+              place à Binas.
             </p>
           </div>
 
-          <div style={{ flex: "0 1 calc((100% - 48px) / 3)", minWidth: "230px", background: "var(--secondary)", padding: "30px 24px", borderTop: "3px solid var(--accent)" }}>
+          <div
+            style={{
+              flex: "0 1 calc((100% - 48px) / 3)",
+              minWidth: "230px",
+              background: "var(--secondary)",
+              padding: "30px 24px",
+              borderTop: "3px solid var(--accent)",
+            }}
+          >
             <HeartHandshake size={28} style={{ color: "var(--primary)", marginBottom: "16px" }} />
             <h3 style={{ fontSize: "18px", margin: "0 0 10px" }}>Zéro sous-traitance</h3>
-            <p style={{ fontFamily: "Georgia, serif", fontSize: "13px", color: "var(--muted-foreground)", margin: 0 }}>
-              La livraison et la pose sont assurées exclusivement par nos propres compagnons salariés.
+            <p
+              style={{
+                fontFamily: "Georgia, serif",
+                fontSize: "13px",
+                color: "var(--muted-foreground)",
+                margin: 0,
+              }}
+            >
+              La livraison et la pose sont assurées exclusivement par nos propres compagnons
+              salariés.
             </p>
           </div>
 
-          <div style={{ flex: "0 1 calc((100% - 48px) / 3)", minWidth: "230px", background: "var(--secondary)", padding: "30px 24px", borderTop: "3px solid var(--accent)" }}>
+          <div
+            style={{
+              flex: "0 1 calc((100% - 48px) / 3)",
+              minWidth: "230px",
+              background: "var(--secondary)",
+              padding: "30px 24px",
+              borderTop: "3px solid var(--accent)",
+            }}
+          >
             <ShieldCheck size={28} style={{ color: "var(--primary)", marginBottom: "16px" }} />
             <h3 style={{ fontSize: "18px", margin: "0 0 10px" }}>Garantie décennale</h3>
-            <p style={{ fontFamily: "Georgia, serif", fontSize: "13px", color: "var(--muted-foreground)", margin: 0 }}>
-              Chaque escalier est conçu dans le respect strict des normes de sécurité et de confort de passage.
+            <p
+              style={{
+                fontFamily: "Georgia, serif",
+                fontSize: "13px",
+                color: "var(--muted-foreground)",
+                margin: 0,
+              }}
+            >
+              Chaque escalier est conçu dans le respect strict des normes de sécurité et de confort
+              de passage.
             </p>
           </div>
 
-          <div style={{ flex: "0 1 calc((100% - 48px) / 3)", minWidth: "230px", background: "var(--secondary)", padding: "30px 24px", borderTop: "3px solid var(--accent)" }}>
+          <div
+            style={{
+              flex: "0 1 calc((100% - 48px) / 3)",
+              minWidth: "230px",
+              background: "var(--secondary)",
+              padding: "30px 24px",
+              borderTop: "3px solid var(--accent)",
+            }}
+          >
             <Trophy size={28} style={{ color: "var(--primary)", marginBottom: "16px" }} />
             <h3 style={{ fontSize: "18px", margin: "0 0 10px" }}>Une centaine par an</h3>
-            <p style={{ fontFamily: "Georgia, serif", fontSize: "13px", color: "var(--muted-foreground)", margin: 0 }}>
+            <p
+              style={{
+                fontFamily: "Georgia, serif",
+                fontSize: "13px",
+                color: "var(--muted-foreground)",
+                margin: 0,
+              }}
+            >
               Nous fabriquons et posons environ une centaine d'escaliers chaque année.
             </p>
           </div>
         </div>
       </section>
 
-      <section style={{ padding: "0 max(32px, calc((100% - 1040px) / 2)) 90px", background: "var(--background)" }}>
+      <section
+        style={{
+          padding: "0 max(32px, calc((100% - 1040px) / 2)) 90px",
+          background: "var(--background)",
+        }}
+      >
         <div style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto 40px" }}>
           <h2 style={{ fontSize: "32px", margin: 0 }}>Notre équipe</h2>
           <p style={{ marginTop: "16px", lineHeight: 1.7 }}>
-            Des artisans passionnés, formés à la menuiserie traditionnelle, qui fabriquent et posent chaque escalier à Binas.
+            Des artisans passionnés, formés à la menuiserie traditionnelle, qui fabriquent et posent
+            chaque escalier à Binas.
           </p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", justifyItems: "center", maxWidth: "1040px", margin: "0 auto", gap: "40px 20px" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            justifyItems: "center",
+            maxWidth: "1040px",
+            margin: "0 auto",
+            gap: "40px 20px",
+          }}
+        >
           {[
             {
               src: "https://cdn.builder.io/api/v1/image/assets%2F54c21d6833f344b988996012f4cdc772%2Fe74bc01a6e574b97a244b450b3199b8f?format=webp&width=800&height=1200",
@@ -186,10 +326,18 @@ function About() {
                 src={member.src}
                 alt={`${member.name}, ${member.role} chez Hénault Escalier`}
                 loading="lazy"
-                style={{ width: "220px", height: "220px", borderRadius: "50%", objectFit: "cover", boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}
+                style={{
+                  width: "220px",
+                  height: "220px",
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+                }}
               />
               <p style={{ margin: "16px 0 0", fontWeight: 700 }}>{member.name}</p>
-              <p style={{ margin: "4px 0 0", color: "var(--muted-foreground, #666)" }}>{member.role}</p>
+              <p style={{ margin: "4px 0 0", color: "var(--muted-foreground, #666)" }}>
+                {member.role}
+              </p>
             </div>
           ))}
         </div>
@@ -230,12 +378,74 @@ function About() {
             </h2>
           </div>
           <div className="about-workshop-gallery-grid">
-            {staircasePhotos.map(({ src, alt }) => (
-              <img key={src} src={src} alt={alt} loading="lazy" />
+            {staircasePhotos.map(({ src, alt }, index) => (
+              <button
+                key={src}
+                type="button"
+                className="about-workshop-gallery-item"
+                aria-label={`Agrandir la photo : ${alt}`}
+                onClick={() => setSelectedPhotoIndex(index)}
+              >
+                <img src={src} alt={alt} loading="lazy" />
+              </button>
             ))}
           </div>
         </div>
       </section>
+
+      {selectedPhotoIndex !== null && (
+        <div
+          className="photo-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={staircasePhotos[selectedPhotoIndex].alt}
+          onClick={() => setSelectedPhotoIndex(null)}
+        >
+          <Button
+            variant="ghost"
+            size="icon"
+            className="close-photo"
+            aria-label="Fermer la galerie"
+            autoFocus
+            onClick={() => setSelectedPhotoIndex(null)}
+          >
+            <X />
+          </Button>
+          <button
+            type="button"
+            className="photo-modal-arrow photo-modal-arrow-prev"
+            aria-label="Photo précédente"
+            onClick={(event) => {
+              event.stopPropagation();
+              setSelectedPhotoIndex(
+                (selectedPhotoIndex - 1 + staircasePhotos.length) % staircasePhotos.length,
+              );
+            }}
+          >
+            <ChevronLeft />
+          </button>
+          <div className="photo-modal-image" onClick={(event) => event.stopPropagation()}>
+            <img
+              src={staircasePhotos[selectedPhotoIndex].src}
+              alt={staircasePhotos[selectedPhotoIndex].alt}
+            />
+            <p>
+              {selectedPhotoIndex + 1} / {staircasePhotos.length}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="photo-modal-arrow photo-modal-arrow-next"
+            aria-label="Photo suivante"
+            onClick={(event) => {
+              event.stopPropagation();
+              setSelectedPhotoIndex((selectedPhotoIndex + 1) % staircasePhotos.length);
+            }}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+      )}
     </main>
   );
 }
