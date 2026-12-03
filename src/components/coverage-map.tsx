@@ -20,8 +20,7 @@ export function CoverageMap() {
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }).addTo(instance);
 
       for (const zone of interventionZones) {
@@ -41,10 +40,9 @@ export function CoverageMap() {
           .addTo(instance);
       }
 
-      instance.fitBounds(
-        L.latLngBounds(interventionZones.map((zone) => [zone.lat, zone.lng])),
-        { padding: [24, 24] },
-      );
+      instance.fitBounds(L.latLngBounds(interventionZones.map((zone) => [zone.lat, zone.lng])), {
+        padding: [24, 24],
+      });
     });
 
     return () => {

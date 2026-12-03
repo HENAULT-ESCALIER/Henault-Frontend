@@ -8,7 +8,7 @@ export interface InterventionZone {
 }
 
 export const interventionZones: InterventionZone[] = [
-  { slug: "romorantin", name: "Romorantin-Lanthenay", department: "41", note: "Atelier", lat: 47.3564, lng: 1.7339 },
+  { slug: "romorantin", name: "Romorantin-Lanthenay", department: "41", lat: 47.3564, lng: 1.7339 },
   { slug: "blois", name: "Blois", department: "41", lat: 47.5861, lng: 1.3359 },
   { slug: "vendome", name: "Vendôme", department: "41", lat: 47.7914, lng: 1.069 },
   { slug: "orleans", name: "Orléans", department: "45", lat: 47.9029, lng: 1.9093 },
@@ -20,7 +20,13 @@ export const interventionZones: InterventionZone[] = [
   { slug: "versailles", name: "Versailles", department: "78", lat: 48.8014, lng: 2.1301 },
 ];
 
-export const atelierZone = interventionZones[0];
+export const atelierZone = {
+  slug: "atelier-binas",
+  name: "Binas",
+  department: "41",
+  lat: 47.915178,
+  lng: 1.479866,
+};
 
 export function getInterventionZone(slug: string) {
   return interventionZones.find((zone) => zone.slug === slug);

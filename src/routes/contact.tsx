@@ -77,9 +77,9 @@ function Contact() {
                 <div>
                   <MapPin aria-hidden="true" />
                   <span>
-                    9 bis rue du Bout de la ville
+                    9 rue du Bout de la ville
                     <br />
-                    41200 Romorantin
+                    41240 Binas
                   </span>
                 </div>
               </address>
@@ -163,10 +163,10 @@ function Contact() {
           </div>
         </div>
       </section>
-      <section className="contact-map" aria-label="Localisation de Hénault Escalier à Romorantin">
+      <section className="contact-map" aria-label="Localisation de Hénault Escalier à Binas">
         <iframe
-          title="Carte - Hénault Escalier, Romorantin"
-          src="https://maps.google.com/maps?q=Henault%20Et%20Cie%209%20Rue%20du%20Bout%20de%20la%20Ville%2041200%20Romorantin&z=9&output=embed"
+          title="Carte - Hénault Escalier, Binas"
+          src="https://maps.google.com/maps?q=9%20Rue%20du%20Bout%20de%20la%20Ville%2041240%20Binas&z=10&output=embed"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen

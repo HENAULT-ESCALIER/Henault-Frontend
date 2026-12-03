@@ -3,10 +3,20 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
+import { atelierZone } from "@/lib/intervention-zones";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
+  it("uses the confirmed Binas address coordinates for the workshop map", () => {
+    expect(atelierZone).toMatchObject({
+      name: "Binas",
+      department: "41",
+      lat: 47.915178,
+      lng: 1.479866,
+    });
+  });
+
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
