@@ -301,16 +301,7 @@ function About() {
             chaque escalier à Binas.
           </p>
         </div>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
-            justifyItems: "center",
-            maxWidth: "1040px",
-            margin: "0 auto",
-            gap: "40px 20px",
-          }}
-        >
+        <div className="about-team-grid">
           {[
             { src: assets.team.christian, name: "Christian Tessier", role: "Gérant" },
             { src: assets.team.david, name: "David", role: "Chef d'atelier" },
@@ -321,18 +312,11 @@ function About() {
               role: "Apprenti menuisier-fabricant",
             },
           ].map((member) => (
-            <div key={member.name} style={{ width: "220px", textAlign: "center" }}>
+            <div key={member.name} className="about-team-member">
               <img
                 src={member.src}
                 alt={`${member.name}, ${member.role} chez Hénault Escalier`}
                 loading="lazy"
-                style={{
-                  width: "220px",
-                  height: "220px",
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
-                }}
               />
               <p style={{ margin: "16px 0 0", fontWeight: 700 }}>{member.name}</p>
               <p style={{ margin: "4px 0 0", color: "var(--muted-foreground, #666)" }}>
