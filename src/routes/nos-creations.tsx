@@ -373,7 +373,11 @@ function Gallery() {
                 Demander un devis gratuit <ArrowRight size={15} />
               </Link>
             </Button>
-            <Button asChild variant="outline" style={{ borderColor: "#ffffff", color: "#ffffff" }}>
+            <Button
+              asChild
+              variant="outline"
+              style={{ backgroundColor: "transparent", borderColor: "#ffffff", color: "#ffffff" }}
+            >
               <a href="tel:+33254824489">02 54 82 44 89</a>
             </Button>
           </div>
