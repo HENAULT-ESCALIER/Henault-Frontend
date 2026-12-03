@@ -87,7 +87,7 @@ function Contact() {
           </div>
           <div className="contact-form-column">
             <h2>Contactez-nous !</h2>
-            <form className="contact-form" onSubmit={submit}>
+            <form id="contact-form" className="contact-form" onSubmit={submit}>
               <div className="contact-name-fields">
                 <Input
                   name="firstName"
@@ -123,7 +123,7 @@ function Contact() {
               <Textarea
                 name="message"
                 aria-label="Message"
-                placeholder={"Message*\nMessage*"}
+                placeholder={"Votre Message*\n"}
                 required
               />
               <label className="contact-consent">

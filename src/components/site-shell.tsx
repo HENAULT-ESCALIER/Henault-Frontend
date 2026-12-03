@@ -41,22 +41,20 @@ export function SiteHeader() {
         >
           Qui sommes-nous
         </Link>
-        <Link
-          to="/nos-creations"
-          className={pathname.startsWith("/nos-creations") ? "active" : ""}
-        >
+        <Link to="/nos-creations" className={pathname.startsWith("/nos-creations") ? "active" : ""}>
           Nos réalisations
         </Link>
         <Link
           to="/nos-escaliers"
-          className={pathname.startsWith("/nos-escaliers") || pathname.startsWith("/escaliers") ? "active" : ""}
+          className={
+            pathname.startsWith("/nos-escaliers") || pathname.startsWith("/escaliers")
+              ? "active"
+              : ""
+          }
         >
           Nos escaliers
         </Link>
-        <Link
-          to="/amenagements"
-          className={pathname.startsWith("/amenagements") ? "active" : ""}
-        >
+        <Link to="/amenagements" className={pathname.startsWith("/amenagements") ? "active" : ""}>
           Aménagements
         </Link>
         <Link
@@ -65,13 +63,12 @@ export function SiteHeader() {
         >
           Zones d'intervention
         </Link>
-        <a href="/#devis-rdv" className="site-cta-small">
+        <Link to="/contact" hash="contact-form" className="site-cta-small">
           Demander un devis
-        </a>
+        </Link>
         <a href="/#devis-rdv" className="site-cta-outline">
           Prendre rendez-vous
         </a>
-
       </nav>
     </header>
   );
@@ -102,7 +99,10 @@ export function SiteFooter() {
             <br />
             Tél. : <a href="tel:+33254824489">02 54 82 44 89</a>
             <br />
-            Mail : <a href="mailto:secretariat.henaultescalier@gmail.com">secretariat.henaultescalier@gmail.com</a>
+            Mail :{" "}
+            <a href="mailto:secretariat.henaultescalier@gmail.com">
+              secretariat.henaultescalier@gmail.com
+            </a>
             <br />
             <small style={{ display: "block", marginTop: "6px", opacity: 0.85 }}>
               Atelier ouvert du lundi au vendredi : 9h00 à 12h30 et 13h30 à 18h00
@@ -118,7 +118,8 @@ export function SiteFooter() {
               </a>
             </div>
             <p style={{ margin: "0 0 8px", fontSize: "11px", opacity: 0.85 }}>
-              Intervention : Blois, Orléans, Tours, Chartres, Dreux, Versailles, Vendôme, Châteaudun, Beaugency
+              Intervention : Blois, Orléans, Tours, Chartres, Dreux, Versailles, Vendôme,
+              Châteaudun, Beaugency
             </p>
             <a
               href="https://escalier-henault.fr/politique-de-confidentialite/"

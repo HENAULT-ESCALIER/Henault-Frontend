@@ -11,7 +11,7 @@ import {
   Star,
 } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { assets, pageHead } from "@/lib/site-assets"; 
+import { assets, pageHead } from "@/lib/site-assets";
 import { interventionZones } from "@/lib/intervention-zones";
 import { FinancingPopup } from "@/components/financing-popup";
 import { sendFormSubmission } from "@/lib/email-submissions";
@@ -26,7 +26,6 @@ export const Route = createFileRoute("/")({
     ),
   component: Index,
 });
-
 
 const customerReviews = [
   {
@@ -270,9 +269,7 @@ function Index() {
       <section className="tilo-hero">
         <div className="tilo-hero-content">
           <p className="eyebrow">Fabricant d'escaliers sur mesure depuis 1931</p>
-          <h1 className="tilo-hero-title">
-            Votre escalier donne le ton à toute votre maison.
-          </h1>
+          <h1 className="tilo-hero-title">Votre escalier donne le ton à toute votre maison.</h1>
           <p className="hero-lede">
             Atelier menuiserie traditionnel et tradition familiale : nous concevons et fabriquons
             dans nos ateliers de Binas des escaliers sur mesure en bois, métal ou verre, dans le
@@ -280,13 +277,9 @@ function Index() {
           </p>
 
           <div className="cta-row">
-            <button
-              type="button"
-              onClick={() => handleSelectType("Escalier encloisonné")}
-              className="site-cta-btn"
-            >
+            <Link to="/contact" hash="contact-form" className="site-cta-btn">
               Demander un devis gratuit <ArrowRight size={16} />
-            </button>
+            </Link>
             <button type="button" onClick={handleOpenRdv} className="hero-tel-btn">
               <CalendarDays size={16} /> Prendre rendez-vous
             </button>
@@ -369,9 +362,13 @@ function Index() {
               <h3> Escalier sur mesure</h3>
               <p className="story-kicker">Un escalier pensé pour votre intérieur.</p>
               <p className="story-desc">
-                Droit, quart tournant, deux quarts tournant, contemporain, sans contremarche,... : chaque escalier est conçu sur mesure pour s'intégrer harmonieusement à votre intérieur.  Chaque escalier prend forme à partir de vos envies et de vos besoins.  
-                <br/>
-                Nous le concevons avec vous et le fabriquons sur mesure dans nos ateliers de Binas.  De la conception à la pose, nous vous accompagnons dans votre projet à Blois, Orléans, Tours, Chartres, Dreux ou Versailles.
+                Droit, quart tournant, deux quarts tournant, contemporain, sans contremarche,... :
+                chaque escalier est conçu sur mesure pour s'intégrer harmonieusement à votre
+                intérieur.  Chaque escalier prend forme à partir de vos envies et de vos besoins. 
+                <br />
+                Nous le concevons avec vous et le fabriquons sur mesure dans nos ateliers de Binas.
+                 De la conception à la pose, nous vous accompagnons dans votre projet à Blois,
+                Orléans, Tours, Chartres, Dreux ou Versailles.
               </p>
               <div>
                 <button
@@ -411,10 +408,10 @@ function Index() {
               <h3>Fabricant d'escaliers sur mesure depuis 1931</h3>
               <p className="story-kicker">À vos côtés depuis 1931.</p>
               <p className="story-desc">
-                Depuis 1931, les générations se succèdent dans les ateliers Hénault Escalier, à Binas,
-                dans le Loir-et-Cher. Même exigence, même amour du bois, de la tradition à
-                l'innovation. Le sur mesure est notre spécialité, et notre savoir-faire de menuiserie
-                traditionnelle nous permet de réaliser tous types d'escaliers.
+                Depuis 1931, les générations se succèdent dans les ateliers Hénault Escalier, à
+                Binas, dans le Loir-et-Cher. Même exigence, même amour du bois, de la tradition à
+                l'innovation. Le sur mesure est notre spécialité, et notre savoir-faire de
+                menuiserie traditionnelle nous permet de réaliser tous types d'escaliers.
               </p>
               <div>
                 <Link className="text-link" to="/qui-sommes-nous">
@@ -435,9 +432,9 @@ function Index() {
               <h3>Escalier deux quarts tournant en bois, fabricant à Binas</h3>
               <p className="story-kicker">Deux angles, un seul escalier.</p>
               <p className="story-desc">
-                Deux changements de direction qui optimisent l'espace et animent la circulation.
-                Nos artisans le fabriquent sur mesure et l'ajustent au millimètre pour votre maison
-                ou votre projet de rénovation.
+                Deux changements de direction qui optimisent l'espace et animent la circulation. Nos
+                artisans le fabriquent sur mesure et l'ajustent au millimètre pour votre maison ou
+                votre projet de rénovation.
               </p>
               <div>
                 <button
@@ -516,8 +513,8 @@ function Index() {
             <div className="complementary-card-body">
               <h3>Rangements & Placards sous escalier</h3>
               <p>
-                Tiroirs coulissants sur mesure, dressings intégrés, vestiaires et niches optimisant chaque
-                centimètre sous vos marches.
+                Tiroirs coulissants sur mesure, dressings intégrés, vestiaires et niches optimisant
+                chaque centimètre sous vos marches.
               </p>
               <button
                 type="button"
@@ -538,8 +535,8 @@ function Index() {
             <div className="complementary-card-body">
               <h3>Bibliothèques & Claustras sur mesure</h3>
               <p>
-                Claustras ajourés en bois massif, étagères et bibliothèques architecturales faisant le
-                lien entre vos pièces de vie.
+                Claustras ajourés en bois massif, étagères et bibliothèques architecturales faisant
+                le lien entre vos pièces de vie.
               </p>
               <button
                 type="button"
@@ -581,7 +578,9 @@ function Index() {
           <div>
             <p className="eyebrow">Avis vérifiés Google Business Profile</p>
             <h2 id="reviews-title">Ce que nos clients disent de nos réalisations</h2>
-            <p style={{ margin: 0, color: "var(--muted-foreground)", fontFamily: "Georgia, serif" }}>
+            <p
+              style={{ margin: 0, color: "var(--muted-foreground)", fontFamily: "Georgia, serif" }}
+            >
               Des chantiers soignés, des délais tenus et une fabrication locale sans sous-traitance.
             </p>
           </div>
@@ -630,7 +629,14 @@ function Index() {
         <div className="quote-header">
           <p className="eyebrow">Votre projet commence ici</p>
           <h2 id="form-heading">Demandez votre devis gratuit ou réservez votre visite</h2>
-          <p style={{ margin: 0, color: "var(--muted-foreground)", fontFamily: "Georgia, serif", fontSize: "16px" }}>
+          <p
+            style={{
+              margin: 0,
+              color: "var(--muted-foreground)",
+              fontFamily: "Georgia, serif",
+              fontSize: "16px",
+            }}
+          >
             Étude personnalisée et chiffrage clair sous 48h ouvrées. Nos techniciens se déplacent
             directement chez vous pour relever les dimensions précises de votre trémie.
           </p>
@@ -655,267 +661,269 @@ function Index() {
               </button>
             </nav>
 
-              <form
-                ref={devisFormRef}
-                onSubmit={handleProjectStepSubmit}
-                style={activeTab === "devis" ? undefined : { display: "none" }}
+            <form
+              ref={devisFormRef}
+              onSubmit={handleProjectStepSubmit}
+              style={activeTab === "devis" ? undefined : { display: "none" }}
+            >
+              <div className="form-grid-2">
+                <div className="form-field">
+                  <label htmlFor="stairType">Type d'escalier souhaité *</label>
+                  <select
+                    id="stairType"
+                    name="stairType"
+                    value={selectedStairType}
+                    onChange={(e) => setSelectedStairType(e.target.value)}
+                    required
+                  >
+                    <option value="Escalier encloisonné">Escalier encloisonné</option>
+                    <option value="Quart tournant">Escalier quart tournant</option>
+                    <option value="Deux quarts tournant">Escalier deux quarts tournant</option>
+                    <option value="Escalier Limon Centrale">Escalier Limon Centrale</option>
+                    <option value="Escalier avec garde-corps métal">
+                      Escalier avec garde-corps métal
+                    </option>
+                    <option value="Escalier métal">Escalier métal et bois</option>
+                    <option value="Escalier avec garde-corps vitré">
+                      Escalier avec garde-corps vitré
+                    </option>
+                    <option value="Rénovation d'escalier">Rénovation d'escalier existant</option>
+                  </select>
+                </div>
+
+                <div className="form-field">
+                  <label htmlFor="material">Matériau envisagé *</label>
+                  <select id="material" name="material" required>
+                    <option value="Chêne français massif">Chêne français massif</option>
+                    <option value="Hêtre">Hêtre blanc</option>
+                    <option value="Hévéa">Hévéa massif</option>
+                    <option value="Bois et structure acier peint">Bois et structure acier</option>
+                    <option value="À conseiller selon mon intérieur">
+                      À conseiller selon mon projet
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-grid-2">
+                <div className="form-field">
+                  <label htmlFor="projectNature">Nature du chantier</label>
+                  <select id="projectNature" name="projectNature">
+                    <option value="Rénovation / Remplacement d'escalier">
+                      Rénovation / Remplacement
+                    </option>
+                    <option value="Construction neuve">Construction neuve</option>
+                    <option value="Aménagement de combles / Mezzanine">
+                      Aménagement de combles
+                    </option>
+                  </select>
+                </div>
+
+                <div className="form-field">
+                  <label htmlFor="delay">Délai souhaité</label>
+                  <select id="delay" name="delay">
+                    <option value="Dès que possible (1 à 2 mois)">
+                      Dès que possible (1 à 2 mois)
+                    </option>
+                    <option value="Projet sous 3 à 6 mois">Projet sous 3 à 6 mois</option>
+                    <option value="Projet à moyen terme (plus de 6 mois)">Plus de 6 mois</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="dimensions">
+                  Dimensions approximatives, hauteur ou descriptif de vos envies
+                </label>
+                <textarea
+                  id="dimensions"
+                  name="dimensions"
+                  placeholder="Exemple : Hauteur sol à sol environ 2m75, trémie rectangulaire, souhait de contremarches fermées..."
+                />
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="city">Commune ou Code postal *</label>
+                <input
+                  id="city"
+                  name="city"
+                  type="text"
+                  placeholder="Ex : 41000 Blois ou 45000 Orléans"
+                  required
+                />
+              </div>
+
+              <label
+                className="form-consent"
+                style={{
+                  marginTop: "12px",
+                  marginBottom: "12px",
+                  background: "rgba(121, 202, 223, 0.12)",
+                  padding: "10px 14px",
+                  border: "1px solid var(--accent)",
+                  borderRadius: "4px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                }}
               >
-                <div className="form-grid-2">
-                  <div className="form-field">
-                    <label htmlFor="stairType">Type d'escalier souhaité *</label>
-                    <select
-                      id="stairType"
-                      name="stairType"
-                      value={selectedStairType}
-                      onChange={(e) => setSelectedStairType(e.target.value)}
-                      required
-                    >
-                      <option value="Escalier encloisonné">Escalier encloisonné</option>
-                      <option value="Quart tournant">Escalier quart tournant</option>
-                      <option value="Deux quarts tournant">Escalier deux quarts tournant</option>
-                      <option value="Escalier Limon Centrale">Escalier Limon Centrale</option>
-                      <option value="Escalier avec garde-corps métal">Escalier avec garde-corps métal</option>
-                      <option value="Escalier métal">Escalier métal et bois</option>
-                      <option value="Escalier avec garde-corps vitré">Escalier avec garde-corps vitré</option>
-                      <option value="Rénovation d'escalier">Rénovation d'escalier existant</option>
-                    </select>
-                  </div>
+                <input
+                  type="checkbox"
+                  name="financingArkea"
+                  checked={wantsFinancing}
+                  onChange={(e) => setWantsFinancing(e.target.checked)}
+                />
+                <span style={{ fontWeight: 600, color: "var(--primary)", fontSize: "13px" }}>
+                  Je souhaite être accompagné par notre partenaire ARKEA pour le financement de mon
+                  escalier
+                </span>
+              </label>
 
-                  <div className="form-field">
-                    <label htmlFor="material">Matériau envisagé *</label>
-                    <select id="material" name="material" required>
-                      <option value="Chêne français massif">Chêne français massif</option>
-                      <option value="Hêtre">Hêtre blanc</option>
-                      <option value="Hévéa">Hévéa massif</option>
-                      <option value="Bois et structure acier peint">Bois et structure acier</option>
-                      <option value="À conseiller selon mon intérieur">
-                        À conseiller selon mon projet
-                      </option>
-                    </select>
-                  </div>
-                </div>
+              <div className="form-submit-row">
+                <button type="submit" className="site-cta-btn">
+                  Suivant : coordonnées et rendez-vous <ArrowRight size={16} />
+                </button>
+                <span style={{ fontSize: "12px", color: "var(--muted-foreground)" }}>
+                  Étude personnalisée sous 48h ouvrées
+                </span>
+              </div>
+            </form>
 
-                <div className="form-grid-2">
-                  <div className="form-field">
-                    <label htmlFor="projectNature">Nature du chantier</label>
-                    <select id="projectNature" name="projectNature">
-                      <option value="Rénovation / Remplacement d'escalier">
-                        Rénovation / Remplacement
-                      </option>
-                      <option value="Construction neuve">Construction neuve</option>
-                      <option value="Aménagement de combles / Mezzanine">
-                        Aménagement de combles
-                      </option>
-                    </select>
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="delay">Délai souhaité</label>
-                    <select id="delay" name="delay">
-                      <option value="Dès que possible (1 à 2 mois)">
-                        Dès que possible (1 à 2 mois)
-                      </option>
-                      <option value="Projet sous 3 à 6 mois">Projet sous 3 à 6 mois</option>
-                      <option value="Projet à moyen terme (plus de 6 mois)">
-                        Plus de 6 mois
-                      </option>
-                    </select>
-                  </div>
+            <form
+              onSubmit={handleRdvSubmit}
+              style={activeTab === "rdv" ? undefined : { display: "none" }}
+            >
+              <div className="form-grid-2">
+                <div className="form-field">
+                  <label htmlFor="sector">Ville / Secteur d'intervention *</label>
+                  <select id="sector" name="sector" required>
+                    <option value="Blois (41)">Blois (41)</option>
+                    <option value="Vendôme (41)">Vendôme (41)</option>
+                    <option value="Romorantin et environs (41)">Romorantin et environs (41)</option>
+                    <option value="Orléans (45)">Orléans (45)</option>
+                    <option value="Beaugency (45)">Beaugency (45)</option>
+                    <option value="Tours (37)">Tours (37)</option>
+                    <option value="Chartres (28)">Chartres (28)</option>
+                    <option value="Châteaudun (28)">Châteaudun (28)</option>
+                    <option value="Dreux (28)">Dreux (28)</option>
+                    <option value="Versailles (78)">Versailles (78)</option>
+                  </select>
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="dimensions">
-                    Dimensions approximatives, hauteur ou descriptif de vos envies
-                  </label>
-                  <textarea
-                    id="dimensions"
-                    name="dimensions"
-                    placeholder="Exemple : Hauteur sol à sol environ 2m75, trémie rectangulaire, souhait de contremarches fermées..."
-                  />
+                  <label htmlFor="slot">Créneau horaire d'ouverture souhaité *</label>
+                  <select id="slot" name="slot" required>
+                    <option value="Matin : 9h00 à 12h30">Matin (9h00 à 12h30)</option>
+                    <option value="Après-midi : 13h30 à 18h00">Après-midi (13h30 à 18h00)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-grid-2">
+                <div className="form-field">
+                  <label htmlFor="date">Date indicative souhaitée *</label>
+                  <input id="date" name="date" type="date" required />
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="city">Commune ou Code postal *</label>
+                  <label htmlFor="rdvPhone">Numéro de téléphone *</label>
                   <input
-                    id="city"
-                    name="city"
-                    type="text"
-                    placeholder="Ex : 41000 Blois ou 45000 Orléans"
+                    id="rdvPhone"
+                    name="phone"
+                    type="tel"
+                    placeholder="06 12 34 56 78"
                     required
                   />
                 </div>
+              </div>
 
-                <label
-                  className="form-consent"
-                  style={{
-                    marginTop: "12px",
-                    marginBottom: "12px",
-                    background: "rgba(121, 202, 223, 0.12)",
-                    padding: "10px 14px",
-                    border: "1px solid var(--accent)",
-                    borderRadius: "4px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    name="financingArkea"
-                    checked={wantsFinancing}
-                    onChange={(e) => setWantsFinancing(e.target.checked)}
-                  />
-                  <span style={{ fontWeight: 600, color: "var(--primary)", fontSize: "13px" }}>
-                    Je souhaite être accompagné par notre partenaire ARKEA pour le financement de mon escalier
-                  </span>
-                </label>
-
-                <div className="form-submit-row">
-                  <button type="submit" className="site-cta-btn">
-                    Suivant : coordonnées et rendez-vous <ArrowRight size={16} />
-                  </button>
-                  <span style={{ fontSize: "12px", color: "var(--muted-foreground)" }}>
-                    Étude personnalisée sous 48h ouvrées
-                  </span>
-                </div>
-              </form>
-
-              <form
-                onSubmit={handleRdvSubmit}
-                style={activeTab === "rdv" ? undefined : { display: "none" }}
-              >
-                <div className="form-grid-2">
-                  <div className="form-field">
-                    <label htmlFor="sector">Ville / Secteur d'intervention *</label>
-                    <select id="sector" name="sector" required>
-                      <option value="Blois (41)">Blois (41)</option>
-                      <option value="Vendôme (41)">Vendôme (41)</option>
-                      <option value="Romorantin et environs (41)">Romorantin et environs (41)</option>
-                      <option value="Orléans (45)">Orléans (45)</option>
-                      <option value="Beaugency (45)">Beaugency (45)</option>
-                      <option value="Tours (37)">Tours (37)</option>
-                      <option value="Chartres (28)">Chartres (28)</option>
-                      <option value="Châteaudun (28)">Châteaudun (28)</option>
-                      <option value="Dreux (28)">Dreux (28)</option>
-                      <option value="Versailles (78)">Versailles (78)</option>
-                    </select>
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="slot">Créneau horaire d'ouverture souhaité *</label>
-                    <select id="slot" name="slot" required>
-                      <option value="Matin : 9h00 à 12h30">Matin (9h00 à 12h30)</option>
-                      <option value="Après-midi : 13h30 à 18h00">
-                        Après-midi (13h30 à 18h00)
-                      </option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="form-grid-2">
-                  <div className="form-field">
-                    <label htmlFor="date">Date indicative souhaitée *</label>
-                    <input id="date" name="date" type="date" required />
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="rdvPhone">Numéro de téléphone *</label>
-                    <input
-                      id="rdvPhone"
-                      name="phone"
-                      type="tel"
-                      placeholder="06 12 34 56 78"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="form-grid-2">
-                  <div className="form-field">
-                    <label htmlFor="rdvName">Nom et Prénom *</label>
-                    <input
-                      id="rdvName"
-                      name="fullName"
-                      type="text"
-                      placeholder="Jean Dupont"
-                      required
-                    />
-                  </div>
-
-                  <div className="form-field">
-                    <label htmlFor="rdvEmail">Adresse e-mail *</label>
-                    <input
-                      id="rdvEmail"
-                      name="email"
-                      type="email"
-                      placeholder="jean.dupont@email.fr"
-                      required
-                    />
-                  </div>
-                </div>
-
+              <div className="form-grid-2">
                 <div className="form-field">
-                  <label htmlFor="address">Adresse exacte du chantier pour la visite *</label>
+                  <label htmlFor="rdvName">Nom et Prénom *</label>
                   <input
-                    id="address"
-                    name="address"
+                    id="rdvName"
+                    name="fullName"
                     type="text"
-                    placeholder="Ex : 12 rue de la République, 41000 Blois"
+                    placeholder="Jean Dupont"
                     required
                   />
                 </div>
 
                 <div className="form-field">
-                  <label htmlFor="notes">Précisions ou instructions d'accès</label>
-                  <textarea
-                    id="notes"
-                    name="notes"
-                    placeholder="Maison en cours de rénovation, code d'entrée, présence d'un escalier provisoire..."
+                  <label htmlFor="rdvEmail">Adresse e-mail *</label>
+                  <input
+                    id="rdvEmail"
+                    name="email"
+                    type="email"
+                    placeholder="jean.dupont@email.fr"
+                    required
                   />
                 </div>
+              </div>
 
-                <label className="form-consent">
-                  <input type="checkbox" name="contactConsent" required />
-                  <span>
-                    J'autorise Hénault Escalier à me contacter pour confirmer la date de la visite de
-                    mesure.
-                  </span>
-                </label>
+              <div className="form-field">
+                <label htmlFor="address">Adresse exacte du chantier pour la visite *</label>
+                <input
+                  id="address"
+                  name="address"
+                  type="text"
+                  placeholder="Ex : 12 rue de la République, 41000 Blois"
+                  required
+                />
+              </div>
 
-                <label className="form-consent">
-                  <input type="checkbox" name="privacyConsent" required />
-                  <span>
-                    J'accepte que Hénault Escalier utilise mes coordonnées pour me recontacter
-                    conformément à la{" "}
-                    <a
-                      href="https://escalier-henault.fr/politique-de-confidentialite/"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      politique de confidentialité
-                    </a>
-                    . Vos données ne sont jamais cédées à des tiers.
-                  </span>
-                </label>
+              <div className="form-field">
+                <label htmlFor="notes">Précisions ou instructions d'accès</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  placeholder="Maison en cours de rénovation, code d'entrée, présence d'un escalier provisoire..."
+                />
+              </div>
 
-                <div className="form-submit-row">
-                  <button type="submit" className="site-cta-btn" disabled={rdvSubmitting}>
-                    {rdvSubmitting ? "Envoi en cours…" : "Confirmer ma demande de visite"} <ArrowRight size={16} />
-                  </button>
-                  <span style={{ fontSize: "12px", color: "var(--muted-foreground)" }}>
-                    Créneaux : Lun au Ven, 9h-12h30 et 13h30-18h
-                  </span>
+              <label className="form-consent">
+                <input type="checkbox" name="contactConsent" required />
+                <span>
+                  J'autorise Hénault Escalier à me contacter pour confirmer la date de la visite de
+                  mesure.
+                </span>
+              </label>
+
+              <label className="form-consent">
+                <input type="checkbox" name="privacyConsent" required />
+                <span>
+                  J'accepte que Hénault Escalier utilise mes coordonnées pour me recontacter
+                  conformément à la{" "}
+                  <a
+                    href="https://escalier-henault.fr/politique-de-confidentialite/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    politique de confidentialité
+                  </a>
+                  . Vos données ne sont jamais cédées à des tiers.
+                </span>
+              </label>
+
+              <div className="form-submit-row">
+                <button type="submit" className="site-cta-btn" disabled={rdvSubmitting}>
+                  {rdvSubmitting ? "Envoi en cours…" : "Confirmer ma demande de visite"}{" "}
+                  <ArrowRight size={16} />
+                </button>
+                <span style={{ fontSize: "12px", color: "var(--muted-foreground)" }}>
+                  Créneaux : Lun au Ven, 9h-12h30 et 13h30-18h
+                </span>
+              </div>
+
+              {rdvSubmitted && (
+                <div className="quote-success-box" role="status">
+                  <strong>Demande de rendez-vous enregistrée !</strong>
+                  <br />
+                  Notre équipe va valider l'itinéraire de mesure et vous recontacter par téléphone
+                  pour caler l'horaire précis.
                 </div>
-
-                {rdvSubmitted && (
-                  <div className="quote-success-box" role="status">
-                    <strong>Demande de rendez-vous enregistrée !</strong>
-                    <br />
-                    Notre équipe va valider l'itinéraire de mesure et vous recontacter par téléphone
-                    pour caler l'horaire précis.
-                  </div>
-                )}
-              </form>
+              )}
+            </form>
           </div>
 
           {/* Sidebar Coordonnées & Réassurance */}
@@ -936,7 +944,9 @@ function Index() {
                   <div>
                     <strong>E-mail :</strong>
                     <br />
-                    <a href="mailto:secretariat.henaultescalier@gmail.com">secretariat.henaultescalier@gmail.com</a>
+                    <a href="mailto:secretariat.henaultescalier@gmail.com">
+                      secretariat.henaultescalier@gmail.com
+                    </a>
                   </div>
                 </li>
                 <li>

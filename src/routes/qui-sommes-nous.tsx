@@ -312,14 +312,14 @@ function About() {
           }}
         >
           {[
+            { src: assets.team.christian, name: "Christian Tessier", role: "Gérant" },
+            { src: assets.team.david, name: "David", role: "Chef d'atelier" },
+            { src: assets.team.cyprien, name: "Cyprien", role: "Menuisier" },
             {
-              src: "https://cdn.builder.io/api/v1/image/assets%2F54c21d6833f344b988996012f4cdc772%2Fe74bc01a6e574b97a244b450b3199b8f?format=webp&width=800&height=1200",
-              name: "Christian Tessier",
-              role: "Gérant",
+              src: assets.team.nathan,
+              name: "Nathan",
+              role: "Apprenti menuisier-fabricant",
             },
-            { src: assets.team[0], name: "David", role: "Chef d'atelier" },
-            { src: assets.team[1], name: "Cyprien", role: "Menuisier" },
-            { src: assets.team[2], name: "Nathan", role: "Apprenti menuisier-fabricant" },
           ].map((member) => (
             <div key={member.name} style={{ width: "220px", textAlign: "center" }}>
               <img

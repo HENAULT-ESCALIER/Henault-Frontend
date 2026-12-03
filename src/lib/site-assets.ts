@@ -40,9 +40,10 @@ import atelierStaircase6 from "@/ateliers/escalier bois.jpeg";
 import atelierStaircase7 from "@/ateliers/escalier avec contremarche.jpeg";
 
 // Team photos
-import equipe1 from "@/assets/Notresequipes/1005217579343615911.jfif";
-import equipe2 from "@/assets/Notresequipes/289497082297314460.jfif";
-import equipe3 from "@/assets/Notresequipes/759419555948233286.jfif";
+import equipe1 from "@/assets/Notresequipes/avatar-equipe.png";
+import equipe2 from "@/assets/Notresequipes/avatar-equipe2.png";
+import equipe3 from "@/assets/Notresequipes/avatar-equipe3.png";
+import equipe4 from "@/assets/Notresequipes/avatar-equipe4.png";
 
 // Real custom furniture and verrières photos
 import mobilierSousEscalier from "@/assets/photos/mobilier/sous-escalier.jpg";
@@ -142,10 +143,17 @@ export const assets = {
   },
   stairCards: {
     droit: stairEnclosedPhoto,
-    quartTournant: "https://cdn.builder.io/api/v1/image/assets%2Ff7b1a2299aed471aac89d3d912c3a107%2Facb7e17201164a0c953d988e66c135cb?format=webp&width=800&height=1200",
-    gardeCorpsMetal: "https://cdn.builder.io/api/v1/image/assets%2Ff7b1a2299aed471aac89d3d912c3a107%2Fba1bd8c512e1442b9f79e4ce88cff209?format=webp&width=800&height=1200",
+    quartTournant:
+      "https://cdn.builder.io/api/v1/image/assets%2Ff7b1a2299aed471aac89d3d912c3a107%2Facb7e17201164a0c953d988e66c135cb?format=webp&width=800&height=1200",
+    gardeCorpsMetal:
+      "https://cdn.builder.io/api/v1/image/assets%2Ff7b1a2299aed471aac89d3d912c3a107%2Fba1bd8c512e1442b9f79e4ce88cff209?format=webp&width=800&height=1200",
   },
-  team: [equipe1, equipe2, equipe3],
+  team: {
+    christian: equipe1,
+    david: equipe2,
+    cyprien: equipe3,
+    nathan: equipe4,
+  },
   complementary: {
     sousEscalier: mobilierSousEscalier,
     bibliotheque: mobilierBibliotheque,
