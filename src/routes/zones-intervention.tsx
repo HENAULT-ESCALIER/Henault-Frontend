@@ -34,12 +34,26 @@ const serviceSteps = [
 ];
 
 export const Route = createFileRoute("/zones-intervention")({
-  head: () =>
-    pageHead(
+  head: ({ match, matches }) => {
+    // This route is the parent of /zones-intervention/$slug: let the city page
+    // provide its own canonical and breadcrumb instead of duplicating them.
+    const isCityPage = matches.some((item) => item.routeId === "/zones-intervention/$slug");
+
+    return pageHead(
       "Zones d’intervention | Hénault Escalier",
       "Hénault Escalier conçoit, fabrique et pose vos escaliers sur mesure depuis Binas, à Blois, Orléans, Tours, Chartres et dans les villes voisines.",
       assets.hero,
-    ),
+      isCityPage
+        ? undefined
+        : {
+            path: match.pathname,
+            breadcrumbs: [
+              { name: "Accueil", path: "/" },
+              { name: "Zones d’intervention", path: "/zones-intervention" },
+            ],
+          },
+    );
+  },
   component: ZonesIntervention,
 });
 
@@ -84,7 +98,13 @@ function ZonesIntervention() {
           </div>
         </div>
         <figure className="intervention-hero-photo">
-          <img src={assets.hero} alt="Escalier sur mesure fabriqué par Hénault Escalier" />
+          <img
+            src={assets.hero}
+            alt="Escalier sur mesure fabriqué par Hénault Escalier"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
           <figcaption>
             <MapPin size={16} aria-hidden="true" /> Chantier de Romorantin (41)
           </figcaption>
@@ -101,6 +121,8 @@ function ZonesIntervention() {
             <img
               src={assets.client.block2}
               alt="Fabrication d’un escalier sur mesure dans l’atelier Hénault"
+              loading="lazy"
+              decoding="async"
             />
             <figcaption>
               <span className="intervention-play-mark">
@@ -130,6 +152,8 @@ function ZonesIntervention() {
           className="intervention-story-photo"
           src={assets.atelier.fabrication}
           alt="Travail du bois dans l’atelier de fabrication Hénault Escalier"
+          loading="lazy"
+          decoding="async"
         />
         <div className="intervention-story-copy">
           <p className="eyebrow">Un interlocuteur unique</p>
@@ -204,12 +228,11 @@ function ZonesIntervention() {
         <ul className="intervention-city-list" aria-label="Villes desservies">
           {interventionZones.map(({ name, department, note, slug }) => (
             <li key={slug}>
-              <a
+              <Link
                 className="intervention-city-link"
-                href={`/zones-intervention/${slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Ouvrir la carte de ${name} dans un nouvel onglet`}
+                to="/zones-intervention/$slug"
+                params={{ slug }}
+                aria-label={`Voir la zone d’intervention de ${name}`}
               >
                 <MapPin size={15} aria-hidden="true" />
                 <span className="intervention-city-links">
@@ -218,7 +241,7 @@ function ZonesIntervention() {
                     {note ? ` · ${note}` : ` · ${department}`}
                   </span>
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

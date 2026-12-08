@@ -9,16 +9,30 @@ export const Route = createFileRoute("/zones-intervention/$slug")({
     if (!zone) throw notFound();
     return { zone };
   },
-  head: ({ params }) => {
+  head: ({ params, match }) => {
     const zone = getInterventionZone(params.slug);
     return pageHead(
       zone
-        ? `Escalier sur mesure à ${zone.name} (${zone.department}) | Hénault Escalier`
+        ? `Escalier sur mesure à ${zone.name} | Hénault Escalier`
         : "Zone d’intervention | Hénault Escalier",
       zone
         ? `Conception, fabrication et pose d’escaliers sur mesure à ${zone.name} (${zone.department}). Étude à domicile et installation par les équipes Hénault Escalier.`
         : "Découvrez les secteurs d’intervention de Hénault Escalier.",
       assets.hero,
+      {
+        path: match.pathname,
+        breadcrumbs: [
+          { name: "Accueil", path: "/" },
+          { name: "Zones d’intervention", path: "/zones-intervention" },
+          ...(zone ? [{ name: zone.name, path: match.pathname }] : []),
+        ],
+        service: zone
+          ? {
+              name: `Escalier sur mesure à ${zone.name}`,
+              description: `Conception, fabrication à Binas et pose d’escaliers sur mesure à ${zone.name} (${zone.department}).`,
+            }
+          : undefined,
+      },
     );
   },
   component: InterventionZoneRoute,

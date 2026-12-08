@@ -146,13 +146,21 @@ export const Route = createFileRoute("/escaliers/$slug")({
   beforeLoad: ({ params }) => {
     if (!stairTypePages[params.slug]) throw notFound();
   },
-  head: ({ params }) => {
+  head: ({ params, match }) => {
     const page = stairTypePages[params.slug];
     return pageHead(
       `${page?.name ?? "Escalier sur mesure"} | Hénault Escalier`,
-      page?.intro ??
-        "Découvrez nos escaliers sur mesure fabriqués dans notre atelier à Binas.",
+      page?.intro ?? "Découvrez nos escaliers sur mesure fabriqués dans notre atelier à Binas.",
       getStairTypePhotos(page?.photoFolders ?? [""])[0],
+      {
+        path: match.pathname,
+        breadcrumbs: [
+          { name: "Accueil", path: "/" },
+          { name: "Nos escaliers", path: "/nos-escaliers" },
+          ...(page ? [{ name: page.name, path: match.pathname }] : []),
+        ],
+        service: page ? { name: `${page.name} sur mesure`, description: page.intro } : undefined,
+      },
     );
   },
   component: StairTypeDetail,
@@ -188,7 +196,13 @@ function StairTypeDetail() {
           </div>
         </div>
         <figure className="stair-type-hero-photo">
-          <img src={photos[0]} alt={`${page.name} réalisé par Hénault Escalier`} />
+          <img
+            src={photos[0]}
+            alt={`${page.name} réalisé par Hénault Escalier`}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
           <figcaption>Une réalisation sur mesure, pensée pour votre intérieur.</figcaption>
         </figure>
       </section>
@@ -228,6 +242,7 @@ function StairTypeDetail() {
                 src={photo}
                 alt={`${page.name} sur mesure – photo ${index + 1}`}
                 loading="lazy"
+                decoding="async"
               />
             </figure>
           ))}

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,10 +8,18 @@ import { assets, pageHead } from "@/lib/site-assets";
 import { sendFormSubmission } from "@/lib/email-submissions";
 import { toast } from "sonner";
 export const Route = createFileRoute("/contact")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       "Contact - Hénault Escalier",
       "Contactez Hénault Escalier à Binas pour votre projet d’escalier sur mesure en région Centre et Île-de-France.",
+      undefined,
+      {
+        path: match.pathname,
+        breadcrumbs: [
+          { name: "Accueil", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ],
+      },
     ),
   component: Contact,
 });
@@ -64,7 +72,13 @@ function Contact() {
               <p>Nous vous répondrons dans les plus brefs délais.</p>
             </div>
             <div className="contact-address">
-              <img src={assets.hero} alt="Escalier sur mesure Hénault Escalier en bois naturel" />
+              <img
+                src={assets.hero}
+                alt="Escalier sur mesure Hénault Escalier en bois naturel"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
               <address>
                 <a href="tel:+33254824489">
                   <Phone aria-hidden="true" />
@@ -77,7 +91,7 @@ function Contact() {
                 <div>
                   <MapPin aria-hidden="true" />
                   <span>
-                    9 rue du Bout de la ville
+                    9 bis rue du Bout de la ville
                     <br />
                     41240 Binas
                   </span>
@@ -130,26 +144,14 @@ function Contact() {
                 <input type="checkbox" name="consent" required />
                 <span>
                   J’accepte la{" "}
-                  <a
-                    href="https://escalier-henault.fr/politique-de-confidentialite/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    politique de confidentialité
-                  </a>
+                  <Link to="/politique-de-confidentialite">politique de confidentialité</Link>
                 </span>
               </label>
               <p className="contact-privacy">
                 En remplissant ce formulaire, vous acceptez que <strong>Hénault Escalier</strong>,
                 responsable du traitement, collecte vos données afin de répondre à votre message.
                 Pour faire valoir votre droit d’accès ou d’effacement, consultez notre{" "}
-                <a
-                  href="https://escalier-henault.fr/politique-de-confidentialite/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Politique de confidentialité
-                </a>
+                <Link to="/politique-de-confidentialite">Politique de confidentialité</Link>
               </p>
               <Button type="submit" className="site-cta contact-submit" disabled={submitting}>
                 {submitting ? "Envoi en cours…" : "ENVOYER"}
@@ -166,7 +168,7 @@ function Contact() {
       <section className="contact-map" aria-label="Localisation de Hénault Escalier à Binas">
         <iframe
           title="Carte - Hénault Escalier, Binas"
-          src="https://maps.google.com/maps?q=9%20Rue%20du%20Bout%20de%20la%20Ville%2041240%20Binas&z=10&output=embed"
+          src="https://maps.google.com/maps?q=9%20bis%20Rue%20du%20Bout%20de%20la%20Ville%2041240%20Binas&z=10&output=embed"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen

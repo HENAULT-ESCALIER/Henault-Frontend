@@ -14,11 +14,18 @@ import { assets, pageHead } from "@/lib/site-assets";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/qui-sommes-nous")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
-      "Qui sommes-nous ? - Hénault Escalier fabricant depuis 1931 à Binas",
-      "Découvrez l'histoire de Hénault Escalier, fabricant artisanal d'escaliers sur mesure à Binas (Loir-et-Cher) depuis 1931. Atelier sur place et pose sans sous-traitance.",
+      "Qui sommes-nous ? | Hénault Escalier depuis 1931",
+      "Découvrez Hénault Escalier, fabricant artisanal d'escaliers sur mesure à Binas depuis 1931. Atelier sur place et pose sans sous-traitance.",
       assets.atelier.fabrication,
+      {
+        path: match.pathname,
+        breadcrumbs: [
+          { name: "Accueil", path: "/" },
+          { name: "Qui sommes-nous", path: "/qui-sommes-nous" },
+        ],
+      },
     ),
   component: About,
 });
@@ -116,6 +123,8 @@ function About() {
           <img
             src={assets.atelier.fabrication}
             alt="Artisan menuisier au travail dans l'atelier Hénault Escalier à Binas"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </section>

@@ -187,14 +187,7 @@ export function ZoneSimulationPage({ zone }: { zone: InterventionZone }) {
             <span>
               J’accepte que Hénault Escalier utilise mes coordonnées pour me recontacter au sujet de
               ma demande, conformément à la{" "}
-              <a
-                href="https://escalier-henault.fr/politique-de-confidentialite/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                politique de confidentialité
-              </a>
-              .
+              <Link to="/politique-de-confidentialite">politique de confidentialité</Link>.
             </span>
           </label>
 

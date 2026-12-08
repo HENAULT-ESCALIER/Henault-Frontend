@@ -24,6 +24,23 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
+// The previous WordPress site exposed trailing-slash URLs (/contact/, /nos-creations/…)
+// and a Yoast sitemap index. Redirect both permanently to the new canonical URLs.
+const legacyUrlMiddleware = createMiddleware().server(async ({ request, next }) => {
+  const url = new URL(request.url);
+
+  if (url.pathname === "/sitemap_index.xml" || url.pathname === "/wp-sitemap.xml") {
+    return Response.redirect(new URL("/sitemap.xml", url), 301);
+  }
+
+  if (url.pathname !== "/" && url.pathname.endsWith("/")) {
+    url.pathname = url.pathname.replace(/\/+$/, "");
+    return Response.redirect(url, 301);
+  }
+
+  return next();
+});
+
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, legacyUrlMiddleware, csrfMiddleware],
 }));

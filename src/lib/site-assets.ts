@@ -1,9 +1,10 @@
+import { defaultShareImage, facebookUrl, instagramUrl, siteName, siteUrl } from "./site-config";
+
 import logoColor from "@/assets/brand/brand-logo-color.png";
 import logoWhite from "@/assets/brand/brand-logo-white.png";
 import logoBlue from "@/assets/brand/brand-logo-blue.png";
 import logoSvg from "@/assets/brand/brand-logo.svg";
 import pictoColor from "@/assets/brand/brand-picto-color.png";
-import agency from "@/assets/kiwik-logo-bc.svg";
 
 // Real staircase photos from Hénault's atelier and completed client jobs
 import hero1 from "@/assets/photos/stairs/hero-escalier.jpg";
@@ -74,7 +75,7 @@ export function getStairTypePhotos(folders: string[]) {
   return Object.entries(typeEscalierImages)
     .filter(([path]) => {
       const relativePath = path.split("/typeEscalier/")[1] ?? "";
-      const folder = relativePath.includes("/") ? relativePath.split("/")[0] : "";
+      const folder = relativePath.includes("/") ? (relativePath.split("/")[0] ?? "") : "";
       return folders.includes(folder);
     })
     .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, "fr"))
@@ -92,7 +93,6 @@ export const assets = {
   blueLogo: logoBlue,
   logoSvg,
   picto: pictoColor,
-  agency,
   client: {
     heroSlide1,
     heroSlide2,
@@ -184,24 +184,194 @@ export const assets = {
   ],
 };
 
-export const facebookUrl = "https://www.facebook.com/henaultcie/";
-export const instagramUrl = "https://www.instagram.com/menuiseriehenault/";
+export { defaultShareImage, facebookUrl, instagramUrl, siteName, siteUrl } from "./site-config";
 
-export function pageHead(title: string, description: string, image?: string) {
+export const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": `${siteUrl}/#business`,
+  name: siteName,
+  description:
+    "Fabricant d'escaliers sur mesure en bois, métal et verre à Binas depuis 1931. Conception en atelier et pose sans sous-traitance.",
+  url: `${siteUrl}/`,
+  logo: new URL(assets.logo, siteUrl).href,
+  image: defaultShareImage,
+  telephone: "+33254824489",
+  email: "secretariat.henaultescalier@gmail.com",
+  priceRange: "€€",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "9 bis rue du Bout de la ville",
+    addressLocality: "Binas",
+    postalCode: "41240",
+    addressCountry: "FR",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 47.915178,
+    longitude: 1.479866,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "12:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "13:30",
+      closes: "18:00",
+    },
+  ],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.8",
+    reviewCount: "49",
+    bestRating: "5",
+  },
+  sameAs: [facebookUrl, instagramUrl],
+  areaServed: [
+    "Romorantin-Lanthenay",
+    "Blois",
+    "Vendôme",
+    "Orléans",
+    "Beaugency",
+    "Tours",
+    "Chartres",
+    "Châteaudun",
+    "Dreux",
+    "Versailles",
+  ],
+};
+
+export type BreadcrumbItem = {
+  name: string;
+  path: string;
+};
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export type PageHeadOptions = {
+  /** Current route pathname, used for the canonical and og:url tags. */
+  path?: string | undefined;
+  breadcrumbs?: BreadcrumbItem[] | undefined;
+  /** Adds a Service structured-data entry for the page's main offering. */
+  service?: { name: string; description: string } | undefined;
+  /** Adds a FAQPage structured-data entry for the visible questions. */
+  faq?: FaqItem[] | undefined;
+  noindex?: boolean | undefined;
+  type?: "website" | "article" | undefined;
+};
+
+function absoluteUrl(pathOrUrl: string) {
+  return new URL(pathOrUrl, siteUrl).href;
+}
+
+function breadcrumbJsonLd(items: BreadcrumbItem[]) {
   return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(image?.startsWith("https://")
-        ? [
-            { property: "og:image", content: image },
-            { name: "twitter:image", content: image },
-          ]
-        : []),
-    ],
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+function serviceJsonLd(service: { name: string; description: string }, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    description: service.description,
+    url: absoluteUrl(path),
+    serviceType: service.name,
+    provider: { "@id": `${siteUrl}/#business` },
+    areaServed: businessJsonLd.areaServed,
+  };
+}
+
+function faqJsonLd(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function pageHead(
+  title: string,
+  description: string,
+  image?: string,
+  options: PageHeadOptions = {},
+) {
+  const { path, breadcrumbs, service, faq, noindex = false, type = "website" } = options;
+  const shareImage = absoluteUrl(image ?? defaultShareImage);
+  const canonical = path ? absoluteUrl(path) : undefined;
+
+  const meta = [
+    { title },
+    { name: "description", content: description },
+    {
+      name: "robots",
+      content: noindex
+        ? "noindex, follow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:type", content: type },
+    { property: "og:site_name", content: siteName },
+    { property: "og:locale", content: "fr_FR" },
+    { property: "og:image", content: shareImage },
+    { property: "og:image:alt", content: title },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: shareImage },
+  ];
+
+  if (canonical) {
+    meta.push({ property: "og:url", content: canonical });
+  }
+
+  const scripts: Array<{ type: string; children: string }> = [];
+  if (breadcrumbs?.length) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify(breadcrumbJsonLd(breadcrumbs)),
+    });
+  }
+  if (service && path) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify(serviceJsonLd(service, path)),
+    });
+  }
+  if (faq?.length) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify(faqJsonLd(faq)),
+    });
+  }
+
+  return {
+    meta,
+    links: canonical ? [{ rel: "canonical", href: canonical }] : [],
+    ...(scripts.length > 0 ? { scripts } : {}),
   };
 }

@@ -18,11 +18,12 @@ import { sendFormSubmission } from "@/lib/email-submissions";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
-      "Escalier sur mesure en Loir-et-Cher | Hénault Escalier fabricant depuis 1931",
-      "Fabricant d'escaliers sur mesure à Binas (Loir-et-Cher). Conception en atelier et pose sans sous-traitance à Blois, Orléans, Tours, Chartres, Dreux et Versailles.",
+      "Escalier sur mesure en Loir-et-Cher | Hénault Escalier",
+      "Fabricant d'escaliers sur mesure à Binas (Loir-et-Cher). Conception en atelier et pose sans sous-traitance à Blois, Orléans, Tours, Chartres et Versailles.",
       assets.hero,
+      { path: match.pathname },
     ),
   component: Index,
 });
@@ -209,62 +210,6 @@ function Index() {
         }}
       />
 
-      {/* Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "HomeAndConstructionBusiness",
-            name: "Hénault Escalier",
-            description:
-              "Fabricant d'escaliers sur mesure en bois, métal et verre à Binas depuis 1931. Conception en atelier et pose sans sous-traitance.",
-            url: "https://escalier-henault.fr",
-            telephone: "+33254824489",
-            email: "secretariat.henaultescalier@gmail.com",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "9 rue du Bout de la ville",
-              addressLocality: "Binas",
-              postalCode: "41240",
-              addressCountry: "FR",
-            },
-            openingHoursSpecification: [
-              {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                opens: "09:00",
-                closes: "12:30",
-              },
-              {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                opens: "13:30",
-                closes: "18:00",
-              },
-            ],
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "4.8",
-              reviewCount: "49",
-              bestRating: "5",
-            },
-            areaServed: [
-              "Romorantin",
-              "Blois",
-              "Vendôme",
-              "Orléans",
-              "Beaugency",
-              "Tours",
-              "Chartres",
-              "Châteaudun",
-              "Dreux",
-              "Versailles",
-            ],
-          }),
-        }}
-      />
-
       {/* Hero section (Tilo style with 2-photo sliding carousel) */}
       <section className="tilo-hero">
         <div className="tilo-hero-content">
@@ -315,6 +260,8 @@ function Index() {
                 alt={slide.alt}
                 className="tilo-slide-img"
                 loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                decoding="async"
               />
               <div className="tilo-slide-overlay" />
             </div>
@@ -894,14 +841,8 @@ function Index() {
                 <span>
                   J'accepte que Hénault Escalier utilise mes coordonnées pour me recontacter
                   conformément à la{" "}
-                  <a
-                    href="https://escalier-henault.fr/politique-de-confidentialite/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    politique de confidentialité
-                  </a>
-                  . Vos données ne sont jamais cédées à des tiers.
+                  <Link to="/politique-de-confidentialite">politique de confidentialité</Link>.
+                  Vos données ne sont jamais cédées à des tiers.
                 </span>
               </label>
 
@@ -954,7 +895,7 @@ function Index() {
                   <div>
                     <strong>Atelier et bureau :</strong>
                     <br />
-                    9 rue du Bout de la ville
+                    9 bis rue du Bout de la ville
                     <br />
                     41240 Binas (Loir-et-Cher)
                   </div>

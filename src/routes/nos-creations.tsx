@@ -5,11 +5,18 @@ import { assets, pageHead } from "@/lib/site-assets";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/nos-creations")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
-      "Nos Créations - Galerie de réalisations Hénault Escalier",
+      "Nos réalisations - Galerie Hénault Escalier",
       "Découvrez plus de 90 ans de savoir-faire en images : escaliers sur mesure posés, usinage en atelier à Binas, aménagements sous escalier et verrières.",
       assets.stairs.hero1,
+      {
+        path: match.pathname,
+        breadcrumbs: [
+          { name: "Accueil", path: "/" },
+          { name: "Nos réalisations", path: "/nos-creations" },
+        ],
+      },
     ),
   component: Gallery,
 });
@@ -418,6 +425,7 @@ function Gallery() {
             <img
               src={selectedItem.src}
               alt={selectedItem.title}
+              decoding="async"
               style={{
                 maxHeight: "70vh",
                 maxWidth: "100%",
