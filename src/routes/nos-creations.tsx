@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/nos-creations")({
   head: ({ match }) =>
     pageHead(
-      "Nos réalisations - Galerie Hénault Escalier",
-      "Découvrez plus de 90 ans de savoir-faire en images : escaliers sur mesure posés, usinage en atelier à Binas, aménagements sous escalier et verrières.",
+      "Réalisations d’escaliers sur mesure | Hénault Escalier",
+      "Explorez les réalisations Hénault Escalier : escaliers en bois et métal, garde-corps, rénovations, aménagements sous escalier et verrières fabriqués à Binas.",
       assets.stairs.hero1,
       {
         path: match.pathname,

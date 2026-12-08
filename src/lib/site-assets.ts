@@ -191,11 +191,14 @@ export const businessJsonLd = {
   "@type": "HomeAndConstructionBusiness",
   "@id": `${siteUrl}/#business`,
   name: siteName,
+  legalName: "SARL ETS HENAULT ET CIE",
+  taxID: "34025843300036",
   description:
     "Fabricant d'escaliers sur mesure en bois, métal et verre à Binas depuis 1931. Conception en atelier et pose sans sous-traitance.",
   url: `${siteUrl}/`,
   logo: new URL(assets.logo, siteUrl).href,
   image: defaultShareImage,
+  hasMap: "https://www.google.com/maps/search/?api=1&query=9+bis+rue+du+Bout+de+la+ville+41240+Binas",
   telephone: "+33254824489",
   email: "secretariat.henaultescalier@gmail.com",
   priceRange: "€€",
@@ -437,8 +440,11 @@ export function pageHead(
     meta.push({ property: "og:url", content: canonical });
   }
 
-  const links: Array<{ rel: string; href: string }> = canonical
-    ? [{ rel: "canonical", href: canonical }]
+  const links: Array<{ rel: string; href: string; hrefLang?: string }> = canonical
+    ? [
+        { rel: "canonical", href: canonical },
+        { rel: "alternate", href: canonical, hrefLang: "fr-FR" },
+      ]
     : [];
 
   const scripts: Array<{ type: string; children: string }> = [];

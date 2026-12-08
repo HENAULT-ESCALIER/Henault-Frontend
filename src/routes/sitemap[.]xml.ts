@@ -7,19 +7,18 @@ type SitemapEntry = {
   path: string;
   changefreq: "daily" | "weekly" | "monthly" | "yearly";
   priority: string;
+  lastmod: string;
 };
 
 const staticEntries: SitemapEntry[] = [
-  { path: "/", changefreq: "monthly", priority: "1.0" },
-  { path: "/nos-escaliers", changefreq: "monthly", priority: "0.9" },
-  { path: "/nos-creations", changefreq: "monthly", priority: "0.8" },
-  { path: "/amenagements", changefreq: "monthly", priority: "0.8" },
-  { path: "/qui-sommes-nous", changefreq: "yearly", priority: "0.7" },
-  { path: "/zones-intervention", changefreq: "monthly", priority: "0.8" },
-  { path: "/faq", changefreq: "monthly", priority: "0.6" },
-  { path: "/contact", changefreq: "yearly", priority: "0.7" },
-  { path: "/mentions-legales", changefreq: "yearly", priority: "0.3" },
-  { path: "/politique-de-confidentialite", changefreq: "yearly", priority: "0.3" },
+  { path: "/", changefreq: "monthly", priority: "1.0", lastmod: "2026-12-08" },
+  { path: "/nos-escaliers", changefreq: "monthly", priority: "0.9", lastmod: "2026-12-08" },
+  { path: "/nos-creations", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-08" },
+  { path: "/amenagements", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-08" },
+  { path: "/qui-sommes-nous", changefreq: "yearly", priority: "0.7", lastmod: "2026-12-08" },
+  { path: "/zones-intervention", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-08" },
+  { path: "/faq", changefreq: "monthly", priority: "0.6", lastmod: "2026-12-08" },
+  { path: "/contact", changefreq: "yearly", priority: "0.7", lastmod: "2026-12-08" },
 ];
 
 // Keep in sync with the pages declared in src/routes/escaliers.$slug.tsx.
@@ -43,20 +42,20 @@ function escapeXml(value: string) {
     .replace(/'/g, "&apos;");
 }
 
-const lastmod = new Date().toISOString().slice(0, 10);
-
-function renderSitemap() {
+export function renderSitemap() {
   const entries: SitemapEntry[] = [
     ...staticEntries,
     ...stairTypeSlugs.map((slug) => ({
       path: `/escaliers/${slug}`,
       changefreq: "monthly" as const,
       priority: "0.8",
+      lastmod: "2026-12-08",
     })),
     ...interventionZones.map((zone) => ({
       path: `/zones-intervention/${zone.slug}`,
       changefreq: "monthly" as const,
       priority: "0.7",
+      lastmod: "2026-12-08",
     })),
   ];
 
@@ -64,7 +63,7 @@ function renderSitemap() {
     .map(
       (entry) => `  <url>
     <loc>${escapeXml(`${siteUrl}${entry.path === "/" ? "/" : entry.path}`)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${entry.lastmod}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
   </url>`,

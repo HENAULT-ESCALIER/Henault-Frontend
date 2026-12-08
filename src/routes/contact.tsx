@@ -10,8 +10,8 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/contact")({
   head: ({ match }) =>
     pageHead(
-      "Contact - Hénault Escalier",
-      "Contactez Hénault Escalier à Binas pour votre projet d’escalier sur mesure en région Centre et Île-de-France.",
+      "Contact & devis escalier sur mesure | Hénault Escalier",
+      "Contactez notre atelier à Binas pour étudier votre escalier sur mesure. Devis gratuit, étude à domicile et pose dans les départements 41, 45, 37, 28 et 78.",
       undefined,
       {
         path: match.pathname,

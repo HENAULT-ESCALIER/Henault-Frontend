@@ -11,6 +11,7 @@ export const Route = createFileRoute("/politique-de-confidentialite")({
       undefined,
       {
         path: match.pathname,
+        noindex: true,
         breadcrumbs: [
           { name: "Accueil", path: "/" },
           { name: "Politique de confidentialité", path: "/politique-de-confidentialite" },

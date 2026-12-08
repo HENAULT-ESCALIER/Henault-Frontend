@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { getStairTypePhotos, pageHead } from "@/lib/site-assets";
 import { atelierZone } from "@/lib/intervention-zones";
 import { LocationMap } from "@/components/location-map";
@@ -191,6 +192,32 @@ function StairTypeDetail() {
   const { slug } = Route.useParams();
   const page = stairTypePages[slug];
   const photos = getStairTypePhotos(page.photoFolders);
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selectedPhotoIndex === null) return;
+
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedPhotoIndex(null);
+      if (event.key === "ArrowLeft") {
+        setSelectedPhotoIndex(
+          (selectedPhotoIndex - 1 + photos.length) % photos.length,
+        );
+      }
+      if (event.key === "ArrowRight") {
+        setSelectedPhotoIndex((selectedPhotoIndex + 1) % photos.length);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = oldOverflow;
+    };
+  }, [selectedPhotoIndex, photos.length]);
 
   return (
     <main className="stair-type-page">
@@ -258,14 +285,20 @@ function StairTypeDetail() {
         </div>
         <div className="stair-type-photo-grid">
           {photos.map((photo, index) => (
-            <figure className="stair-type-photo" key={photo}>
+            <button
+              type="button"
+              className="stair-type-photo"
+              key={photo}
+              onClick={() => setSelectedPhotoIndex(index)}
+              aria-label={`Agrandir la photo ${index + 1} : ${page.name}`}
+            >
               <img
                 src={photo}
                 alt={`${page.name} sur mesure – photo ${index + 1}`}
                 loading="lazy"
                 decoding="async"
               />
-            </figure>
+            </button>
           ))}
         </div>
         <Link className="text-link" to="/nos-escaliers">
@@ -285,6 +318,65 @@ function StairTypeDetail() {
           Demander un devis <ArrowRight size={16} />
         </Link>
       </section>
+
+      {selectedPhotoIndex !== null && (
+        <div
+          className="photo-modal stair-type-photo-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Galerie photo : ${page.name}`}
+          onClick={() => setSelectedPhotoIndex(null)}
+        >
+          <button
+            type="button"
+            className="close-photo"
+            aria-label="Fermer la galerie"
+            autoFocus
+            onClick={() => setSelectedPhotoIndex(null)}
+          >
+            <X />
+          </button>
+          {photos.length > 1 && (
+            <button
+              type="button"
+              className="photo-modal-arrow photo-modal-arrow-prev"
+              aria-label="Photo précédente"
+              onClick={(event) => {
+                event.stopPropagation();
+                setSelectedPhotoIndex(
+                  (selectedPhotoIndex - 1 + photos.length) % photos.length,
+                );
+              }}
+            >
+              <ChevronLeft />
+            </button>
+          )}
+          <div
+            className="photo-modal-image"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img
+              src={photos[selectedPhotoIndex]}
+              alt={`${page.name} sur mesure – photo ${selectedPhotoIndex + 1}`}
+              decoding="async"
+            />
+            <p>{selectedPhotoIndex + 1} / {photos.length}</p>
+          </div>
+          {photos.length > 1 && (
+            <button
+              type="button"
+              className="photo-modal-arrow photo-modal-arrow-next"
+              aria-label="Photo suivante"
+              onClick={(event) => {
+                event.stopPropagation();
+                setSelectedPhotoIndex((selectedPhotoIndex + 1) % photos.length);
+              }}
+            >
+              <ChevronRight />
+            </button>
+          )}
+        </div>
+      )}
     </main>
   );
 }

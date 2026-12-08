@@ -11,6 +11,7 @@ export const Route = createFileRoute("/mentions-legales")({
       undefined,
       {
         path: match.pathname,
+        noindex: true,
         breadcrumbs: [
           { name: "Accueil", path: "/" },
           { name: "Mentions légales", path: "/mentions-legales" },

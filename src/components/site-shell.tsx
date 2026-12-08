@@ -132,6 +132,10 @@ export function SiteFooter() {
             </p>
             <Link to="/faq">Questions fréquentes</Link>
             <br />
+            <Link to="/nos-escaliers">Types d’escaliers</Link>
+            <br />
+            <Link to="/nos-creations">Nos réalisations</Link>
+            <br />
             <Link to="/politique-de-confidentialite">Politique de confidentialité</Link>
             <br />
             <Link to="/mentions-legales">Mentions légales</Link>
