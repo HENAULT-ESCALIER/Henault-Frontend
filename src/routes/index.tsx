@@ -306,16 +306,25 @@ function Index() {
               <div className="story-meta-tag">
                 <span className="story-tag-label">01 - Escalier à palier sur mesure</span>
               </div>
-              <h3> Escalier sur mesure</h3>
-              <p className="story-kicker">Un escalier pensé pour votre intérieur.</p>
+              <h3>Fabricant d’escaliers depuis plus de 80 ans !</h3>
               <p className="story-desc">
-                Droit, quart tournant, deux quarts tournant, contemporain, sans contremarche,... :
-                chaque escalier est conçu sur mesure pour s'intégrer harmonieusement à votre
-                intérieur. Chaque escalier prend forme à partir de vos envies et de vos besoins.
+                L’escalier est bien plus qu’un simple moyen de relier deux niveaux : il participe
+                pleinement à l’identité et à l’aménagement d’un intérieur. Son choix doit donc
+                allier esthétique, confort et sécurité.
                 <br />
-                Nous le concevons avec vous et le fabriquons sur mesure dans nos ateliers de Binas.
-                De la conception à la pose, nous vous accompagnons dans votre projet à Blois,
-                Orléans, Tours, Chartres, Dreux ou Versailles.
+                Classique, contemporain ou tendance, chaque escalier est conçu pour s’intégrer
+                parfaitement à votre intérieur. Nous vous accompagnons à chaque étape de votre
+                projet : conseils, prise de mesures à votre domicile et réalisation d’un plan pour
+                garantir sa faisabilité.
+                <br />
+                Fabriqués dans notre atelier du Loir-et-Cher, nos escaliers sont entièrement
+                personnalisables selon vos envies : dimensions, matériaux, peinture, huile ou
+                lasure.
+                <br />
+                <span className="story-desc-emphasis">
+                  Chaque escalier est unique et mérite une conception adaptée à votre espace et à vos
+                  choix esthétiques.
+                </span>
               </p>
               <div>
                 <button
