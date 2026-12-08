@@ -3,11 +3,18 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { assets, pageHead } from "@/lib/site-assets";
 
 export const Route = createFileRoute("/amenagements")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
-      "Aménagements sous escalier et verrières d’atelier | Hénault Escalier",
+      "Aménagements sous escalier et verrières | Hénault Escalier",
       "Rangements sur mesure sous escalier, claustras et bibliothèques, verrières d’atelier en bois : fabriqués dans notre atelier de Binas.",
       assets.complementary.sousEscalier,
+      {
+        path: match.pathname,
+        breadcrumbs: [
+          { name: "Accueil", path: "/" },
+          { name: "Aménagements", path: "/amenagements" },
+        ],
+      },
     ),
   component: Amenagements,
 });

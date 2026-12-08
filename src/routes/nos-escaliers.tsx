@@ -3,11 +3,18 @@ import { ArrowRight } from "lucide-react";
 import { assets, pageHead } from "@/lib/site-assets";
 
 export const Route = createFileRoute("/nos-escaliers")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       "Nos escaliers sur mesure - Hénault Escalier à Binas",
-      "Découvrez nos types d'escaliers sur mesure fabriqués dans notre atelier de Binas : encloisonnés, quart tournant, limon central, garde-corps métal ou vitré et modernisation.",
+      "Découvrez nos escaliers sur mesure fabriqués à Binas : encloisonnés, quart tournant, limon central, garde-corps métal ou vitré et modernisation.",
       assets.hero,
+      {
+        path: match.pathname,
+        breadcrumbs: [
+          { name: "Accueil", path: "/" },
+          { name: "Nos escaliers", path: "/nos-escaliers" },
+        ],
+      },
     ),
   component: NosEscaliers,
 });
@@ -76,6 +83,17 @@ const stairTypes: StairTypeItem[] = [
     buttonClass: "btn-sage",
   },
   {
+    id: "metal",
+    slug: "metal",
+    name: "Escalier métal et bois",
+    badge: "MÉTAL & BOIS",
+    image: assets.stairs.metal,
+    description:
+      "Une structure acier affirmée et des marches bois pour un contraste chaleureux et contemporain.",
+    buttonLabel: "Escalier métal et bois",
+    buttonClass: "btn-teal",
+  },
+  {
     id: "garde-corps-verre",
     slug: "garde-corps-verre",
     name: "Escalier avec garde-corps vitré",
@@ -104,7 +122,7 @@ function NosEscaliers() {
         <div className="tilo-section-header">
           <div>
             <p className="eyebrow">Catalogue & Savoir-faire</p>
-            <h1 id="stair-types-heading">Nos 7 types d'escaliers sur mesure</h1>
+            <h1 id="stair-types-heading">Nos 8 types d'escaliers sur mesure</h1>
             <p className="lede">
               Inspirés du style architectural contemporain : chaque modèle est façonné sur mesure
               dans nos ateliers de Binas. Cliquez sur un modèle pour configurer votre devis.
@@ -117,7 +135,12 @@ function NosEscaliers() {
 
         <div className="tilo-grid">
           {stairTypes.map((item) => (
-            <Link key={item.id} to={`/escaliers/${item.slug}`} className="tilo-card">
+            <Link
+              key={item.id}
+              to="/escaliers/$slug"
+              params={{ slug: item.slug }}
+              className="tilo-card"
+            >
               <img
                 src={item.image}
                 alt={`${item.name} sur mesure Hénault Escalier`}

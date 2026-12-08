@@ -12,9 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AmenagementsRouteImport } from './routes/amenagements'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as NosCreationsRouteImport } from './routes/nos-creations'
 import { Route as NosEscaliersRouteImport } from './routes/nos-escaliers'
+import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ZonesInterventionRouteImport } from './routes/zones-intervention'
 import { Route as EscaliersSlugRouteImport } from './routes/escaliers.$slug'
 import { Route as SimulationSlugRouteImport } from './routes/simulation.$slug'
@@ -35,6 +39,16 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NosCreationsRoute = NosCreationsRouteImport.update({
   id: '/nos-creations',
   path: '/nos-creations',
@@ -45,9 +59,20 @@ const NosEscaliersRoute = NosEscaliersRouteImport.update({
   path: '/nos-escaliers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PolitiqueDeConfidentialiteRoute =
+  PolitiqueDeConfidentialiteRouteImport.update({
+    id: '/politique-de-confidentialite',
+    path: '/politique-de-confidentialite',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const QuiSommesNousRoute = QuiSommesNousRouteImport.update({
   id: '/qui-sommes-nous',
   path: '/qui-sommes-nous',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ZonesInterventionRoute = ZonesInterventionRouteImport.update({
@@ -75,9 +100,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/amenagements': typeof AmenagementsRoute
   '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-creations': typeof NosCreationsRoute
   '/nos-escaliers': typeof NosEscaliersRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zones-intervention': typeof ZonesInterventionRouteWithChildren
   '/escaliers/$slug': typeof EscaliersSlugRoute
   '/simulation/$slug': typeof SimulationSlugRoute
@@ -87,9 +116,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/amenagements': typeof AmenagementsRoute
   '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-creations': typeof NosCreationsRoute
   '/nos-escaliers': typeof NosEscaliersRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zones-intervention': typeof ZonesInterventionRouteWithChildren
   '/escaliers/$slug': typeof EscaliersSlugRoute
   '/simulation/$slug': typeof SimulationSlugRoute
@@ -100,9 +133,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/amenagements': typeof AmenagementsRoute
   '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-creations': typeof NosCreationsRoute
   '/nos-escaliers': typeof NosEscaliersRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zones-intervention': typeof ZonesInterventionRouteWithChildren
   '/escaliers/$slug': typeof EscaliersSlugRoute
   '/simulation/$slug': typeof SimulationSlugRoute
@@ -114,9 +151,13 @@ export interface FileRouteTypes {
     | '/'
     | '/amenagements'
     | '/contact'
+    | '/faq'
+    | '/mentions-legales'
     | '/nos-creations'
     | '/nos-escaliers'
+    | '/politique-de-confidentialite'
     | '/qui-sommes-nous'
+    | '/sitemap.xml'
     | '/zones-intervention'
     | '/escaliers/$slug'
     | '/simulation/$slug'
@@ -126,9 +167,13 @@ export interface FileRouteTypes {
     | '/'
     | '/amenagements'
     | '/contact'
+    | '/faq'
+    | '/mentions-legales'
     | '/nos-creations'
     | '/nos-escaliers'
+    | '/politique-de-confidentialite'
     | '/qui-sommes-nous'
+    | '/sitemap.xml'
     | '/zones-intervention'
     | '/escaliers/$slug'
     | '/simulation/$slug'
@@ -138,9 +183,13 @@ export interface FileRouteTypes {
     | '/'
     | '/amenagements'
     | '/contact'
+    | '/faq'
+    | '/mentions-legales'
     | '/nos-creations'
     | '/nos-escaliers'
+    | '/politique-de-confidentialite'
     | '/qui-sommes-nous'
+    | '/sitemap.xml'
     | '/zones-intervention'
     | '/escaliers/$slug'
     | '/simulation/$slug'
@@ -151,9 +200,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AmenagementsRoute: typeof AmenagementsRoute
   ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
   NosCreationsRoute: typeof NosCreationsRoute
   NosEscaliersRoute: typeof NosEscaliersRoute
+  PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ZonesInterventionRoute: typeof ZonesInterventionRouteWithChildren
   EscaliersSlugRoute: typeof EscaliersSlugRoute
   SimulationSlugRoute: typeof SimulationSlugRoute
@@ -182,6 +235,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nos-creations': {
       id: '/nos-creations'
       path: '/nos-creations'
@@ -196,11 +263,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NosEscaliersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/politique-de-confidentialite': {
+      id: '/politique-de-confidentialite'
+      path: '/politique-de-confidentialite'
+      fullPath: '/politique-de-confidentialite'
+      preLoaderRoute: typeof PolitiqueDeConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/qui-sommes-nous': {
       id: '/qui-sommes-nous'
       path: '/qui-sommes-nous'
       fullPath: '/qui-sommes-nous'
       preLoaderRoute: typeof QuiSommesNousRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/zones-intervention': {
@@ -249,9 +330,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AmenagementsRoute: AmenagementsRoute,
   ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
   NosCreationsRoute: NosCreationsRoute,
   NosEscaliersRoute: NosEscaliersRoute,
+  PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ZonesInterventionRoute: ZonesInterventionRouteWithChildren,
   EscaliersSlugRoute: EscaliersSlugRoute,
   SimulationSlugRoute: SimulationSlugRoute,

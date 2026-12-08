@@ -115,7 +115,7 @@ function getEmailContent(submission: Submission) {
           `Téléphone : ${submission.phone}`,
           `E-mail : ${submission.email}`,
           "",
-          "Hénault Escalier - 9 rue du Bout de la ville, 41240 Binas",
+          "Hénault Escalier - 9 bis rue du Bout de la ville, 41240 Binas",
         ].join("\n"),
       };
   }

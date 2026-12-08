@@ -19,7 +19,7 @@ export function SiteHeader() {
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <Link to="/" className="brand" aria-label="Hénault Escalier - Accueil">
-        <img src={assets.logo} alt="HÉNAULT ESCALIER" />
+        <img src={assets.logo} alt="HÉNAULT ESCALIER" decoding="async" />
       </Link>
       <Button
         variant="ghost"
@@ -99,12 +99,12 @@ export function SiteFooter() {
       <footer className="site-footer">
         <div className="footer-inner">
           <Link to="/" className="brand" aria-label="Hénault Escalier">
-            <img src={assets.whiteLogo} alt="HÉNAULT ESCALIER" />
+            <img src={assets.whiteLogo} alt="HÉNAULT ESCALIER" loading="lazy" decoding="async" />
           </Link>
           <div>
             <strong>Hénault Escalier</strong>
             <br />
-            9 rue du Bout de la ville - 41240 Binas
+            9 bis rue du Bout de la ville - 41240 Binas
             <br />
             Tél. : <a href="tel:+33254824489">02 54 82 44 89</a>
             <br />
@@ -130,24 +130,21 @@ export function SiteFooter() {
               Intervention : Blois, Orléans, Tours, Chartres, Dreux, Versailles, Vendôme,
               Châteaudun, Beaugency
             </p>
-            <a
-              href="https://escalier-henault.fr/politique-de-confidentialite/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Politique de confidentialité
-            </a>
+            <Link to="/faq">Questions fréquentes</Link>
             <br />
-            <a
-              href="https://escalier-henault.fr/mentions-legales/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Mentions légales
-            </a>
-            <a href="https://www.kiwik.com/" target="_blank" rel="noreferrer">
-              <img className="mx-auto mt-3 w-10" src={assets.agency} alt="KIWIK" />
-            </a>
+            <Link to="/nos-escaliers">Types d’escaliers</Link>
+            <br />
+            <Link to="/nos-creations">Nos réalisations</Link>
+            <br />
+            <Link to="/politique-de-confidentialite">Politique de confidentialité</Link>
+            <br />
+            <Link to="/mentions-legales">Mentions légales</Link>
+            <p style={{ margin: "10px 0 0", fontSize: "11px", opacity: 0.85 }}>
+              Site réalisé par{" "}
+              <a href="https://aria-mg.com/" target="_blank" rel="noreferrer">
+                ARIA
+              </a>
+            </p>
           </div>
         </div>
       </footer>

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/simulation/$slug")({
     if (!zone) throw notFound();
     return { zone };
   },
-  head: ({ params }) => {
+  head: ({ params, match }) => {
     const zone = getInterventionZone(params.slug);
     return pageHead(
       zone
@@ -19,6 +19,17 @@ export const Route = createFileRoute("/simulation/$slug")({
         ? `Décrivez votre projet d’escalier à ${zone.name} (${zone.department}) et recevez une étude personnalisée de Hénault Escalier.`
         : "Décrivez votre projet d’escalier pour recevoir une étude personnalisée.",
       assets.hero,
+      {
+        path: match.pathname,
+        noindex: true,
+        breadcrumbs: [
+          { name: "Accueil", path: "/" },
+          { name: "Zones d’intervention", path: "/zones-intervention" },
+          zone
+            ? { name: zone.name, path: `/zones-intervention/${zone.slug}` }
+            : { name: "Simulation de devis", path: "/simulation" },
+        ],
+      },
     );
   },
   component: ZoneSimulationRoute,
