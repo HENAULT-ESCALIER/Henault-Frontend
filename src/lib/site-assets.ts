@@ -199,6 +199,86 @@ export const businessJsonLd = {
   telephone: "+33254824489",
   email: "secretariat.henaultescalier@gmail.com",
   priceRange: "€€",
+  foundingDate: "1931",
+  slogan: "Fabricant d’escaliers sur mesure depuis 1931",
+  knowsAbout: [
+    "Escalier sur mesure",
+    "Escalier en bois massif",
+    "Escalier métal et bois",
+    "Escalier avec garde-corps en verre",
+    "Rénovation d’escalier",
+    "Aménagement sous escalier",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Escaliers sur mesure",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Escalier encloisonné",
+          url: `${siteUrl}/escaliers/droit`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Escalier quart tournant",
+          url: `${siteUrl}/escaliers/quart-tournant`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Escalier à limon central",
+          url: `${siteUrl}/escaliers/limon-central`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Escalier deux quarts tournant",
+          url: `${siteUrl}/escaliers/double-quart-tournant`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Escalier avec garde-corps métal",
+          url: `${siteUrl}/escaliers/garde-corps-metal`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Escalier métal et bois",
+          url: `${siteUrl}/escaliers/metal`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Escalier avec garde-corps vitré",
+          url: `${siteUrl}/escaliers/garde-corps-verre`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Rénovation d’escalier",
+          url: `${siteUrl}/escaliers/renovation`,
+        },
+      },
+    ],
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "9 bis rue du Bout de la ville",
@@ -322,6 +402,7 @@ export function pageHead(
   const { path, breadcrumbs, service, faq, noindex = false, type = "website" } = options;
   const shareImage = absoluteUrl(image ?? defaultShareImage);
   const canonical = path ? absoluteUrl(path) : undefined;
+  const usesDefaultShareImage = shareImage === absoluteUrl(defaultShareImage);
 
   const meta = [
     { title },
@@ -343,11 +424,22 @@ export function pageHead(
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: shareImage },
+    { name: "twitter:image:alt", content: title },
+    ...(usesDefaultShareImage
+      ? [
+          { property: "og:image:width", content: "1200" },
+          { property: "og:image:height", content: "630" },
+        ]
+      : []),
   ];
 
   if (canonical) {
     meta.push({ property: "og:url", content: canonical });
   }
+
+  const links: Array<{ rel: string; href: string }> = canonical
+    ? [{ rel: "canonical", href: canonical }]
+    : [];
 
   const scripts: Array<{ type: string; children: string }> = [];
   if (breadcrumbs?.length) {
@@ -371,7 +463,7 @@ export function pageHead(
 
   return {
     meta,
-    links: canonical ? [{ rel: "canonical", href: canonical }] : [],
+    links,
     ...(scripts.length > 0 ? { scripts } : {}),
   };
 }

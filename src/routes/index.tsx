@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
     pageHead(
       "Escalier sur mesure en Loir-et-Cher | Hénault Escalier",
       "Fabricant d'escaliers sur mesure à Binas (Loir-et-Cher). Conception en atelier et pose sans sous-traitance à Blois, Orléans, Tours, Chartres et Versailles.",
-      assets.hero,
+      assets.client.heroSlide1,
       { path: match.pathname },
     ),
   component: Index,
@@ -311,10 +311,10 @@ function Index() {
               <p className="story-desc">
                 Droit, quart tournant, deux quarts tournant, contemporain, sans contremarche,... :
                 chaque escalier est conçu sur mesure pour s'intégrer harmonieusement à votre
-                intérieur.  Chaque escalier prend forme à partir de vos envies et de vos besoins. 
+                intérieur. Chaque escalier prend forme à partir de vos envies et de vos besoins.
                 <br />
                 Nous le concevons avec vous et le fabriquons sur mesure dans nos ateliers de Binas.
-                 De la conception à la pose, nous vous accompagnons dans votre projet à Blois,
+                De la conception à la pose, nous vous accompagnons dans votre projet à Blois,
                 Orléans, Tours, Chartres, Dreux ou Versailles.
               </p>
               <div>
@@ -841,8 +841,8 @@ function Index() {
                 <span>
                   J'accepte que Hénault Escalier utilise mes coordonnées pour me recontacter
                   conformément à la{" "}
-                  <Link to="/politique-de-confidentialite">politique de confidentialité</Link>.
-                  Vos données ne sont jamais cédées à des tiers.
+                  <Link to="/politique-de-confidentialite">politique de confidentialité</Link>. Vos
+                  données ne sont jamais cédées à des tiers.
                 </span>
               </label>
 

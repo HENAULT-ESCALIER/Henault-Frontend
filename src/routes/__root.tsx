@@ -87,6 +87,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#252e60" },
+        { name: "geo.region", content: "FR-41" },
+        { name: "geo.placename", content: "Binas" },
+        { name: "geo.position", content: "47.915178;1.479866" },
+        { name: "ICBM", content: "47.915178, 1.479866" },
         ...defaultHead.meta,
       ],
       scripts: [
@@ -102,7 +107,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         { rel: "icon", href: "/favicon.png", type: "image/png" },
         { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-        { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto+Slab:wght@400;700&display=swap" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        {
+          rel: "preconnect",
+          href: "https://fonts.gstatic.com",
+          crossOrigin: "anonymous",
+        },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto+Slab:wght@400;700&display=swap",
+        },
       ],
     };
   },
