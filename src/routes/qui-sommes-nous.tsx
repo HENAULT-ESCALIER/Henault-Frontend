@@ -97,19 +97,28 @@ function About() {
       <section className="about-band">
         <div className="about-inner">
           <div className="about-copy">
-            <p className="eyebrow">Entreprise familiale depuis 1931</p>
-            <h1>Qui sommes-nous ?</h1>
+            <p className="eyebrow">Notre histoire</p>
+            <h1>Une histoire familiale qui se poursuit et un nouvel élan pour l’avenir</h1>
             <span className="rule" />
             <div className="copy-text">
               <p>
-                Depuis 1931, les générations se succèdent dans les ateliers de l'entreprise{" "}
-                <strong>Hénault Escalier</strong> et perpétuent l'art noble de travailler le bois{" "}
-                <strong>à Binas, dans le Loir-et-Cher.</strong>
+                Créée en 1931, l’entreprise HENAULT Escalier a traversé les générations,
+                perpétuant depuis près d’un siècle un savoir-faire et une passion pour la
+                fabrication d’escaliers.
               </p>
               <p>
-                De la tradition artisanale aux techniques contemporaines d'usinage, le sur mesure
-                intégral reste notre vocation absolue. Chaque pièce est pensée, dessinée et façonnée
-                dans nos ateliers pour s'adapter rigoureusement aux contraintes de votre volume.
+                En février 2026, une nouvelle page de son histoire s’est ouverte avec la reprise de
+                l’entreprise par Mr Tessier et Mr Dupuis.
+              </p>
+              <p>
+                Animés par la volonté de préserver cet héritage et de faire perdurer l’esprit d’une
+                entreprise à taille humaine, tout en conservant ce qui fait son identité : un
+                savoir-faire artisanal, une écoute attentive des clients et un véritable
+                accompagnement à chaque étape du projet.
+              </p>
+              <p className="about-story-slogan">
+                Une histoire qui se poursuit, des valeurs qui demeurent et de nouvelles ambitions
+                pour l’avenir.
               </p>
             </div>
             <div className="cta-row" style={{ justifyContent: "flex-start", marginTop: "24px" }}>
