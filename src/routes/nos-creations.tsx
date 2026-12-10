@@ -50,10 +50,10 @@ const galleryItems: GalleryItem[] = [
   {
     id: 10,
     src: assets.stairs.deuxQuartTournant,
-    title: "Escalier tournant en chêne avec rampe métal",
+    title: "Escalier à deux quarts tournants en chêne avec rampe métal",
     category: "escalier",
     badge: "Nos projets achevés",
-    desc: "Un tracé tournant et des marches en bois adaptés à la cage d'escalier.",
+    desc: "Un escalier à deux quarts tournants avec des marches en bois adaptées à la cage d'escalier.",
   },
   {
     id: 11,
