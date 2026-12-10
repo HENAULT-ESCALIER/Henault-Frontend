@@ -35,7 +35,7 @@ const amenagements = [
     cta: "Imaginer votre claustra",
   },
   {
-    image: assets.complementary.verriereBois,
+    image: assets.complementary.verriereAtelier,
     alt: "Verrière d'atelier en bois massif sur mesure",
     title: "Verrières d'atelier en bois",
     text: "Cloisonnements vitrés laissant circuler la lumière tout en délimitant votre entrée, séjour ou cage d'escalier avec élégance.",

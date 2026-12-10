@@ -64,6 +64,8 @@ import block4Escalier2 from "@/assets/photos/client/block4-escalier-2.jpg";
 // Legacy assets fallback
 import legacyHero from "@/assets/hero-home-banner.jpg";
 import legacyTradition from "@/assets/escalier-tradition-henault-et-cie.jpg";
+import stairEnclosedCardPhoto from "@/assets/typeEscalier/escalierDroit/WhatsApp Image 2026-12-02 at 20.09.01.jpeg";
+import verriereAtelierPhoto from "@/assets/Site/verriere/verriere blanche.jpeg";
 
 const typeEscalierImages = import.meta.glob("@/assets/typeEscalier/**/*.{jpg,jpeg,png,webp}", {
   eager: true,
@@ -82,10 +84,7 @@ export function getStairTypePhotos(folders: string[]) {
     .map(([, image]) => image);
 }
 
-const stairEnclosedPhoto = getStairTypePhotos(["escalierDroit"])[0];
-if (!stairEnclosedPhoto) {
-  throw new Error("No staircase photos found for the enclosed staircase card.");
-}
+const stairEnclosedPhoto = stairEnclosedCardPhoto;
 
 export const assets = {
   logo: logoColor,
@@ -158,6 +157,7 @@ export const assets = {
     sousEscalier: mobilierSousEscalier,
     bibliotheque: mobilierBibliotheque,
     claustra: mobilierClaustra,
+    verriereAtelier: verriereAtelierPhoto,
     verriereBois,
     verriereBlanche,
   },

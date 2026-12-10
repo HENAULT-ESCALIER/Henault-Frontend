@@ -300,54 +300,7 @@ function Index() {
 
         {/* 4 Alternating Story Rows (Text / Photo alternating with client photos from Drive) */}
         <div className="story-rows">
-          {/* Bloc 1 : Escalier bois avec contremarche */}
-          <article className="story-row">
-            <div className="story-row-content">
-              <div className="story-meta-tag">
-                <span className="story-tag-label">01 - Escalier à palier sur mesure</span>
-              </div>
-              <h3>Fabricant d’escaliers depuis plus de 80 ans !</h3>
-              <p className="story-desc">
-                L’escalier est bien plus qu’un simple moyen de relier deux niveaux : il participe
-                pleinement à l’identité et à l’aménagement d’un intérieur. Son choix doit donc
-                allier esthétique, confort et sécurité.
-                <br />
-                Classique, contemporain ou tendance, chaque escalier est conçu pour s’intégrer
-                parfaitement à votre intérieur. Nous vous accompagnons à chaque étape de votre
-                projet : conseils, prise de mesures à votre domicile et réalisation d’un plan pour
-                garantir sa faisabilité.
-                <br />
-                Fabriqués dans notre atelier du Loir-et-Cher, nos escaliers sont entièrement
-                personnalisables selon vos envies : dimensions, matériaux, peinture, huile ou
-                lasure.
-                <br />
-                <span className="story-desc-emphasis">
-                  Chaque escalier est unique et mérite une conception adaptée à votre espace et à vos
-                  choix esthétiques.
-                </span>
-              </p>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => handleSelectType("Escalier à palier")}
-                  className="text-link"
-                >
-                  Demander un devis d'escalier à palier <ArrowRight size={15} />
-                </button>
-              </div>
-            </div>
-            <div className="story-row-media">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F74c1fb9f8a23400ab85b65d12d18d382%2F9945c6bbf4284827a8464493a522f89b?format=webp&width=800&height=1200"
-                alt="Escalier à palier en bois courbe sur mesure conçu par Hénault Escalier"
-                loading="lazy"
-              />
-            </div>
-          </article>
-
-          <div className="story-divider" />
-
-          {/* Bloc 2 : Fabrication en atelier (Plafond/placo recadré) */}
+          {/* Bloc 1 : Fabrication en atelier (Plafond/placo recadré) */}
           <article className="story-row is-reversed">
             <div className="story-row-media">
               <img
@@ -359,7 +312,7 @@ function Index() {
             </div>
             <div className="story-row-content">
               <div className="story-meta-tag">
-                <span className="story-tag-label">02 - Menuiserie & Atelier d'art</span>
+                <span className="story-tag-label">01 - Menuiserie & Atelier d'art</span>
               </div>
               <h3>Fabricant d'escaliers sur mesure depuis 1931</h3>
               <p className="story-kicker">À vos côtés depuis 1931.</p>
@@ -374,6 +327,43 @@ function Index() {
                   Découvrir notre histoire & nos ateliers <ArrowRight size={15} />
                 </Link>
               </div>
+            </div>
+          </article>
+
+          <div className="story-divider" />
+
+          {/* Bloc 2 : Escalier bois avec contremarche */}
+          <article className="story-row">
+            <div className="story-row-content">
+              <div className="story-meta-tag">
+                <span className="story-tag-label">02 - Escalier bois avec contremarche</span>
+              </div>
+              <h3>Escalier quart tournant sur mesure en Loir-et-Cher</h3>
+              <p className="story-desc">
+                <em>Un escalier qui épouse votre intérieur.</em>
+                <br /><br />
+                Avec ou sans palier, en haut ou en bas, balancé ou à marches droites : l’escalier
+                quart tournant fait un virage d’un quart de tour et s’adapte aux angles de votre
+                pièce tout en gagnant de la place. Chaque escalier est dessiné sur mesure et fabriqué
+                en bois dans nos ateliers de Binas, puis posé chez vous à Blois, Orléans, Tours,
+                Chartres, Dreux ou Versailles.
+              </p>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => handleSelectType("Escalier quart tournant")}
+                  className="text-link"
+                >
+                  Demander un devis d'escalier quart tournant <ArrowRight size={15} />
+                </button>
+              </div>
+            </div>
+            <div className="story-row-media">
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F74c1fb9f8a23400ab85b65d12d18d382%2F9945c6bbf4284827a8464493a522f89b?format=webp&width=800&height=1200"
+                alt="Escalier à palier en bois courbe sur mesure conçu par Hénault Escalier"
+                loading="lazy"
+              />
             </div>
           </article>
 
@@ -506,7 +496,7 @@ function Index() {
 
           <article className="complementary-card">
             <img
-              src={assets.complementary.verriereBois}
+              src={assets.complementary.verriereAtelier}
               alt="Verrière d'atelier en bois massif sur mesure"
               loading="lazy"
             />

@@ -105,7 +105,7 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: 18,
-    src: assets.complementary.verriereBois,
+    src: assets.complementary.verriereAtelier,
     title: "Verrière d'atelier en bois massif",
     category: "verriere",
     badge: "Verrière d'atelier",
