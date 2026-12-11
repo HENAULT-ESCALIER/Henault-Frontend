@@ -28,8 +28,8 @@ const serviceSteps = [
   },
   {
     icon: Truck,
-    title: "Une pose par nos équipes",
-    text: "Nos compagnons assurent la livraison et la pose de votre escalier, sans sous-traitance.",
+    title: "Une pose coordonnée selon votre projet",
+    text: "Selon le chantier, la pose est effectuée par nos équipes ou par un professionnel indépendant intervenant pour Hénault Escalier.",
   },
 ];
 
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/zones-intervention")({
 
     return pageHead(
       "Zones d’intervention | Hénault Escalier",
-      "Hénault Escalier conçoit, fabrique et pose vos escaliers sur mesure depuis Binas, à Blois, Orléans, Tours, Chartres et dans les villes voisines.",
+      "Hénault Escalier conçoit et fabrique vos escaliers sur mesure à Binas, puis organise la pose à Blois, Orléans, Tours, Chartres et dans les villes voisines.",
       assets.hero,
       isCityPage
         ? undefined
@@ -93,7 +93,7 @@ function ZonesIntervention() {
               <Check size={16} aria-hidden="true" /> Atelier à Binas
             </span>
             <span>
-              <Check size={16} aria-hidden="true" /> Pose sans sous-traitance
+              <Check size={16} aria-hidden="true" /> Pose organisée selon votre chantier
             </span>
           </div>
         </div>
@@ -171,7 +171,8 @@ function ZonesIntervention() {
               <Check size={17} aria-hidden="true" /> Fabrication sur mesure dans notre atelier
             </li>
             <li>
-              <Check size={17} aria-hidden="true" /> Livraison et installation par nos équipes
+              <Check size={17} aria-hidden="true" /> Livraison et pose coordonnées selon votre
+              projet
             </li>
           </ul>
           <Link className="text-link" to="/qui-sommes-nous">
@@ -189,8 +190,9 @@ function ZonesIntervention() {
             <p className="eyebrow">Le même niveau d’exigence, partout</p>
             <h2 id="highlight-heading">Une équipe locale, un suivi de votre projet de A à Z</h2>
             <p>
-              Notre atelier est basé à Binas et nos propres compagnons réalisent la pose. Vous
-              gardez le même interlocuteur tout au long de votre projet.
+              Notre atelier est basé à Binas et nous coordonnons la pose, réalisée par nos équipes
+              ou par un professionnel indépendant selon le chantier. Vous gardez le même
+              interlocuteur tout au long de votre projet.
             </p>
           </div>
           <Link className="site-cta-btn" to="/contact">

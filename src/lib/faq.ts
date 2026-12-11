@@ -22,7 +22,7 @@ export const faqEntries: FaqEntry[] = [
   {
     question: "Quel est le délai de fabrication et de pose ?",
     answer:
-      "Le délai varie selon la complexité de l’escalier et le planning de l’atelier. Il comprend l’étude, la fabrication à Binas puis la pose par nos équipes. Un calendrier précis est communiqué dans le devis.",
+      "Le délai varie selon la complexité de l’escalier et le planning de l’atelier. Il comprend l’étude, la fabrication à Binas puis la pose, organisée selon le chantier. Un calendrier précis est communiqué dans le devis.",
   },
   {
     question: "Quels types d’escaliers fabriquez-vous ?",
@@ -40,9 +40,9 @@ export const faqEntries: FaqEntry[] = [
       "Oui. Tous nos escaliers sont conçus et fabriqués dans notre atelier de Binas, en Loir-et-Cher. Nous maîtrisons la conception, l’usinage, l’assemblage et la finition.",
   },
   {
-    question: "La pose est-elle réalisée par vos propres équipes ?",
+    question: "Qui réalise la pose de mon escalier ?",
     answer:
-      "Oui. La livraison et la pose sont assurées exclusivement par nos compagnons menuisiers salariés, sans sous-traitance. Vous gardez le même interlocuteur tout au long du projet.",
+      "Selon le chantier, la pose est effectuée par nos équipes ou par un professionnel indépendant intervenant pour Hénault Escalier. Les modalités sont précisées dans le devis.",
   },
   {
     question: "Quels matériaux et essences de bois proposez-vous ?",

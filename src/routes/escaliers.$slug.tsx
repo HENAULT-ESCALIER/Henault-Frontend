@@ -22,7 +22,7 @@ const stairTypePages: Record<string, StairTypePage> = {
     eyebrow: "Ligne pure · Confort au quotidien",
     intro: "Un tracé simple et intemporel, pensé pour s’intégrer naturellement à votre intérieur.",
     metaDescription:
-      "Escalier encloisonné sur mesure en bois ou en métal, fabriqué dans notre atelier de Binas et posé par nos compagnons à Blois, Orléans et Tours.",
+      "Escalier encloisonné sur mesure en bois ou en métal, fabriqué dans notre atelier de Binas. Pose organisée par Hénault Escalier à Blois, Orléans et Tours.",
     paragraphs: [
       "L’escalier droit relie deux niveaux dans un seul mouvement. Sa géométrie lisible facilite la circulation et met en valeur les matériaux, les marches et la lumière de votre pièce.",
       "Chaque projet est étudié selon la hauteur à franchir, la longueur disponible et l’usage de la maison. Nous adaptons l’essence de bois, les finitions et le garde-corps pour créer un escalier à la fois confortable et harmonieux.",
@@ -58,7 +58,7 @@ const stairTypePages: Record<string, StairTypePage> = {
     intro:
       "Une ligne centrale porte les marches et donne à l’escalier une silhouette légère et sculpturale.",
     metaDescription:
-      "Escalier à limon central en bois et métal, dessiné pour votre intérieur : structure aérienne, marches sur mesure et pose par notre atelier de Binas (41).",
+      "Escalier à limon central en bois et métal, dessiné pour votre intérieur : structure aérienne, marches sur mesure et pose organisée par Hénault Escalier à Binas (41).",
     paragraphs: [
       "Le limon central souligne la forme de l’escalier sans alourdir le volume. Il met en scène les marches et laisse circuler la lumière, pour une présence architecturale affirmée dans une entrée ou une pièce de vie.",
       "La structure est conçue pour répondre aux contraintes de portée et d’ancrage de votre maison. Nous harmonisons la teinte du limon, le choix du bois et le garde-corps afin que l’ensemble reste cohérent avec votre décoration.",
@@ -76,7 +76,7 @@ const stairTypePages: Record<string, StairTypePage> = {
     intro:
       "Deux virages organisent la montée et s’adaptent aux espaces qui demandent un parcours compact.",
     metaDescription:
-      "Escalier deux quarts tournant sur mesure pour plans compactés : paliers et marches balancées étudiés pour votre trémie. Fabrication et pose par notre atelier.",
+      "Escalier deux quarts tournant sur mesure pour plans compactés : paliers et marches balancées étudiés pour votre trémie. Fabrication à Binas et pose organisée selon le chantier.",
     paragraphs: [
       "Avec ses deux changements de direction, cet escalier accompagne naturellement les plans en angle et les trémies plus resserrées. Les paliers ou marches balancées sont étudiés pour assurer une progression régulière entre les niveaux.",
       "La conception tient compte de la hauteur, du reculement et de la largeur de passage. Nous travaillons les proportions, les matériaux et la rampe pour obtenir une réalisation confortable, solide et parfaitement intégrée.",
@@ -94,7 +94,7 @@ const stairTypePages: Record<string, StairTypePage> = {
     intro:
       "Un garde-corps métallique apporte une ligne graphique et une protection élégante à votre escalier.",
     metaDescription:
-      "Escalier avec garde-corps métal sur mesure : barreaux, teintes et main courante en bois au choix. Fabriqué à Binas et posé par nos menuisiers en région Centre.",
+      "Escalier avec garde-corps métal sur mesure : barreaux, teintes et main courante en bois au choix. Fabriqué à Binas, avec pose organisée par Hénault Escalier en région Centre.",
     paragraphs: [
       "Barreaux fins, lignes droites ou dessin plus marqué : le métal permet de personnaliser le garde-corps et de donner du caractère à l’escalier. Associé à une main courante en bois, il crée un contraste chaleureux et contemporain.",
       "La forme, la teinte et les fixations sont étudiées avec l’escalier et l’aménagement de la pièce. Nous veillons à obtenir un ensemble harmonieux, confortable à l’usage et adapté à votre intérieur.",
@@ -111,7 +111,7 @@ const stairTypePages: Record<string, StairTypePage> = {
     eyebrow: "Caractère contemporain · Structure maîtrisée",
     intro: "Le métal dessine une structure affirmée, associé au bois pour un contraste chaleureux.",
     metaDescription:
-      "Escalier métal et bois sur mesure : structure acier fine, marches en bois massif et finitions au choix. Fabrication à Binas, pose à Blois, Orléans et Tours.",
+      "Escalier métal et bois sur mesure : structure acier fine, marches en bois massif et finitions au choix. Fabrication à Binas et pose organisée à Blois, Orléans et Tours.",
     paragraphs: [
       "L’acier permet des lignes fines et des formes variées, du limon discret à la structure plus graphique. Associé à des marches en bois, il crée un contraste équilibré qui s’intègre aussi bien dans une rénovation que dans une maison contemporaine.",
       "La conception est adaptée à la configuration de votre espace et aux points d’appui disponibles. Couleur de la structure, forme de la main courante et matériaux des marches sont définis ensemble pour un résultat cohérent et durable.",
