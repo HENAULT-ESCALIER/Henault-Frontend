@@ -17,7 +17,7 @@ export const Route = createFileRoute("/qui-sommes-nous")({
   head: ({ match }) =>
     pageHead(
       "Qui sommes-nous ? | Hénault Escalier depuis 1931",
-      "Découvrez Hénault Escalier, fabricant artisanal d'escaliers sur mesure à Binas depuis 1931. Atelier sur place et pose sans sous-traitance.",
+      "Découvrez Hénault Escalier, fabricant artisanal d'escaliers sur mesure à Binas depuis 1931. Atelier sur place et pose coordonnée selon chaque projet.",
       assets.atelier.fabrication,
       {
         path: match.pathname,
@@ -243,7 +243,7 @@ function About() {
             }}
           >
             <HeartHandshake size={28} style={{ color: "var(--primary)", marginBottom: "16px" }} />
-            <h3 style={{ fontSize: "18px", margin: "0 0 10px" }}>Zéro sous-traitance</h3>
+            <h3 style={{ fontSize: "18px", margin: "0 0 10px" }}>Une pose coordonnée</h3>
             <p
               style={{
                 fontFamily: "Georgia, serif",
@@ -252,8 +252,8 @@ function About() {
                 margin: 0,
               }}
             >
-              La livraison et la pose sont assurées exclusivement par nos propres compagnons
-              salariés.
+              Selon le chantier, la pose est réalisée par nos équipes ou par un professionnel
+              indépendant intervenant pour Hénault Escalier.
             </p>
           </div>
 
@@ -315,8 +315,8 @@ function About() {
         <div style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto 40px" }}>
           <h2 style={{ fontSize: "32px", margin: 0 }}>Notre équipe</h2>
           <p style={{ marginTop: "16px", lineHeight: 1.7 }}>
-            Des artisans passionnés, formés à la menuiserie traditionnelle, qui fabriquent et posent
-            chaque escalier à Binas.
+            Des artisans passionnés, formés à la menuiserie traditionnelle, qui conçoivent et
+            fabriquent chaque escalier à Binas.
           </p>
         </div>
         <div className="about-team-grid">

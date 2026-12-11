@@ -42,10 +42,10 @@ export function InterventionZonePage({ zone }: { zone: InterventionZone }) {
           Votre escalier sur mesure à {zone.name} ({zone.department})
         </h2>
         <p>
-          Hénault Escalier conçoit, fabrique dans son atelier de Binas et pose à {zone.name} des
-          escaliers sur mesure en bois, métal et verre. Un interlocuteur unique vous accompagne de
-          la prise de mesures à domicile jusqu’à l’installation, réalisée par nos propres
-          menuisiers, sans sous-traitance.
+          Hénault Escalier conçoit et fabrique dans son atelier de Binas des escaliers sur mesure en
+          bois, métal et verre pour {zone.name}. Un interlocuteur unique vous accompagne de la prise
+          de mesures à domicile jusqu’à la pose, effectuée selon le chantier par nos équipes ou par
+          un professionnel indépendant intervenant pour Hénault Escalier.
         </p>
         <ul>
           <li>

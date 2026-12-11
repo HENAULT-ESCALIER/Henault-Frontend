@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => {
     const defaultHead = pageHead(
       "Hénault Escalier - Fabricant d'escaliers sur mesure depuis 1931 à Binas",
-      "Hénault Escalier conçoit, fabrique et pose vos escaliers sur mesure en bois, métal et verre à Binas, Blois, Orléans, Tours, Chartres, Dreux et Versailles sans sous-traitance.",
+      "Hénault Escalier conçoit et fabrique vos escaliers sur mesure en bois, métal et verre à Binas. La pose est organisée selon votre projet à Blois, Orléans, Tours, Chartres, Dreux et Versailles.",
     );
 
     return {

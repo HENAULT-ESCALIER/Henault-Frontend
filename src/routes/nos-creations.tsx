@@ -150,8 +150,9 @@ function Gallery() {
             fontSize: "15px",
           }}
         >
-          Découvrez une sélection de nos escaliers dessinés, usinés dans notre atelier de Binas et
-          posés sans aucune sous-traitance dans le Centre-Val de Loire et en Île-de-France.
+          Découvrez une sélection de nos escaliers dessinés et usinés dans notre atelier de Binas.
+          La pose est organisée selon les besoins de chaque projet dans le Centre-Val de Loire et en
+          Île-de-France.
         </p>
 
         {/* Filter buttons */}

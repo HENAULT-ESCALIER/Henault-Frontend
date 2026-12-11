@@ -16,7 +16,7 @@ export const Route = createFileRoute("/zones-intervention/$slug")({
         ? `Escalier sur mesure à ${zone.name} | Hénault Escalier`
         : "Zone d’intervention | Hénault Escalier",
       zone
-        ? `Conception, fabrication et pose d’escaliers sur mesure à ${zone.name} (${zone.department}). Étude à domicile et installation par les équipes Hénault Escalier.`
+        ? `Conception et fabrication d’escaliers sur mesure à ${zone.name} (${zone.department}), avec pose organisée par Hénault Escalier selon le chantier. Étude à domicile.`
         : "Découvrez les secteurs d’intervention de Hénault Escalier.",
       assets.hero,
       {
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/zones-intervention/$slug")({
         service: zone
           ? {
               name: `Escalier sur mesure à ${zone.name}`,
-              description: `Conception, fabrication à Binas et pose d’escaliers sur mesure à ${zone.name} (${zone.department}).`,
+              description: `Conception et fabrication à Binas d’escaliers sur mesure à ${zone.name} (${zone.department}), avec pose organisée selon le chantier.`,
             }
           : undefined,
       },

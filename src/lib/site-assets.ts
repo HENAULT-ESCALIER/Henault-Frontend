@@ -56,10 +56,14 @@ import verriereBlanche from "@/assets/photos/verriere/verriere-blanche.jpg";
 // Client requested photos from Google Drive
 import heroSlide1 from "@/assets/photos/client/hero-slide-1.jpg";
 import heroSlide2 from "@/assets/photos/client/hero-slide-2.jpg";
+import block2ReplacementPhoto from "@/assets/photos/client/hero-slide-2.png";
 import block1BoisContremarche from "@/assets/photos/client/block1-bois-contremarche.jpg";
 import block2FabricationContremarche from "@/assets/photos/client/block2-fabrication-contremarche.jpg";
 import block3SansContremarche from "@/assets/photos/client/block3-sans-contremarche.jpg";
 import block4Escalier2 from "@/assets/photos/client/block4-escalier-2.jpg";
+
+const block2PreviousOnline =
+  "https://cdn.builder.io/api/v1/image/assets%2F74c1fb9f8a23400ab85b65d12d18d382%2F9945c6bbf4284827a8464493a522f89b?format=webp&width=800&height=1200";
 
 // Legacy assets fallback
 import legacyHero from "@/assets/hero-home-banner.jpg";
@@ -95,6 +99,8 @@ export const assets = {
   client: {
     heroSlide1,
     heroSlide2,
+    block2ReplacementPhoto,
+    block2PreviousOnline,
     block1: block1BoisContremarche,
     block2: block2FabricationContremarche,
     block3: block3SansContremarche,
@@ -194,7 +200,7 @@ export const businessJsonLd = {
   legalName: "SARL ETS HENAULT ET CIE",
   taxID: "34025843300036",
   description:
-    "Fabricant d'escaliers sur mesure en bois, métal et verre à Binas depuis 1931. Conception en atelier et pose sans sous-traitance.",
+    "Fabricant d'escaliers sur mesure en bois, métal et verre à Binas depuis 1931. Conception en atelier et pose organisée selon chaque projet.",
   url: `${siteUrl}/`,
   logo: new URL(assets.logo, siteUrl).href,
   image: defaultShareImage,

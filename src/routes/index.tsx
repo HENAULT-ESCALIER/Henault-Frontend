@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
   head: ({ match }) =>
     pageHead(
       "Escalier sur mesure en Loir-et-Cher | Hénault Escalier",
-      "Fabricant d'escaliers sur mesure à Binas (Loir-et-Cher). Conception en atelier et pose sans sous-traitance à Blois, Orléans, Tours, Chartres et Versailles.",
+      "Fabricant d'escaliers sur mesure à Binas (Loir-et-Cher). Conception et fabrication en atelier, avec pose organisée selon votre projet à Blois, Orléans, Tours, Chartres et Versailles.",
       assets.client.heroSlide1,
       { path: match.pathname },
     ),
@@ -48,7 +48,7 @@ const customerReviews = [
     location: "Chartres (28)",
     project: "Escalier droit métal et bois",
     quote:
-      "La qualité de fabrication en atelier se voit immédiatement par rapport aux modèles industriels. Aucun grincement, finitions impeccables et pose assurée par leurs propres compagnons.",
+      "La qualité de fabrication en atelier se voit immédiatement par rapport aux modèles industriels. Aucun grincement, finitions impeccables.",
   },
 ];
 
@@ -304,9 +304,8 @@ function Index() {
           <article className="story-row is-reversed">
             <div className="story-row-media">
               <img
-                src={assets.client.block2}
-                alt="Fabrication artisanale d'escalier avec contremarche en atelier à Binas"
-                className="crop-top-ceiling"
+                src={assets.client.block2PreviousOnline}
+                alt="Escalier à palier en bois courbe sur mesure conçu par Hénault Escalier"
                 loading="lazy"
               />
             </div>
@@ -332,21 +331,22 @@ function Index() {
 
           <div className="story-divider" />
 
-          {/* Bloc 2 : Escalier bois avec contremarche */}
+          {/* Bloc 2 : Escalier sur mesure */}
           <article className="story-row">
             <div className="story-row-content">
               <div className="story-meta-tag">
-                <span className="story-tag-label">02 - Escalier bois avec contremarche</span>
+                <span className="story-tag-label">02 - Escalier sur mesure</span>
               </div>
-              <h3>Escalier quart tournant sur mesure en Loir-et-Cher</h3>
+              <h3>Escalier sur mesure en Loir-et-Cher</h3>
               <p className="story-desc">
-                <em>Un escalier qui épouse votre intérieur.</em>
+                <em>Bien plus qu'un passage entre deux étages.</em>
                 <br /><br />
-                Avec ou sans palier, en haut ou en bas, balancé ou à marches droites : l’escalier
-                quart tournant fait un virage d’un quart de tour et s’adapte aux angles de votre
-                pièce tout en gagnant de la place. Chaque escalier est dessiné sur mesure et fabriqué
-                en bois dans nos ateliers de Binas, puis posé chez vous à Blois, Orléans, Tours,
-                Chartres, Dreux ou Versailles.
+                  Classique, contemporain ou tendance : 
+                  l'escalier participe à l'identité de votre intérieur et doit allier esthétique, 
+                  confort et sécurité. Nous vous conseillons, 
+                  prenons les mesures chez vous et réalisons un plan pour garantir la faisabilité du projet. 
+                  Chaque escalier est entièrement personnalisable (dimensions, bois, peinture, huile ou lasure), 
+                  fabriqué dans nos ateliers de Binas, puis posé chez vous.
               </p>
               <div>
                 <button
@@ -354,14 +354,14 @@ function Index() {
                   onClick={() => handleSelectType("Escalier quart tournant")}
                   className="text-link"
                 >
-                  Demander un devis d'escalier quart tournant <ArrowRight size={15} />
+                  Demander un devis d'escalier sur mesure<ArrowRight size={15} />
                 </button>
               </div>
             </div>
             <div className="story-row-media">
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F74c1fb9f8a23400ab85b65d12d18d382%2F9945c6bbf4284827a8464493a522f89b?format=webp&width=800&height=1200"
-                alt="Escalier à palier en bois courbe sur mesure conçu par Hénault Escalier"
+                src={assets.client.block2ReplacementPhoto}
+                alt="Escalier contemporain en bois et métal avec garde-corps en verre"
                 loading="lazy"
               />
             </div>
@@ -370,7 +370,7 @@ function Index() {
           <div className="story-divider" />
 
           {/* Bloc 3 : Escalier 1/4 tournant bois sans contremarche */}
-          <article className="story-row">
+          <article className="story-row is-reversed">
             <div className="story-row-content">
               <div className="story-meta-tag">
                 <span className="story-tag-label">03 - Changements d'angle</span>
@@ -404,7 +404,7 @@ function Index() {
           <div className="story-divider" />
 
           {/* Bloc 4 : Escalier pour salon contemporain */}
-          <article className="story-row is-reversed">
+          <article className="story-row">
             <div className="story-row-media">
               <img
                 src={assets.client.block4}
@@ -923,8 +923,9 @@ function Index() {
                 <li>
                   <ShieldCheck size={18} />
                   <span>
-                    <strong>Pose par nos salariés :</strong> Nos propres compagnons menuisiers
-                    assurent la pose soignée chez vous.
+                    <strong>Pose coordonnée selon votre projet :</strong> Selon le chantier, elle
+                    est effectuée par nos équipes ou par un professionnel indépendant intervenant
+                    pour Hénault Escalier.
                   </span>
                 </li>
                 <li>
@@ -949,8 +950,8 @@ function Index() {
             </p>
             <h2 id="zones-heading">Nos 10 secteurs d'intervention</h2>
             <p>
-              Nos équipes se déplacent à votre domicile pour le relevé de cotes technique, la
-              livraison directe et l'installation complète de votre escalier sur mesure.
+              Nous nous déplaçons à votre domicile pour le relevé de cotes technique, puis
+              coordonnons la livraison et la pose de votre escalier sur mesure.
             </p>
           </div>
 
