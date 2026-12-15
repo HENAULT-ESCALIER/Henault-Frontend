@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { assets, pageHead } from "@/lib/site-assets";
+import { ConsentImage } from "@/components/privacy-consent";
 
 export const Route = createFileRoute("/nos-escaliers")({
   head: ({ match }) =>
@@ -68,7 +69,8 @@ const stairTypes: StairTypeItem[] = [
     name: "Escalier avec garde-corps métal",
     badge: "GARDE-CORPS MÉTAL",
     image: assets.stairCards.gardeCorpsMetal,
-    description: "Une rampe et des balustres métalliques pour souligner le caractère de votre escalier.",
+    description:
+      "Une rampe et des balustres métalliques pour souligner le caractère de votre escalier.",
     buttonLabel: "Garde-corps métal",
     buttonClass: "btn-coral",
   },
@@ -99,7 +101,8 @@ const stairTypes: StairTypeItem[] = [
     name: "Escalier avec garde-corps vitré",
     badge: "GARDE-CORPS VITRÉ",
     image: assets.stairs.verre,
-    description: "Un garde-corps vitré qui laisse circuler la lumière et préserve les perspectives.",
+    description:
+      "Un garde-corps vitré qui laisse circuler la lumière et préserve les perspectives.",
     buttonLabel: "Garde-corps vitré",
     buttonClass: "btn-wood",
   },
@@ -109,7 +112,8 @@ const stairTypes: StairTypeItem[] = [
     name: "Modernisation d'escalier",
     badge: "MODERNISATION",
     image: assets.stairs.renovation,
-    description: "Habillage ou remplacement soigné de votre ancien escalier sans dégrader vos murs.",
+    description:
+      "Habillage ou remplacement soigné de votre ancien escalier sans dégrader vos murs.",
     buttonLabel: "Modernisation escalier",
     buttonClass: "btn-sage",
   },
@@ -141,11 +145,10 @@ function NosEscaliers() {
               params={{ slug: item.slug }}
               className="tilo-card"
             >
-              <img
+              <ConsentImage
                 src={item.image}
                 alt={`${item.name} sur mesure Hénault Escalier`}
                 className="tilo-card-img"
-                loading="lazy"
               />
               <div className="tilo-card-overlay" />
               <div className="tilo-card-content">

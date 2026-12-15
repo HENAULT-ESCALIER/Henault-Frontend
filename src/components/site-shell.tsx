@@ -2,6 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, Instagram, Facebook, ChevronUp, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { usePrivacyConsent } from "@/hooks/use-privacy-consent";
 import { assets, facebookUrl, instagramUrl } from "@/lib/site-assets";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -79,6 +80,7 @@ export function SiteHeader() {
 }
 export function SiteFooter() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const { openSettings } = usePrivacyConsent();
 
   useEffect(() => {
     const updateVisibility = () => setShowBackToTop(window.scrollY > 200);
@@ -141,6 +143,10 @@ export function SiteFooter() {
             <Link to="/nos-creations">Nos réalisations</Link>
             <br />
             <Link to="/politique-de-confidentialite">Politique de confidentialité</Link>
+            <br />
+            <button type="button" className="privacy-settings-link" onClick={openSettings}>
+              Gérer mes choix de confidentialité
+            </button>
             <br />
             <Link to="/mentions-legales">Mentions légales</Link>
             <p style={{ margin: "10px 0 0", fontSize: "11px", opacity: 0.85 }}>

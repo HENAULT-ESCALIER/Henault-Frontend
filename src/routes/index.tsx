@@ -14,6 +14,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { assets, pageHead } from "@/lib/site-assets";
 import { interventionZones } from "@/lib/intervention-zones";
 import { FinancingPopup } from "@/components/financing-popup";
+import { ConsentImage } from "@/components/privacy-consent";
 import { sendFormSubmission } from "@/lib/email-submissions";
 import { toast } from "sonner";
 
@@ -303,10 +304,10 @@ function Index() {
           {/* Bloc 1 : Fabrication en atelier (Plafond/placo recadré) */}
           <article className="story-row is-reversed">
             <div className="story-row-media">
-              <img
+              <ConsentImage
                 src={assets.client.block2PreviousOnline}
                 alt="Escalier à palier en bois courbe sur mesure conçu par Hénault Escalier"
-                loading="lazy"
+                className="story-row-image"
               />
             </div>
             <div className="story-row-content">
@@ -340,13 +341,13 @@ function Index() {
               <h3>Escalier sur mesure en Loir-et-Cher</h3>
               <p className="story-desc">
                 <em>Bien plus qu'un passage entre deux étages.</em>
-                <br /><br />
-                  Classique, contemporain ou tendance : 
-                  l'escalier participe à l'identité de votre intérieur et doit allier esthétique, 
-                  confort et sécurité. Nous vous conseillons, 
-                  prenons les mesures chez vous et réalisons un plan pour garantir la faisabilité du projet. 
-                  Chaque escalier est entièrement personnalisable (dimensions, bois, peinture, huile ou lasure), 
-                  fabriqué dans nos ateliers de Binas, puis posé chez vous.
+                <br />
+                <br />
+                Classique, contemporain ou tendance : l'escalier participe à l'identité de votre
+                intérieur et doit allier esthétique, confort et sécurité. Nous vous conseillons,
+                prenons les mesures chez vous et réalisons un plan pour garantir la faisabilité du
+                projet. Chaque escalier est entièrement personnalisable (dimensions, bois, peinture,
+                huile ou lasure), fabriqué dans nos ateliers de Binas, puis posé chez vous.
               </p>
               <div>
                 <button
@@ -354,7 +355,8 @@ function Index() {
                   onClick={() => handleSelectType("Escalier quart tournant")}
                   className="text-link"
                 >
-                  Demander un devis d'escalier sur mesure<ArrowRight size={15} />
+                  Demander un devis d'escalier sur mesure
+                  <ArrowRight size={15} />
                 </button>
               </div>
             </div>

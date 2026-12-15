@@ -1,11 +1,15 @@
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 import { interventionZones } from "@/lib/intervention-zones";
+import { ExternalContentNotice } from "@/components/privacy-consent";
+import { usePrivacyConsent } from "@/hooks/use-privacy-consent";
 
 export function CoverageMap() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { externalContentAllowed } = usePrivacyConsent();
 
   useEffect(() => {
+    if (!externalContentAllowed) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -76,14 +80,15 @@ export function CoverageMap() {
       cleanupMediaQueryListener?.();
       map?.remove();
     };
-  }, []);
+  }, [externalContentAllowed]);
 
   return (
-    <div
-      ref={containerRef}
-      className="coverage-map"
-      role="region"
-      aria-label="Carte des 10 secteurs d’intervention"
-    />
+    <div className="coverage-map" role="region" aria-label="Carte des 10 secteurs d’intervention">
+      {externalContentAllowed ? (
+        <div ref={containerRef} className="coverage-map-canvas" />
+      ) : (
+        <ExternalContentNotice service="la carte des secteurs" />
+      )}
+    </div>
   );
 }

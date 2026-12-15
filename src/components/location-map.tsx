@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
+import { ExternalContentNotice } from "@/components/privacy-consent";
+import { usePrivacyConsent } from "@/hooks/use-privacy-consent";
 
 interface LocationMapProps {
   lat: number;
@@ -9,8 +11,10 @@ interface LocationMapProps {
 
 export function LocationMap({ lat, lng, label }: LocationMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { externalContentAllowed } = usePrivacyConsent();
 
   useEffect(() => {
+    if (!externalContentAllowed) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -48,16 +52,20 @@ export function LocationMap({ lat, lng, label }: LocationMapProps) {
       cancelled = true;
       map?.remove();
     };
-  }, [lat, lng, label]);
+  }, [externalContentAllowed, lat, lng, label]);
 
   return (
     <section className="intervention-map" aria-label={`Localisation de ${label}`}>
-      <div
-        ref={containerRef}
-        className="intervention-map-canvas"
-        role="region"
-        aria-label={`Carte de ${label}`}
-      />
+      {externalContentAllowed ? (
+        <div
+          ref={containerRef}
+          className="intervention-map-canvas"
+          role="region"
+          aria-label={`Carte de ${label}`}
+        />
+      ) : (
+        <ExternalContentNotice service={`la carte de ${label}`} />
+      )}
     </section>
   );
 }
