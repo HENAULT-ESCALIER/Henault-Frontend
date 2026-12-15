@@ -1,7 +1,19 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Instagram, Facebook, ChevronUp, Mail } from "lucide-react";
+import {
+  Menu,
+  X,
+  Instagram,
+  Facebook,
+  ChevronUp,
+  Mail,
+  MapPin,
+  Phone,
+  Clock3,
+  ArrowUpRight,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { usePrivacyConsent } from "@/hooks/use-privacy-consent";
 import { assets, facebookUrl, instagramUrl } from "@/lib/site-assets";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -16,6 +28,10 @@ export function SiteHeader() {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    return () => document.body.classList.remove("menu-open");
+  }, [open]);
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <Link to="/" className="brand" aria-label="Hénault Escalier - Accueil">
@@ -75,6 +91,7 @@ export function SiteHeader() {
 }
 export function SiteFooter() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const { openSettings } = usePrivacyConsent();
 
   useEffect(() => {
     const updateVisibility = () => setShowBackToTop(window.scrollY > 200);
@@ -97,55 +114,93 @@ export function SiteFooter() {
         </Link>
       </aside>
       <footer className="site-footer">
-        <div className="footer-inner">
-          <Link to="/" className="brand" aria-label="Hénault Escalier">
-            <img src={assets.whiteLogo} alt="HÉNAULT ESCALIER" loading="lazy" decoding="async" />
-          </Link>
-          <div>
-            <strong>Hénault Escalier</strong>
-            <br />
-            9 bis rue du Bout de la ville - 41240 Binas
-            <br />
-            Tél. : <a href="tel:+33254824489">02 54 82 44 89</a>
-            <br />
-            Mail :{" "}
-            <a href="mailto:secretariat.henaultescalier@gmail.com">
-              secretariat.henaultescalier@gmail.com
-            </a>
-            <br />
-            <small style={{ display: "block", marginTop: "6px", opacity: 0.85 }}>
-              Atelier ouvert du lundi au vendredi : 9h00 à 12h30 et 13h30 à 18h00
-            </small>
-          </div>
-          <div>
-            <div className="footer-social">
+        <div className="footer-main">
+          <section className="footer-about" aria-label="À propos de Hénault Escalier">
+            <Link to="/" className="footer-brand" aria-label="Hénault Escalier - Accueil">
+              <img src={assets.whiteLogo} alt="Hénault Escalier" loading="lazy" decoding="async" />
+            </Link>
+            <p>
+              Des escaliers et aménagements sur mesure, conçus et fabriqués dans notre atelier de
+              Binas depuis 1931.
+            </p>
+            <div className="footer-social" aria-label="Retrouvez-nous sur les réseaux sociaux">
               <a href={facebookUrl} aria-label="Facebook" target="_blank" rel="noreferrer">
-                <Facebook size={17} />
+                <Facebook size={18} aria-hidden="true" />
               </a>
               <a href={instagramUrl} aria-label="Instagram" target="_blank" rel="noreferrer">
-                <Instagram size={17} />
+                <Instagram size={18} aria-hidden="true" />
               </a>
             </div>
-            <p style={{ margin: "0 0 8px", fontSize: "11px", opacity: 0.85 }}>
-              Intervention : Blois, Orléans, Tours, Chartres, Dreux, Versailles, Vendôme,
-              Châteaudun, Beaugency
-            </p>
-            <Link to="/faq">Questions fréquentes</Link>
-            <br />
-            <Link to="/nos-escaliers">Types d’escaliers</Link>
-            <br />
+          </section>
+
+          <nav className="footer-column" aria-label="Navigation de pied de page">
+            <h2>Découvrir</h2>
+            <Link to="/nos-escaliers">Nos escaliers</Link>
             <Link to="/nos-creations">Nos réalisations</Link>
-            <br />
-            <Link to="/politique-de-confidentialite">Politique de confidentialité</Link>
-            <br />
-            <Link to="/mentions-legales">Mentions légales</Link>
-            <p style={{ margin: "10px 0 0", fontSize: "11px", opacity: 0.85 }}>
+            <Link to="/amenagements">Aménagements</Link>
+            <Link to="/qui-sommes-nous">Qui sommes-nous ?</Link>
+            <Link to="/faq">Questions fréquentes</Link>
+          </nav>
+
+          <section className="footer-column footer-contact">
+            <h2>Nous contacter</h2>
+            <a
+              className="footer-contact-link"
+              href="https://www.google.com/maps/search/?api=1&query=9+bis+rue+du+Bout+de+la+ville+41240+Binas"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MapPin size={18} aria-hidden="true" />
+              <span>9 bis rue du Bout de la ville, 41240 Binas</span>
+            </a>
+            <a className="footer-contact-link" href="tel:+33254824489">
+              <Phone size={18} aria-hidden="true" />
+              <span>02 54 82 44 89</span>
+            </a>
+            <a className="footer-contact-link" href="mailto:secretariat.henaultescalier@gmail.com">
+              <Mail size={18} aria-hidden="true" />
+              <span>secretariat.henaultescalier@gmail.com</span>
+            </a>
+            <Link to="/contact" className="footer-cta">
+              Parlons de votre projet <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </section>
+
+          <section className="footer-column footer-practical">
+            <h2>Horaires &amp; secteur</h2>
+            <div className="footer-hours">
+              <Clock3 size={18} aria-hidden="true" />
+              <p>
+                Du lundi au vendredi
+                <strong>9h00–12h30 · 13h30–18h00</strong>
+              </p>
+            </div>
+            <p className="footer-coverage">
+              Depuis Binas, nous accompagnons vos projets dans les départements 41, 45, 37, 28 et
+              78.
+            </p>
+            <Link to="/zones-intervention" className="footer-zone-link">
+              Découvrir nos zones d’intervention <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </section>
+        </div>
+        <div className="footer-bottom">
+          <p>
+            © {new Date().getFullYear()} Hénault &amp; Cie. Tous droits réservés.
+            <span>
               Site réalisé par{" "}
               <a href="https://aria-mg.com/" target="_blank" rel="noreferrer">
                 ARIA
               </a>
-            </p>
-          </div>
+            </span>
+          </p>
+          <nav className="footer-legal" aria-label="Informations légales et confidentialité">
+            <Link to="/mentions-legales">Mentions légales</Link>
+            <Link to="/politique-de-confidentialite">Confidentialité</Link>
+            <button type="button" onClick={openSettings}>
+              Gérer mes choix de confidentialité
+            </button>
+          </nav>
         </div>
       </footer>
       {showBackToTop && (

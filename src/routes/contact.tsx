@@ -7,6 +7,8 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { assets, pageHead } from "@/lib/site-assets";
 import { sendFormSubmission } from "@/lib/email-submissions";
 import { toast } from "sonner";
+import { ExternalContentNotice } from "@/components/privacy-consent";
+import { usePrivacyConsent } from "@/hooks/use-privacy-consent";
 export const Route = createFileRoute("/contact")({
   head: ({ match }) =>
     pageHead(
@@ -26,6 +28,7 @@ export const Route = createFileRoute("/contact")({
 function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const { externalContentAllowed } = usePrivacyConsent();
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -166,13 +169,17 @@ function Contact() {
         </div>
       </section>
       <section className="contact-map" aria-label="Localisation de Hénault Escalier à Binas">
-        <iframe
-          title="Carte - Hénault Escalier, Binas"
-          src="https://maps.google.com/maps?q=9%20bis%20Rue%20du%20Bout%20de%20la%20Ville%2041240%20Binas&z=10&output=embed"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
+        {externalContentAllowed ? (
+          <iframe
+            title="Carte - Hénault Escalier, Binas"
+            src="https://maps.google.com/maps?q=9%20bis%20Rue%20du%20Bout%20de%20la%20Ville%2041240%20Binas&z=10&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        ) : (
+          <ExternalContentNotice service="la carte Google Maps" />
+        )}
       </section>
     </main>
   );

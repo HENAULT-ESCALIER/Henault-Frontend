@@ -14,6 +14,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { assets, pageHead } from "@/lib/site-assets";
 import { interventionZones } from "@/lib/intervention-zones";
 import { FinancingPopup } from "@/components/financing-popup";
+import { ConsentImage } from "@/components/privacy-consent";
 import { sendFormSubmission } from "@/lib/email-submissions";
 import { toast } from "sonner";
 
@@ -28,27 +29,33 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const customerReviews = [
+const googleReviewsUrl =
+  "https://www.google.com/maps/place/H%C3%A9nault+Et+Cie/@47.9152295,1.4789445,132m/data=!3m1!1e3!4m17!1m8!3m7!1s0x47e4852d61e2058b:0x277c7def264ba9a3!2s9+Bis+Rue+du+Bout+de+la+ville,+41240+Binas,+France!3b1!8m2!3d47.9137878!4d1.4811809!16s%2Fg%2F11kj0mg0zr!3m7!1s0x47e4852d6360198b:0x7c7ece25ff1c32e0!8m2!3d47.9153362!4d1.4795258!9m1!1b1!16s%2Fg%2F1tql41sn?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D";
+
+const customerReviews: {
+  author: string;
+  visited: string;
+  quote: string;
+  isExcerpt?: boolean;
+}[] = [
   {
-    author: "Laurent D.",
-    location: "Blois (41)",
-    project: "Escalier quart tournant en chêne massif",
+    author: "Pierrette Bernier",
+    visited: "Visité en novembre",
     quote:
-      "Un travail d'artisan exceptionnel. L'escalier quart tournant en chêne est magnifique, les cotes sont respectées au millimètre. Une équipe discrète, polie et un chantier laissé impeccable.",
+      "Nous avons fait installer notre escalier qui correspond tout à fait à notre attente. Coloris sympa. Facile à monter. De plus mr tessier est très sympathique il a su répondre à notre attente. Nous conseillons vivement cette entreprise henault escalier.",
   },
   {
-    author: "Sylvie & Marc B.",
-    location: "Orléans (45)",
-    project: "Escalier suspendu contemporain",
+    author: "Marie Mario41",
+    visited: "Visité en juillet",
     quote:
-      "Nous souhaitions un escalier suspendu très aérien pour faire entrer la lumière dans notre salon. Hénault Escalier a su relever le défi technique avec brio. Ponctualité et écoute exemplaires.",
+      "Un projet commencé en Avril 2026, une écoute de mes besoins par rapport au handicap, un devis et voilà l'aventure qui démarre. Il faut agrandir la trémie, il faut casser une cloison et démonter l'ancien escalier. Reprise des cotes, une…",
+    isExcerpt: true,
   },
   {
-    author: "Pascal R.",
-    location: "Chartres (28)",
-    project: "Escalier droit métal et bois",
+    author: "mélanie busson",
+    visited: "Visité en avril",
     quote:
-      "La qualité de fabrication en atelier se voit immédiatement par rapport aux modèles industriels. Aucun grincement, finitions impeccables.",
+      "Nous sommes ravis de la pose de notre escalier. Les délais ont été respectés et la communication a été facile du début à la fin. Merci pour votre professionnalisme, nous recommandons vivement !",
   },
 ];
 
@@ -303,10 +310,10 @@ function Index() {
           {/* Bloc 1 : Fabrication en atelier (Plafond/placo recadré) */}
           <article className="story-row is-reversed">
             <div className="story-row-media">
-              <img
+              <ConsentImage
                 src={assets.client.block2PreviousOnline}
                 alt="Escalier à palier en bois courbe sur mesure conçu par Hénault Escalier"
-                loading="lazy"
+                className="story-row-image"
               />
             </div>
             <div className="story-row-content">
@@ -340,13 +347,13 @@ function Index() {
               <h3>Escalier sur mesure en Loir-et-Cher</h3>
               <p className="story-desc">
                 <em>Bien plus qu'un passage entre deux étages.</em>
-                <br /><br />
-                  Classique, contemporain ou tendance : 
-                  l'escalier participe à l'identité de votre intérieur et doit allier esthétique, 
-                  confort et sécurité. Nous vous conseillons, 
-                  prenons les mesures chez vous et réalisons un plan pour garantir la faisabilité du projet. 
-                  Chaque escalier est entièrement personnalisable (dimensions, bois, peinture, huile ou lasure), 
-                  fabriqué dans nos ateliers de Binas, puis posé chez vous.
+                <br />
+                <br />
+                Classique, contemporain ou tendance : l'escalier participe à l'identité de votre
+                intérieur et doit allier esthétique, confort et sécurité. Nous vous conseillons,
+                prenons les mesures chez vous et réalisons un plan pour garantir la faisabilité du
+                projet. Chaque escalier est entièrement personnalisable (dimensions, bois, peinture,
+                huile ou lasure), fabriqué dans nos ateliers de Binas, puis posé chez vous.
               </p>
               <div>
                 <button
@@ -354,7 +361,8 @@ function Index() {
                   onClick={() => handleSelectType("Escalier quart tournant")}
                   className="text-link"
                 >
-                  Demander un devis d'escalier sur mesure<ArrowRight size={15} />
+                  Demander un devis d'escalier sur mesure
+                  <ArrowRight size={15} />
                 </button>
               </div>
             </div>
@@ -518,21 +526,21 @@ function Index() {
         </div>
       </section>
 
-      {/* Avis clients Google (4,8 / 5, 49 avis) */}
+      {/* Avis Google republiés avec l’accord de leurs auteurs. */}
       <section className="reviews-section scroll-reveal" aria-labelledby="reviews-title">
         <div className="reviews-heading">
           <div>
-            <p className="eyebrow">Avis vérifiés Google Business Profile</p>
-            <h2 id="reviews-title">Ce que nos clients disent de nos réalisations</h2>
+            <p className="eyebrow">Avis Google</p>
+            <h2 id="reviews-title">Retrouvez les avis de nos clients sur Google</h2>
             <p
               style={{ margin: 0, color: "var(--muted-foreground)", fontFamily: "Georgia, serif" }}
             >
-              Des chantiers soignés, des délais tenus et une fabrication locale sans sous-traitance.
+              Consultez les avis publiés directement sur notre fiche Google.
             </p>
           </div>
 
           <div className="review-score-badge">
-            <span className="google-meta">Google Avis Clients</span>
+            <span className="google-meta">Note de la fiche Google</span>
             <div className="score-val">
               <strong>4,8</strong>
               <div className="stars">
@@ -541,28 +549,49 @@ function Index() {
                 ))}
               </div>
             </div>
-            <span className="score-total">Basé sur 49 avis réels vérifiés</span>
+            <span className="score-total">51 avis · relevé le 15 décembre 2026</span>
           </div>
         </div>
 
         <div className="reviews-grid">
-          {customerReviews.map((rev) => (
-            <article className="review-card" key={rev.author}>
-              <div className="stars">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} size={15} fill="currentColor" />
-                ))}
+          {customerReviews.map((review) => (
+            <article className="review-card" key={review.author}>
+              <div className="review-card-heading">
+                <div>
+                  <span className="review-author">{review.author}</span>
+                  <span className="review-profile">Avis Google</span>
+                </div>
+                <span className="review-google-attribution">Google</span>
               </div>
-              <p>"{rev.quote}"</p>
+              <div className="review-card-rating">
+                <div className="stars" role="img" aria-label="5 étoiles sur 5">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star key={star} size={16} fill="currentColor" aria-hidden="true" />
+                  ))}
+                </div>
+              </div>
+              <p>{review.quote}</p>
               <div className="review-card-meta">
-                <span className="review-author">{rev.author}</span>
                 <span className="review-tag">
-                  {rev.location} - {rev.project}
+                  {review.visited}
+                  {review.isExcerpt ? " · Extrait de l’avis" : ""}
                 </span>
+                <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer">
+                  Voir sur Google
+                </a>
               </div>
             </article>
           ))}
         </div>
+
+        <a
+          className="reviews-google-link"
+          href={googleReviewsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Lire tous les avis sur Google <ArrowRight size={17} aria-hidden="true" />
+        </a>
       </section>
 
       {/* Formulaire interactif de Devis & Rendez-vous de mesure */}

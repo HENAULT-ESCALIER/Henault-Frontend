@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { businessJsonLd, pageHead } from "../lib/site-assets";
 import { SiteHeader, SiteFooter } from "../components/site-shell";
+import { PrivacyConsentProvider } from "../components/privacy-consent";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -108,16 +109,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         { rel: "icon", href: "/favicon.png", type: "image/png" },
         { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto+Slab:wght@400;700&display=swap",
-        },
       ],
     };
   },
@@ -152,10 +143,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
-      <Outlet />
-      <SiteFooter />
-      <Toaster />
+      <PrivacyConsentProvider>
+        <SiteHeader />
+        <Outlet />
+        <SiteFooter />
+        <Toaster />
+      </PrivacyConsentProvider>
     </QueryClientProvider>
   );
 }

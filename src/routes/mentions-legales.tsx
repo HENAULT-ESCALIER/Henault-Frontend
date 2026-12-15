@@ -37,7 +37,7 @@ function MentionsLegalesPage() {
           Informations relatives à l’éditeur du site escalier-henault.fr, à son hébergement et aux
           conditions d’utilisation de ses contenus.
         </p>
-        <p className="legal-updated">Dernière mise à jour : 8 décembre 2026</p>
+        <p className="legal-updated">Dernière mise à jour : 15 décembre 2026</p>
       </header>
 
       <article className="legal-content">
@@ -153,9 +153,11 @@ function MentionsLegalesPage() {
             Le site n’utilise pas de cookies publicitaires ni d’outil de mesure d’audience. Seul un
             stockage de session (<code>sessionStorage</code>) permet de ne pas réafficher la fenêtre
             d’information sur le financement pendant la visite. Ce stockage est effacé à la
-            fermeture de l’onglet. Les services externes intégrés (carte Google Maps, fonds de carte
-            OpenStreetMap, polices Google Fonts) peuvent déposer leurs propres traces techniques
-            lors de leur chargement.
+            fermeture de l’onglet. Le stockage local mémorise pendant 180 jours votre choix relatif
+            aux contenus externes. Les cartes, polices et certaines images hébergées par des
+            services tiers ne sont chargées qu’après votre accord. Vous pouvez modifier ce choix à
+            tout moment depuis le lien en bas de page ou la{" "}
+            <Link to="/politique-de-confidentialite">politique de confidentialité</Link>.
           </p>
         </section>
 

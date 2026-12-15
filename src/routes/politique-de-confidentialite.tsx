@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 
+import { usePrivacyConsent } from "@/hooks/use-privacy-consent";
 import { pageHead } from "@/lib/site-assets";
 
 export const Route = createFileRoute("/politique-de-confidentialite")({
@@ -22,6 +23,8 @@ export const Route = createFileRoute("/politique-de-confidentialite")({
 });
 
 function PolitiqueConfidentialitePage() {
+  const { openSettings } = usePrivacyConsent();
+
   return (
     <main className="legal-page">
       <nav className="stair-breadcrumb" aria-label="Fil d’Ariane">
@@ -38,7 +41,7 @@ function PolitiqueConfidentialitePage() {
           page explique quelles informations nous collectons, pourquoi et comment vous pouvez
           exercer vos droits.
         </p>
-        <p className="legal-updated">Dernière mise à jour : 8 décembre 2026</p>
+        <p className="legal-updated">Dernière mise à jour : 15 décembre 2026</p>
       </header>
 
       <article className="legal-content">
@@ -63,22 +66,34 @@ function PolitiqueConfidentialitePage() {
 
         <section>
           <h2>Données collectées</h2>
-          <p>
-            Les données sont collectées uniquement lorsque vous remplissez volontairement un
-            formulaire sur le site (contact, demande de devis, prise de rendez-vous ou simulation de
-            devis) :
-          </p>
+          <p>Selon le formulaire utilisé, nous recueillons les informations que vous saisissez :</p>
           <ul className="legal-list">
-            <li>Identité : nom, prénom ;</li>
-            <li>Coordonnées : adresse e-mail, numéro de téléphone, adresse postale ;</li>
             <li>
-              Informations sur le projet : type d’escalier, matériaux, nature des travaux, délais,
-              zone d’intervention, message et préférences de rendez-vous.
+              contact : prénom, nom, adresse e-mail, téléphone si fourni, sujet et contenu du
+              message ;
+            </li>
+            <li>
+              demande de devis : nom, téléphone, e-mail, commune ou code postal et informations sur
+              le projet (type d’escalier, matériaux, travaux, échéance et dimensions éventuelles) ;
+            </li>
+            <li>
+              rendez-vous : nom, téléphone, e-mail, adresse du chantier, secteur, date et créneau
+              souhaités, informations d’accès ou remarques éventuelles ;
+            </li>
+            <li>
+              choix de financement : si vous cochez l’option correspondante, cette préférence est
+              incluse dans le message adressé à Hénault &amp; Cie. Le site ne transmet pas
+              automatiquement votre demande à ARKEA.
+            </li>
+            <li>
+              données techniques : informations nécessaires à l’hébergement et à la sécurité du
+              site, telles que l’adresse IP, la date de connexion et des informations sur le
+              navigateur.
             </li>
           </ul>
           <p>
-            Aucune donnée dite sensible (santé, religion, origine, opinion politique, etc.) n’est
-            demandée. Les champs obligatoires sont signalés dans les formulaires.
+            Les champs obligatoires sont signalés dans les formulaires. Ne saisissez pas de données
+            sensibles qui ne sont pas nécessaires à votre demande.
           </p>
         </section>
 
@@ -87,21 +102,18 @@ function PolitiqueConfidentialitePage() {
           <p>Vos données sont utilisées pour :</p>
           <ul className="legal-list">
             <li>
-              répondre à vos demandes de contact et organiser un rendez-vous — base légale : mesures
-              précontractuelles prises à votre demande (article 6.1.b du RGPD) ;
+              répondre à une demande, étudier un projet, préparer un devis ou organiser une visite —
+              base légale : mesures précontractuelles prises à votre demande (article 6, paragraphe
+              1, point b du RGPD) ;
             </li>
             <li>
-              établir et transmettre un devis, puis assurer le suivi commercial du projet — base
-              légale : mesures précontractuelles et intérêt légitime de l’entreprise (article 6.1.f)
-              ;
+              assurer le suivi d’un devis ou d’un projet, et conserver les éléments nécessaires à la
+              gestion d’un contrat et au respect des obligations légales — base légale : exécution
+              du contrat, mesures précontractuelles ou obligation légale selon le cas ;
             </li>
             <li>
-              améliorer la qualité de nos réponses et de nos services — base légale : intérêt
-              légitime ;
-            </li>
-            <li>
-              vous adresser, le cas échéant, des informations sur nos réalisations — base légale :
-              votre consentement (article 6.1.a), révocable à tout moment.
+              afficher les cartes et les polices fournies par des services externes — base légale :
+              votre consentement préalable, que vous pouvez retirer à tout moment.
             </li>
           </ul>
         </section>
@@ -110,45 +122,55 @@ function PolitiqueConfidentialitePage() {
           <h2>Destinataires et sous-traitants</h2>
           <p>
             Vos données sont accessibles aux seuls collaborateurs de Hénault &amp; Cie concernés par
-            votre demande. Elles ne sont jamais vendues ni cédées à des tiers à des fins
-            commerciales. Nous faisons appel aux prestataires techniques suivants :
+            votre demande. Elles ne sont ni vendues ni utilisées pour de la publicité. Elles sont
+            transmises aux prestataires suivants lorsque cela est nécessaire :
           </p>
           <ul className="legal-list">
             <li>
-              <strong>EmailJS</strong> (EmailJS Inc., États-Unis) : acheminement des messages
-              envoyés depuis les formulaires vers notre boîte de réception ;
+              <strong>EmailJS Pte. Ltd.</strong> : réception technique et acheminement des demandes
+              de formulaire vers notre boîte de réception. Selon ses réglages et sa politique, le
+              service peut traiter les requêtes et leurs métadonnées ;
+            </li>
+            <li>
+              <strong>Google (Gmail)</strong> : fournisseur de la boîte de réception à laquelle les
+              demandes sont acheminées ;
             </li>
             <li>
               <strong>OVHcloud</strong> (OVH SAS, France) : hébergement du site en production et
-              journaux techniques de connexion ;
+              traitement de données techniques de connexion ;
             </li>
             <li>
-              <strong>Vercel</strong> (Vercel Inc., États-Unis) : hébergement de l’environnement de
-              préproduction, utilisé uniquement pour les tests avant mise en ligne ;
+              <strong>Google Maps et Google Fonts</strong> : cartes et polices, chargées uniquement
+              après votre accord ;
             </li>
             <li>
-              <strong>Google Maps</strong> (Google Ireland Ltd.) : affichage de la carte sur la page
-              Contact ;
+              <strong>OpenStreetMap Foundation</strong> : tuiles cartographiques, chargées
+              uniquement après votre accord. Leaflet est la bibliothèque technique utilisée pour
+              afficher certaines cartes ; elle ne fournit pas les fonds de carte.
             </li>
+            {/*}
             <li>
-              <strong>OpenStreetMap</strong> et <strong>Leaflet</strong> : fonds de carte des zones
-              d’intervention ;
+              <strong>Builder.io</strong> : hébergement de certaines images du site, chargées
+              uniquement après votre accord.
             </li>
-            <li>
-              <strong>Google Fonts</strong> (Google Ireland Ltd.) : chargement des polices
-              d’affichage.
-            </li>
+            */}
           </ul>
+          <p>
+            Lorsque vous acceptez les contenus externes, les fournisseurs de cartes et de polices
+            peuvent recevoir des informations techniques comme votre adresse IP, votre navigateur et
+            la page consultée, conformément à leurs propres politiques de confidentialité.
+          </p>
         </section>
 
         <section>
           <h2>Transferts hors Union européenne</h2>
           <p>
-            L’hébergement de production OVHcloud est situé en France. Certains prestataires (Vercel
-            pour la préproduction, EmailJS et Google) sont établis aux États-Unis ou peuvent traiter
-            des données en dehors de l’Union européenne. Ces transferts sont encadrés par les
-            clauses contractuelles types de la Commission européenne et, lorsque cela est
-            applicable, par les mécanismes de conformité prévus par le RGPD.
+            L’hébergement de production est assuré par OVHcloud en France. EmailJS et les services
+            Google peuvent traiter certaines données en dehors de l’Espace économique européen,
+            notamment selon leurs infrastructures et sous-traitants. Ces éventuels transferts
+            doivent être encadrés par les garanties prévues par le RGPD et les engagements
+            contractuels applicables aux services utilisés. Les politiques des prestataires sont
+            accessibles depuis leurs sites respectifs.
           </p>
         </section>
 
@@ -156,17 +178,23 @@ function PolitiqueConfidentialitePage() {
           <h2>Durée de conservation</h2>
           <ul className="legal-list">
             <li>
-              Demandes de contact et de rendez-vous : 3 ans à compter du dernier échange, sauf
-              demande d’effacement anticipée ;
+              demandes de contact, de devis non accepté et de rendez-vous : au plus tard 3 ans après
+              le dernier échange, sauf demande d’effacement anticipée ou nécessité de conserver
+              certains éléments pour établir, exercer ou défendre un droit ;
             </li>
             <li>
-              Devis non acceptés : 3 ans à compter de leur émission ; devis acceptés et dossiers
-              clients : durée nécessaire à l’exécution du contrat et aux obligations légales
-              (comptables, fiscales, garanties) ;
+              devis acceptés et dossiers clients : durée nécessaire à la relation contractuelle,
+              puis archivage limité aux obligations légales applicables (par exemple, les pièces
+              comptables pendant la durée légale de conservation) et à la gestion des garanties ou
+              litiges ;
             </li>
             <li>
-              Journaux techniques de connexion : durée limitée définie par l’hébergeur, généralement
-              quelques semaines.
+              données techniques et journaux de connexion : durée nécessaire à la sécurité et au
+              fonctionnement du site, selon la configuration de l’hébergeur ;
+            </li>
+            <li>
+              choix relatifs aux contenus externes : 180 jours dans le stockage local du navigateur,
+              puis un nouveau choix vous est demandé.
             </li>
           </ul>
         </section>
@@ -175,9 +203,10 @@ function PolitiqueConfidentialitePage() {
           <h2>Vos droits</h2>
           <p>
             Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d’un droit
-            d’accès, de rectification, d’effacement, d’opposition, de limitation du traitement et de
-            portabilité de vos données. Vous pouvez également retirer votre consentement à tout
-            moment.
+            d’accès, de rectification, d’effacement, de limitation du traitement et, selon les
+            conditions prévues par la loi, d’opposition et de portabilité. Lorsque le traitement
+            repose sur votre consentement, vous pouvez le retirer à tout moment sans remettre en
+            cause la licéité du traitement antérieur.
           </p>
           <p>
             Pour exercer ces droits, écrivez-nous à{" "}
@@ -197,27 +226,62 @@ function PolitiqueConfidentialitePage() {
         <section>
           <h2>Cookies et stockage local</h2>
           <p>
-            Le site n’utilise <strong>aucun cookie publicitaire ni de mesure d’audience</strong>.
-            Seul un stockage de session (<code>sessionStorage</code>, clé{" "}
-            <code>henault_financing_dismissed</code>) mémorise que vous avez fermé la fenêtre
-            d’information sur le financement, afin de ne pas la réafficher pendant votre visite. Il
-            est automatiquement supprimé à la fermeture de l’onglet ou du navigateur.
+            Le site n’utilise pas de cookie publicitaire ni d’outil de mesure d’audience. Le
+            navigateur conserve deux préférences fonctionnelles : un stockage de session (
+            <code>sessionStorage</code>, clé <code>henault_financing_dismissed</code>) pour ne pas
+            réafficher la fenêtre d’information sur le financement pendant la visite, et un stockage
+            local (<code>localStorage</code>, clé <code>henault_privacy_preferences_v1</code>) pour
+            mémoriser votre choix concernant les contenus externes pendant 180 jours.
           </p>
           <p>
-            Les services externes intégrés au site (carte Google Maps, fonds de carte OpenStreetMap
-            et polices Google Fonts) peuvent déposer leurs propres cookies ou traces techniques lors
-            de leur chargement. Vous pouvez les bloquer via les réglages de votre navigateur, au
-            risque d’une dégradation de l’affichage de la carte.
+            Les cartes Google Maps, les fonds OpenStreetMap, les polices Google et certaines images
+            hébergées par Builder.io ne sont pas chargés avant votre accord. Vous pouvez accepter ou
+            refuser ces contenus dans le bandeau de choix, puis modifier ou retirer votre choix à
+            tout moment avec le bouton « Gérer mes choix de confidentialité » en bas de page. Si
+            vous les acceptez, ces fournisseurs peuvent appliquer leurs propres technologies et
+            règles de confidentialité.
           </p>
+          <button type="button" className="privacy-policy-manage" onClick={openSettings}>
+            Gérer mes choix de confidentialité
+          </button>
+          <ul className="legal-list">
+            <li>
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+                Politique de confidentialité de Google
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://osmfoundation.org/wiki/Privacy_Policy"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Politique de confidentialité de l’OpenStreetMap Foundation
+              </a>
+            </li>
+            <li>
+              <a href="https://www.builder.io/legal/privacy" target="_blank" rel="noreferrer">
+                Politique de confidentialité de Builder.io
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.emailjs.com/legal/privacy-policy/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Politique de confidentialité d’EmailJS
+              </a>
+            </li>
+          </ul>
         </section>
 
         <section>
           <h2>Sécurité</h2>
           <p>
-            Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour
-            protéger vos données contre la perte, l’altération, l’accès ou la divulgation non
-            autorisés : connexion chiffrée (HTTPS), accès restreint aux personnes habilitées et
-            prestataires présentant des garanties de sécurité.
+            Le site utilise une connexion HTTPS. Hénault &amp; Cie limite l’accès aux demandes aux
+            personnes qui en ont besoin pour y répondre et s’appuie sur les mesures de sécurité
+            proposées par ses prestataires.
           </p>
         </section>
 
