@@ -2400,6 +2400,27 @@ body.menu-open .taux-zero-pill {
   color: var(--muted-foreground);
   font-family: Georgia, serif;
 }
+.reviews-google-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+.reviews-google-link:hover {
+  background: color-mix(in oklch, var(--primary) 85%, black);
+}
+.reviews-google-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
 .stars {
   display: flex;
   gap: 3px;
@@ -2422,9 +2443,39 @@ body.menu-open .taux-zero-pill {
     border-color 0.3s ease,
     transform 0.3s ease;
 }
+.review-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.review-card-heading > div {
+  display: grid;
+  gap: 2px;
+}
+.review-profile,
+.review-google-attribution {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.review-google-attribution {
+  flex: none;
+  font-weight: 700;
+}
 .review-card:hover {
   border-color: var(--accent);
   transform: translateY(-3px);
+}
+.review-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.review-card-rating .stars {
+  color: #fbbc04;
 }
 .review-card p {
   margin: 14px 0 18px;
@@ -2436,9 +2487,11 @@ body.menu-open .taux-zero-pill {
 .review-card-meta {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   border-top: 1px solid var(--border);
-  padding-top: 12px;
+  padding-top: 10px;
 }
 .review-author {
   font-weight: 700;
@@ -2449,6 +2502,16 @@ body.menu-open .taux-zero-pill {
   font-size: 11px;
   color: var(--muted-foreground);
   font-family: Georgia, serif;
+}
+.review-card-meta a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Formulaire Interactif Devis & Rendez-vous - Whitespace reduced */
