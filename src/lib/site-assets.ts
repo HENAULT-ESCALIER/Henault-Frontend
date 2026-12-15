@@ -33,11 +33,11 @@ import atelierMarche from "@/assets/photos/atelier/marche.jpg";
 
 // Photos of a custom oak staircase being made in the workshop
 import atelierStaircase1 from "@/ateliers/decoupe.jpeg";
-import atelierStaircase2 from "@/ateliers/esclaier avec rambarde metal.jpeg";
+import atelierStaircase2 from "@/ateliers/decoupe .jpeg";
 import atelierStaircase3 from "@/ateliers/escalier bois.jpeg";
-import atelierStaircase4 from "@/ateliers/fabrication escalier.jpeg";
-import atelierStaircase5 from "@/ateliers/marche.jpeg";
-import atelierStaircase6 from "@/ateliers/escalier bois.jpeg";
+import atelierStaircase4 from "@/ateliers/esclaier avec rambarde metal.jpeg";
+import atelierStaircase5 from "@/ateliers/fabrication escalier.jpeg";
+import atelierStaircase6 from "@/ateliers/marche.jpeg";
 import atelierStaircase7 from "@/ateliers/WhatsApp Image 2026-07-02 at 16.12.37 (1).jpeg";
 
 // Team photos

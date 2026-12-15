@@ -36,31 +36,31 @@ function About() {
   const staircasePhotos = [
     {
       src: assets.atelier.staircasePhotos[0],
-      alt: "Marches arrondies de l'escalier en chêne dans l'atelier",
+      alt: "Découpe d'une pièce de bois dans l'atelier",
     },
     {
       src: assets.atelier.staircasePhotos[1],
-      alt: "Escalier en chêne avec rambarde en métal en atelier",
+      alt: "Préparation des planches en bois dans l'atelier",
     },
     {
       src: assets.atelier.staircasePhotos[2],
-      alt: "Vue d'ensemble de l'escalier monté dans l'atelier",
+      alt: "Escalier en bois en cours de fabrication dans l'atelier",
     },
     {
       src: assets.atelier.staircasePhotos[3],
-      alt: "Escalier en chêne en cours de fabrication",
+      alt: "Escalier en bois avec rambarde en métal dans l'atelier",
     },
     {
       src: assets.atelier.staircasePhotos[4],
-      alt: "Escalier en chêne avant son départ en pose",
+      alt: "Fabrication des pièces de bois pour un escalier",
     },
     {
       src: assets.atelier.staircasePhotos[5],
-      alt: "Vue de l'escalier en bois fabriqué dans l'atelier",
+      alt: "Préparation des marches d'escalier dans l'atelier",
     },
     {
       src: assets.atelier.staircasePhotos[6],
-      alt: "Marches et contremarches de l'escalier en chêne",
+      alt: "Assemblage d'un escalier avec garde-corps dans l'atelier",
     },
   ];
 
