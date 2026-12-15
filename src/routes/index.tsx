@@ -216,7 +216,7 @@ function Index() {
           <p className="eyebrow">Fabricant d'escaliers sur mesure depuis 1931</p>
           <h1 className="tilo-hero-title">Votre escalier donne le ton à toute votre maison.</h1>
           <p className="hero-lede">
-            Atelier menuiserie traditionnel et tradition familiale : nous concevons et fabriquons
+            Atelier de menuiserie traditionnel et tradition familiale : nous concevons et fabriquons
             dans nos ateliers de Binas des escaliers sur mesure en bois, métal ou verre, dans le
             Loir-et-Cher, la région Centre-Val de Loire et en Île-de-France.
           </p>
@@ -375,7 +375,7 @@ function Index() {
               <div className="story-meta-tag">
                 <span className="story-tag-label">03 - Changements d'angle</span>
               </div>
-              <h3>Escalier deux quarts tournant en bois, fabricant à Binas</h3>
+              <h3>Escalier deux quarts tournant en bois</h3>
               <p className="story-kicker">Deux angles, un seul escalier.</p>
               <p className="story-desc">
                 Deux changements de direction qui optimisent l'espace et animent la circulation. Nos

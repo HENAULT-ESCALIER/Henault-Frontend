@@ -42,7 +42,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: 3,
     src: assets.stairs.helicoidal,
-    title: "Escalier flottant en bois avec garde-corps vitré",
+    title: "Escalier en bois avec garde-corps vitré",
     category: "escalier",
     badge: "Nos projets achevés",
     desc: "Marches rétroéclairées et vitrage transparent pour préserver la lumière.",
