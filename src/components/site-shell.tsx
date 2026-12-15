@@ -16,6 +16,10 @@ export function SiteHeader() {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    return () => document.body.classList.remove("menu-open");
+  }, [open]);
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <Link to="/" className="brand" aria-label="Hénault Escalier - Accueil">

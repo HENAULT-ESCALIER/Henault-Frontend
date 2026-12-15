@@ -265,6 +265,8 @@ a {
 }
 .menu-toggle {
   display: none;
+  width: 44px;
+  height: 44px;
 }
 .site-footer {
   border-top: 14px solid var(--accent);
@@ -321,6 +323,9 @@ a {
   color: var(--primary-foreground);
   display: grid;
   place-items: center;
+}
+body.menu-open .taux-zero-pill {
+  display: none;
 }
 .social-float a.contact-float {
   background: #1e6fd9;
@@ -749,6 +754,8 @@ a {
   bottom: 8px;
   right: 12px;
   z-index: 12;
+  width: 44px;
+  height: 44px;
 }
 @media (min-width: 1600px) {
   .home-intro {
@@ -835,6 +842,21 @@ a {
 @media (max-width: 800px) {
   .about-workshop-gallery-item {
     flex-basis: calc((100% - 18px) / 2);
+  }
+}
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .footer-inner > .brand {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  .coverage-map-label {
+    max-width: 150px;
+    white-space: normal;
+    text-align: center;
   }
 }
 @media (max-width: 600px) {
@@ -945,8 +967,8 @@ a {
     padding: 40px 25px;
   }
   .social-float a {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
   }
   .social-float {
     right: 5px;
@@ -958,8 +980,8 @@ a {
     padding: 20px;
   }
   .photo-modal-arrow {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   .photo-modal-arrow-prev {
     left: 10px;
@@ -3493,6 +3515,12 @@ a {
   }
   .site-nav a,
   .site-nav .nav-static-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .site-nav a,
+  .site-nav .nav-static-item {
     font-size: 15px;
     padding: 5px 0;
   }
@@ -3713,8 +3741,8 @@ a {
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3858,7 +3886,8 @@ a {
   font-size: 12px;
   color: var(--muted-foreground);
   cursor: pointer;
-  padding: 8px;
+  min-height: 44px;
+  padding: 10px 8px;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
@@ -3894,6 +3923,7 @@ a {
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: "Open Sans", Arial, sans-serif;
+  min-height: 44px;
   animation: tzFadeIn 0.4s ease forwards;
 }
 
