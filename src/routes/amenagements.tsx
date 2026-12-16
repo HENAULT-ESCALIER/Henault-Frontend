@@ -57,7 +57,7 @@ function Amenagements() {
           <p className="eyebrow">Agencements & Verrières d'atelier</p>
           <h1 id="amenagements-title">Aménagements sous escalier et verrières d'atelier</h1>
           <p>
-            Prolongez l'harmonie de votre intérieur avec des rangements sur mesure intégrés sous vos
+            Profitez de l'espace sous vos marches avec des rangements sur mesure intégrés sous vos
             marches ou une verrière artisanale en métal et bois conçue dans nos ateliers.
           </p>
         </div>

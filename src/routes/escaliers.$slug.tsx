@@ -71,12 +71,12 @@ const stairTypePages: Record<string, StairTypePage> = {
     photoFolders: ["limon central"],
   },
   "double-quart-tournant": {
-    name: "Escalier deux quarts tournant",
+    name: "Escalier deux quarts tournants",
     eyebrow: "Deux changements de direction · Confort",
     intro:
       "Deux virages organisent la montée et s’adaptent aux espaces qui demandent un parcours compact.",
     metaDescription:
-      "Escalier deux quarts tournant sur mesure pour plans compactés : paliers et marches balancées étudiés pour votre trémie. Fabrication à Binas et pose organisée selon le chantier.",
+      "Escalier deux quarts tournants sur mesure pour plans compactés : paliers et marches balancées étudiés pour votre trémie. Fabrication à Binas et pose organisée selon le chantier.",
     paragraphs: [
       "Avec ses deux changements de direction, cet escalier accompagne naturellement les plans en angle et les trémies plus resserrées. Les paliers ou marches balancées sont étudiés pour assurer une progression régulière entre les niveaux.",
       "La conception tient compte de la hauteur, du reculement et de la largeur de passage. Nous travaillons les proportions, les matériaux et la rampe pour obtenir une réalisation confortable, solide et parfaitement intégrée.",
@@ -162,10 +162,10 @@ const stairTypePages: Record<string, StairTypePage> = {
 };
 
 export const Route = createFileRoute("/escaliers/$slug")({
-  beforeLoad: ({ params }) => {
+  beforeLoad: ({ params }: { params: { slug: string } }) => {
     if (!stairTypePages[params.slug]) throw notFound();
   },
-  head: ({ params, match }) => {
+  head: ({ params, match }: { params: { slug: string }; match: { pathname: string } }) => {
     const page = stairTypePages[params.slug];
     const heroImage = getStairTypePhotos(page?.photoFolders ?? [""])[0];
     return pageHead(
@@ -191,6 +191,9 @@ export const Route = createFileRoute("/escaliers/$slug")({
 function StairTypeDetail() {
   const { slug } = Route.useParams();
   const page = stairTypePages[slug];
+
+  if (!page) throw notFound();
+
   const photos = getStairTypePhotos(page.photoFolders);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
 

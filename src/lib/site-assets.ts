@@ -250,7 +250,7 @@ export const businessJsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Escalier deux quarts tournant",
+          name: "Escalier deux quarts tournants",
           url: `${siteUrl}/escaliers/double-quart-tournant`,
         },
       },
