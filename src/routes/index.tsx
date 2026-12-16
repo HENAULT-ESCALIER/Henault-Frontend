@@ -351,7 +351,7 @@ function Index() {
                 intérieur et fait partie de votre décoration tout en restant confortable et sûr. Nous vous conseillons,
                 prenons les mesures chez vous et réalisons un plan pour garantir la faisabilité du
                 projet. Chaque escalier est entièrement personnalisable (dimensions, bois, peinture,
-                huile ou lasure), fabriqué dans nos ateliers de Binas, puis posé chez vous.
+                ou lasure), fabriqué dans nos ateliers de Binas, puis posé chez vous.
               </p>
               <div>
                 <button
