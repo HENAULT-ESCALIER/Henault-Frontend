@@ -70,7 +70,7 @@ const heroSlides = [
     id: "02",
     image: assets.client.heroSlide2,
     alt: "Escalier limon central avec lumière intégrée Hénault Escalier",
-    title: "Limon central avec lumière",
+    title: "Limon central avec led",
   },
 ];
 

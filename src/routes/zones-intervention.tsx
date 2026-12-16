@@ -189,8 +189,7 @@ function ZonesIntervention() {
             <p className="eyebrow">Le même niveau d’exigence, partout</p>
             <h2 id="highlight-heading">Une équipe locale, un suivi de votre projet de A à Z</h2>
             <p>
-              Notre atelier est basé à Binas et nous coordonnons la pose, réalisée par nos équipes
-              ou par un professionnel indépendant selon le chantier. Vous gardez le même
+              Notre atelier est basé à Binas et nous coordonnons la pose. Vous gardez le même
               interlocuteur tout au long de votre projet.
             </p>
           </div>
