@@ -41,7 +41,7 @@ import atelierStaircase6 from "@/ateliers/marche.jpeg";
 import atelierStaircase7 from "@/ateliers/WhatsApp Image 2026-07-02 at 16.12.37 (1).jpeg";
 
 // Team photos
-import equipe1 from "@/assets/Notresequipes/avatar-equipe.png";
+import equipe1 from "@/assets/Notresequipes/avatar-equipe.jpeg";
 import equipe2 from "@/assets/Notresequipes/avatar-equipe2.png";
 import equipe3 from "@/assets/Notresequipes/avatar-equipe3.png";
 import equipe4 from "@/assets/Notresequipes/avatar-equipe4.png";
