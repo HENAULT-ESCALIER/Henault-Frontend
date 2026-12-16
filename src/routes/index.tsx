@@ -350,7 +350,7 @@ function Index() {
                 Classique ou contemporain : l'escalier participe à l'identité de votre
                 intérieur et fait partie de votre décoration tout en restant confortable et sûr. Nous vous conseillons,
                 prenons les mesures chez vous et réalisons un plan pour garantir la faisabilité du
-                projet. Chaque escalier est entièrement personnalisable (dimensions, bois, peinture,
+                projet. Chaque escalier est entièrement personnalisable (dimensions, bois, peinture
                 ou lasure), fabriqué dans nos ateliers de Binas, puis posé chez vous.
               </p>
               <div>
