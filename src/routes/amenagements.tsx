@@ -24,7 +24,7 @@ const amenagements = [
     image: assets.complementary.sousEscalier,
     alt: "Aménagement sous escalier sur mesure en bois et noir",
     title: "Rangements & Placards sous escalier",
-    text: "Tiroirs coulissants sur mesure, dressings intégrés, vestiaires et niches optimisant chaque centimètre sous vos marches.",
+    text: "Tiroirs coulissants sur mesure, dressings intégrés, vestiaires et niches : nous utilisons chaque centimètre sous vos marches.",
     cta: "Demander une étude sous escalier",
   },
   {
@@ -38,7 +38,7 @@ const amenagements = [
     image: assets.complementary.verriereAtelier,
     alt: "Verrière d'atelier en bois massif sur mesure",
     title: "Verrières d'atelier en bois",
-    text: "Cloisonnements vitrés laissant circuler la lumière tout en délimitant votre entrée, séjour ou cage d'escalier avec élégance.",
+    text: "Chaque centimètre est utilisé avec des verrières vitrées qui laissent circuler la lumière tout en délimitant avec élégance votre entrée, votre séjour ou votre cage d’escalier.",
     cta: "Parler de votre verrière",
   },
 ];

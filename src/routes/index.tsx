@@ -293,8 +293,7 @@ function Index() {
           <div className="rule-centered" />
           <p className="intro-text">
             Droit, quart tournant, deux quarts tournants, contemporain, sans contremarche: chaque
-            escalier est conçu sur mesure pour s'intégrer harmonieusement à votre intérieur.{" "}
-             {/*<strong>Chaque escalier prend forme à partir de vos envies et de vos besoins.</strong>*/}
+            escalier est conçu sur mesure pour s'intégrer harmonieusement à votre intérieur.
           </p>
           <p className="intro-text">
             <strong>

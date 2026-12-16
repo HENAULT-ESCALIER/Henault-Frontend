@@ -49,7 +49,7 @@ const stairTypes: StairTypeItem[] = [
     name: "Quart tournant",
     badge: "QUART TOURNANT",
     image: assets.stairCards.quartTournant,
-    description: "Le confort d'un changement d'angle optimisant les mètres carrés habitables.",
+    description: "Deux changements de direction permettent d’optimiser l’espace tout en conservant le confort.",
     buttonLabel: "Quart tournant",
     buttonClass: "btn-teal",
   },
