@@ -65,7 +65,7 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: 19,
-    src: assets.atelier.staircasePhotos[0],
+    src: assets.atelier.staircasePhotos[0] ?? assets.atelier.fabrication,
     title: "Découpe d'une pièce de bois dans l'atelier",
     category: "atelier",
     badge: "En atelier",
@@ -73,7 +73,7 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: 20,
-    src: assets.atelier.staircasePhotos[1],
+    src: assets.atelier.staircasePhotos[1] ?? assets.atelier.fabrication,
     title: "Préparation des planches en bois",
     category: "atelier",
     badge: "En atelier",
@@ -81,7 +81,7 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: 21,
-    src: assets.atelier.staircasePhotos[2],
+    src: assets.atelier.staircasePhotos[2] ?? assets.atelier.fabrication,
     title: "Escalier en bois en cours de fabrication",
     category: "atelier",
     badge: "En atelier",
@@ -89,7 +89,7 @@ const galleryItems: GalleryItem[] = [
   },
   {
     id: 22,
-    src: assets.atelier.staircasePhotos[3],
+    src: assets.atelier.staircasePhotos[3] ?? assets.atelier.fabrication,
     title: "Escalier en bois avec rambarde en métal",
     category: "atelier",
     badge: "En atelier",
@@ -109,7 +109,7 @@ const galleryItems: GalleryItem[] = [
     title: "Verrière d'atelier en bois massif",
     category: "verriere",
     badge: "Verrière d'atelier",
-    desc: "Cloison vitrée artisanale laissant circuler la lumière du jour.",
+    desc: "Une verrière vitrée artisanale laisse circuler la lumière naturelle.",
   },
 ];
 

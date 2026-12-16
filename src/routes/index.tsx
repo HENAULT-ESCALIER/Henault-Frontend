@@ -223,9 +223,9 @@ function Index() {
           <p className="eyebrow">Fabricant d'escaliers sur mesure depuis 1931</p>
           <h1 className="tilo-hero-title">Votre escalier donne le ton à toute votre maison.</h1>
           <p className="hero-lede">
-            Atelier de menuiserie traditionnel et tradition familiale : nous concevons et fabriquons
-            dans nos ateliers de Binas des escaliers sur mesure en bois, métal ou verre, dans le
-            Loir-et-Cher, la région Centre-Val de Loire et en Île-de-France.
+            Atelier de menuiserie familial  : nous concevons et fabriquons
+            dans nos ateliers de Binas des escaliers sur mesure en bois, métal ou verre, pour le
+            Loir-et-Cher, la région Centre-Val de Loire et l'Île-de-France.
           </p>
 
           <div className="cta-row">
@@ -245,7 +245,7 @@ function Index() {
               <Check size={16} /> Fabrication 100% atelier à Binas (41)
             </span>
             <span>
-              <Star size={16} fill="currentColor" /> Note 4,8 / 5 (49 avis Google)
+              <Star size={16} fill="currentColor" /> 4,8 / 5 sur Google
             </span>
           </div>
         </div>
@@ -275,7 +275,7 @@ function Index() {
           ))}
 
           <div className="tilo-hero-caption" aria-live="polite">
-            {heroSlides[currentSlide].title}
+            {heroSlides[currentSlide]?.title ?? "Escalier sur mesure"}
           </div>
 
           <div className="tilo-hero-badge">
@@ -292,9 +292,8 @@ function Index() {
           <h2 id="story-title">Un escalier pensé pour votre intérieur</h2>
           <div className="rule-centered" />
           <p className="intro-text">
-            Droit, quart tournant, deux quarts tournants, contemporain, sans contremarche… : chaque
-            escalier est conçu sur mesure pour s'intégrer harmonieusement à votre intérieur.{" "}
-            <strong>Chaque escalier prend forme à partir de vos envies et de vos besoins.</strong>
+            Droit, quart tournant, deux quarts tournants, contemporain, sans contremarche: chaque
+            escalier est conçu sur mesure pour s'intégrer harmonieusement à votre intérieur.
           </p>
           <p className="intro-text">
             <strong>
@@ -318,14 +317,13 @@ function Index() {
             </div>
             <div className="story-row-content">
               <div className="story-meta-tag">
-                <span className="story-tag-label">01 - Menuiserie & Atelier d'art</span>
+                <span className="story-tag-label">01 - Notre atelier </span>
               </div>
-              <h3>Fabricant d'escaliers sur mesure depuis 1931</h3>
-              <p className="story-kicker">À vos côtés depuis 1931.</p>
+              <h3>Notre atelier d’escaliers sur mesure</h3>
+              <p className="story-kicker">Un savoir-faire transmis en famille.</p>
               <p className="story-desc">
-                Depuis 1931, les générations se succèdent dans les ateliers Hénault Escalier, à
-                Binas, dans le Loir-et-Cher. Même exigence, même amour du bois, de la tradition à
-                l'innovation. Le sur mesure est notre spécialité, et notre savoir-faire de
+                Trois générations se succèdent dans les ateliers Hénault Escalier, à
+                Binas, dans le Loir-et-Cher avec la même exigence et le même goût du bois. Le sur mesure est notre spécialité, et notre savoir-faire de
                 menuiserie traditionnelle nous permet de réaliser tous types d'escaliers.
               </p>
               <div>
@@ -346,11 +344,11 @@ function Index() {
               </div>
               <h3>Escalier sur mesure en Loir-et-Cher</h3>
               <p className="story-desc">
-                <em>Bien plus qu'un passage entre deux étages.</em>
+                <em>Un escalier se voit, et il doit durer.</em>
                 <br />
                 <br />
-                Classique, contemporain ou tendance : l'escalier participe à l'identité de votre
-                intérieur et doit allier esthétique, confort et sécurité. Nous vous conseillons,
+                Classique ou contemporain : l'escalier participe à l'identité de votre
+                intérieur et fait partie de votre décoration tout en restant confortable et sûr. Nous vous conseillons,
                 prenons les mesures chez vous et réalisons un plan pour garantir la faisabilité du
                 projet. Chaque escalier est entièrement personnalisable (dimensions, bois, peinture,
                 huile ou lasure), fabriqué dans nos ateliers de Binas, puis posé chez vous.
@@ -381,14 +379,14 @@ function Index() {
           <article className="story-row is-reversed">
             <div className="story-row-content">
               <div className="story-meta-tag">
-                <span className="story-tag-label">03 - Changements d'angle</span>
+                <span className="story-tag-label">03 - Escalier deux quarts tournants </span>
               </div>
-              <h3>Escalier deux quarts tournant en bois</h3>
-              <p className="story-kicker">Deux angles, un seul escalier.</p>
+              <h3>Escalier deux quarts tournants en bois</h3>
+              <p className="story-kicker">Idéal quand la place manque.</p>
               <p className="story-desc">
-                Deux changements de direction qui optimisent l'espace et animent la circulation. Nos
-                artisans le fabriquent sur mesure et l'ajustent au millimètre pour votre maison ou
-                votre projet de rénovation.
+                Deux changements de direction permettent d’optimiser l’espace tout en conservant
+                le confort. Nos artisans fabriquent cet escalier sur mesure et l’ajustent au
+                millimètre pour votre maison ou votre projet de rénovation.
               </p>
               <div>
                 <button
@@ -403,7 +401,7 @@ function Index() {
             <div className="story-row-media">
               <img
                 src={assets.stairs.deuxQuartTournant}
-                alt="Escalier deux quarts tournant Hénault Escalier"
+                alt="Escalier deux quarts tournants Hénault Escalier"
                 loading="lazy"
               />
             </div>
@@ -422,12 +420,12 @@ function Index() {
             </div>
             <div className="story-row-content">
               <div className="story-meta-tag">
-                <span className="story-tag-label">04 - Harmonie architecturale</span>
+                <span className="story-tag-label">04 - Séjour en contrebas </span>
               </div>
               <h3>Escalier pour salon en contrebas, sur mesure</h3>
-              <p className="story-kicker">Relier les niveaux, sans rupture.</p>
+              <p className="story-kicker">Quelques marches qui font le lien.</p>
               <p className="story-desc">
-                Un séjour en contrebas sépare les zones avec style, et les marches font le lien.
+                Un séjour en contrebas crée deux espaces dans la même pièce, et les marches font le lien.
                 Discrètes pour une transition en douceur, ou affirmées comme un élément de
                 décoration : nous concevons l'escalier qui s'accorde à votre sol et à votre
                 intérieur, en neuf comme en rénovation.
@@ -452,7 +450,7 @@ function Index() {
           <p className="eyebrow">Agencements & Verrières d'atelier</p>
           <h2 id="complementary-heading">Aménagements sous escalier et verrières d'atelier</h2>
           <p>
-            Prolongez l'harmonie de votre intérieur avec des rangements sur mesure intégrés sous vos
+            Profitez de l'espace sous vos marches avec des rangements sur mesure intégrés sous vos
             marches ou une verrière artisanale en métal et bois conçue dans nos ateliers.
           </p>
         </div>
@@ -467,8 +465,8 @@ function Index() {
             <div className="complementary-card-body">
               <h3>Rangements & Placards sous escalier</h3>
               <p>
-                Tiroirs coulissants sur mesure, dressings intégrés, vestiaires et niches optimisant
-                chaque centimètre sous vos marches.
+                Tiroirs coulissants sur mesure, dressings intégrés, vestiaires et niches : nous
+                utilisons chaque centimètre sous vos marches.
               </p>
               <button
                 type="button"
@@ -511,8 +509,9 @@ function Index() {
             <div className="complementary-card-body">
               <h3>Verrières d'atelier en bois</h3>
               <p>
-                Cloisonnements vitrés laissant circuler la lumière tout en délimitant votre entrée,
-                séjour ou cage d'escalier avec élégance.
+                Chaque centimètre est utilisé avec des verrières vitrées qui laissent circuler la
+                lumière tout en délimitant avec élégance votre entrée, votre séjour ou votre cage
+                d’escalier.
               </p>
               <button
                 type="button"
@@ -531,16 +530,16 @@ function Index() {
         <div className="reviews-heading">
           <div>
             <p className="eyebrow">Avis Google</p>
-            <h2 id="reviews-title">Retrouvez les avis de nos clients sur Google</h2>
-            <p
+            <h2 id="reviews-title">Ce que disent de nos clients sur Google</h2>
+            {/*<p
               style={{ margin: 0, color: "var(--muted-foreground)", fontFamily: "Georgia, serif" }}
             >
               Consultez les avis publiés directement sur notre fiche Google.
-            </p>
+            </p>*/}
           </div>
 
           <div className="review-score-badge">
-            <span className="google-meta">Note de la fiche Google</span>
+            <span className="google-meta">4,8 / 5 sur Google</span>
             <div className="score-val">
               <strong>4,8</strong>
               <div className="stars">
@@ -653,7 +652,7 @@ function Index() {
                   >
                     <option value="Escalier encloisonné">Escalier encloisonné</option>
                     <option value="Quart tournant">Escalier quart tournant</option>
-                    <option value="Deux quarts tournant">Escalier deux quarts tournant</option>
+                    <option value="Deux quarts tournant">Escalier deux quarts tournants</option>
                     <option value="Escalier Limon Centrale">Escalier Limon Centrale</option>
                     <option value="Escalier avec garde-corps métal">
                       Escalier avec garde-corps métal
@@ -749,8 +748,7 @@ function Index() {
                   onChange={(e) => setWantsFinancing(e.target.checked)}
                 />
                 <span style={{ fontWeight: 600, color: "var(--primary)", fontSize: "13px" }}>
-                  Je souhaite être accompagné par notre partenaire ARKEA pour le financement de mon
-                  escalier
+                  Je souhaite bénéficier d'un financement avec ARKEA, partenaire d'Hénault Escalier, pour mon escalier.
                 </span>
               </label>
 
@@ -952,7 +950,7 @@ function Index() {
                 <li>
                   <ShieldCheck size={18} />
                   <span>
-                    <strong>Pose coordonnée selon votre projet :</strong> Selon le chantier, elle
+                    <strong>Une pose adaptée à votre chantier :</strong> Selon le chantier, elle
                     est effectuée par nos équipes ou par un professionnel indépendant intervenant
                     pour Hénault Escalier.
                   </span>
@@ -960,8 +958,7 @@ function Index() {
                 <li>
                   <ShieldCheck size={18} />
                   <span>
-                    <strong>Garantie décennale :</strong> Matériaux de premier choix, résistance
-                    mécanique et conformité aux normes de sécurité.
+                    <strong>Garantie décennale :</strong> votre escalier est couvert pendant 10 ans.
                   </span>
                 </li>
               </ul>
@@ -975,7 +972,7 @@ function Index() {
         <div className="zones-inner">
           <div>
             <p className="eyebrow" style={{ color: "var(--accent)" }}>
-              Proximité & Déplacement
+              Où intervenons-nous ?
             </p>
             <h2 id="zones-heading">Nos 10 secteurs d'intervention</h2>
             <p>

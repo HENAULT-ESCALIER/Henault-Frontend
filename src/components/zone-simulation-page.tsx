@@ -108,7 +108,7 @@ export function ZoneSimulationPage({ zone }: { zone: InterventionZone }) {
                 <select name="stairType" defaultValue="Escalier encloisonné" required>
                   <option>Escalier encloisonné</option>
                   <option>Escalier quart tournant</option>
-                  <option>Escalier deux quarts tournant</option>
+                  <option>Escalier deux quarts tournants</option>
                   <option>Escalier à limon central</option>
                   <option>Escalier hélicoïdal</option>
                   <option>Rénovation d’un escalier existant</option>

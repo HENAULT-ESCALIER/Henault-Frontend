@@ -120,8 +120,7 @@ export function SiteFooter() {
               <img src={assets.whiteLogo} alt="Hénault Escalier" loading="lazy" decoding="async" />
             </Link>
             <p>
-              Des escaliers et aménagements sur mesure, conçus et fabriqués dans notre atelier de
-              Binas depuis 1931.
+              Fabricant d’escaliers sur mesure depuis 1931.
             </p>
             <div className="footer-social" aria-label="Retrouvez-nous sur les réseaux sociaux">
               <a href={facebookUrl} aria-label="Facebook" target="_blank" rel="noreferrer">

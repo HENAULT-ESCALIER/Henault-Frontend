@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
 import {
   ArrowRight,
   Check,
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/zones-intervention")({
   head: ({ match, matches }) => {
     // This route is the parent of /zones-intervention/$slug: let the city page
     // provide its own canonical and breadcrumb instead of duplicating them.
-    const isCityPage = matches.some((item) => item.routeId === "/zones-intervention/$slug");
+    const isCityPage = matches.some((item) => String(item.routeId) === "/zones-intervention/$slug");
 
     return pageHead(
       "Zones d’intervention | Hénault Escalier",
@@ -58,9 +58,8 @@ export const Route = createFileRoute("/zones-intervention")({
 });
 
 function ZonesIntervention() {
-  const isCityPage = useRouterState({
-    select: (state) => state.matches.some((match) => match.routeId === "/zones-intervention/$slug"),
-  });
+  const location = useLocation();
+  const isCityPage = location.pathname.startsWith("/zones-intervention/");
 
   if (isCityPage) return <Outlet />;
 
