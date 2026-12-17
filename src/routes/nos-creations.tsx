@@ -106,10 +106,10 @@ const galleryItems: GalleryItem[] = [
   {
     id: 18,
     src: assets.complementary.verriereAtelier,
-    title: "Verrière d'atelier en bois massif",
+    title: "Verrières bois",
     category: "verriere",
     badge: "Verrière d'atelier",
-    desc: "Une verrière vitrée artisanale laisse circuler la lumière naturelle.",
+    desc: "Installation d'une verrière bois, pour séparer l'entrée de la cuisine.",
   },
 ];
 
