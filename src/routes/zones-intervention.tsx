@@ -76,7 +76,7 @@ function ZonesIntervention() {
           <p className="eyebrow">Proximité · Fabrication locale · Pose maîtrisée</p>
           <h1 id="intervention-title">Votre escalier sur mesure, près de chez vous</h1>
           <p className="intervention-lede">
-            Depuis notre atelier de Binas, nous accompagnons vos projets d’escalier dans le
+            Depuis notre atelier de Binas, nous accompagnons vos projets d’escaliers dans le
             Loir-et-Cher, le Loiret, l’Indre-et-Loire, l’Eure-et-Loir et jusqu’aux Yvelines.
           </p>
           <div className="intervention-actions">
