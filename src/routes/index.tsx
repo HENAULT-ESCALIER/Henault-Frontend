@@ -507,11 +507,9 @@ function Index() {
               loading="lazy"
             />
             <div className="complementary-card-body">
-              <h3>Verrières d'atelier en bois</h3>
+              <h3>Verrières bois</h3>
               <p>
-                Chaque centimètre est utilisé avec des verrières vitrées qui laissent circuler la
-                lumière tout en délimitant avec élégance votre entrée, votre séjour ou votre cage
-                d’escalier.
+                Installation d'une verrière bois, pour séparer l'entrée de la cuisine.
               </p>
               <button
                 type="button"
