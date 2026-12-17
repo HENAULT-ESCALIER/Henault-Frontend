@@ -36,9 +36,9 @@ const amenagements = [
   },
   {
     image: assets.complementary.verriereAtelier,
-    alt: "Verrière d'atelier en bois massif sur mesure",
-    title: "Verrières d'atelier en bois",
-    text: "Chaque centimètre est utilisé avec des verrières vitrées qui laissent circuler la lumière tout en délimitant avec élégance votre entrée, votre séjour ou votre cage d’escalier.",
+    alt: "Verrières bois",
+    title: "Verrières bois",
+    text: "Installation d'une verrière bois, pour séparer l'entrée de la cuisine.",
     cta: "Parler de votre verrière",
   },
 ];
