@@ -4,14 +4,12 @@ import { Button } from "@/components/ui/button";
 
 // Fin de la fermeture : le pop-up disparaît à partir du 4 janvier 2027 (00h00).
 const CLOSURE_END = new Date(2027, 0, 4, 0, 0, 0);
-const DISMISS_KEY = "henault_closure_dismissed";
 
 export function ClosurePopup() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     if (new Date() >= CLOSURE_END) return;
-    if (sessionStorage.getItem(DISMISS_KEY)) return;
 
     const timer = setTimeout(() => {
       setIsOpen(true);
@@ -21,7 +19,6 @@ export function ClosurePopup() {
 
   function handleClose() {
     setIsOpen(false);
-    sessionStorage.setItem(DISMISS_KEY, "true");
   }
 
   useEffect(() => {
