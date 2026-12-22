@@ -17,6 +17,7 @@ import { businessJsonLd, pageHead } from "../lib/site-assets";
 import { SiteHeader, SiteFooter } from "../components/site-shell";
 import { PrivacyConsentProvider } from "../components/privacy-consent";
 import { Toaster } from "../components/ui/sonner";
+import { ClosurePopup } from "../components/closure-popup";
 
 function NotFoundComponent() {
   return (
@@ -148,6 +149,7 @@ function RootComponent() {
         <Outlet />
         <SiteFooter />
         <Toaster />
+        <ClosurePopup />
       </PrivacyConsentProvider>
     </QueryClientProvider>
   );
